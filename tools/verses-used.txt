@@ -1,0 +1,2 @@
+# Verses used in the brief, newest last (reference only). The daily run appends one line and avoids repeats from the last 90 days.
+2026-12-20 Psalm 118:24

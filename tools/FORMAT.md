@@ -58,3 +58,8 @@ No codes, account numbers, card numbers, passwords or amounts owed anywhere
   ]
 }
 ```
+
+## Verse log
+
+`tools/verses-used.txt` lists past verse references (date and reference only).
+Each run picks a verse not used in the last 90 days and appends `YYYY-MM-DD Book c:v`.
