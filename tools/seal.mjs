@@ -93,7 +93,7 @@ else {
   else {
     text(m.since, 'mail.since', 40);
     if (!Number.isInteger(m.total) || m.total < 0) bad('mail.total', 'must be a whole number');
-    const item = (x, w) => { text(x.from, w + '.from', 60); text(x.summary, w + '.summary', 200); url(x.url, w + '.url'); };
+    const item = (x, w) => { text(x.from, w + '.from', 60); text(x.summary, w + '.summary', 200); url(x.url, w + '.url'); if (x.flagged !== undefined && typeof x.flagged !== 'boolean') bad(w + '.flagged', 'must be true or false'); };
     list(m.starred, 'mail.starred', 10, item);
     list(m.look, 'mail.look', 10, item);
     list(m.routine, 'mail.routine', 5, (r, w) => {
@@ -101,6 +101,10 @@ else {
       if (!Number.isInteger(r.count) || r.count < 1) bad(w + '.count', 'must be a whole number above 0');
       if (!Array.isArray(r.from)) bad(w + '.from', 'must be a list'); else r.from.forEach((f, i) => text(f, `${w}.from[${i}]`, 60));
     });
+    if (m.filed !== undefined) {
+      if (!isObj(m.filed) || !Number.isInteger(m.filed.count) || m.filed.count < 0) bad('mail.filed', 'must be { count, labels }');
+      else if (m.filed.labels !== undefined) list(m.filed.labels, 'mail.filed.labels', 8, (l, w) => { text(l.name, w + '.name', 40); if (!Number.isInteger(l.count) || l.count < 1) bad(w + '.count', 'must be a whole number above 0'); });
+    }
   }
 
   const n = b.news;

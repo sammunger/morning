@@ -420,6 +420,11 @@ ul.back-l b{display:block;font-size:13px;font-weight:600;color:var(--sage-ink)}
 body.reading main{padding-bottom:calc(170px + env(safe-area-inset-bottom,0px))}
 @media (min-width:900px){.player{bottom:20px}body.reading main{padding-bottom:110px}}
 @media (max-width:380px){.pv{display:none}}
+
+/* mail filed by Ezra */
+p.filed{display:flex;gap:10px;align-items:flex-start;margin:4px 0 14px;padding:12px 14px;border-radius:12px;background:var(--sage);color:var(--ink);font-size:15px;line-height:1.5}
+p.filed svg{flex:none;color:var(--sage-ink);margin-top:3px}
+p.filed b{font-weight:600}
 </style>
 </head>
 <body>
@@ -640,6 +645,7 @@ body.reading main{padding-bottom:calc(170px + env(safe-area-inset-bottom,0px))}
    <section class="view" id="v-mail" tabindex="-1" aria-labelledby="h-mail" hidden>
     <h2 id="h-mail">Overnight mail</h2>
     <p class="counts" id="mailCounts"></p>
+    <p class="filed" id="mailFiled" hidden></p>
     <p class="sub" id="mailHint"></p>
     <div id="mailBody"></div>
    </section>
@@ -1004,6 +1010,7 @@ function render(b){
 
  /* coming up: one row per other tab */
  const m=b.mail||{},star=m.starred||[],look=m.look||[],rout=m.routine||[];
+ const filed=m.filed&&Number.isInteger(m.filed.count)&&m.filed.count>0?m.filed:null,filedN=filed?filed.count:0;
  const nw=b.news||{};
  let up='';
  const row=(cls,href,icon,label,text)=>`<li><a class="${cls}" href="${href}"><span class="ico">${ico(icon)}</span><span><b>${esc(label)}</b><span class="v">${esc(text)}</span></span>${ico('right').replace('class="ic"','class="ic go"')}</a></li>`;
@@ -1012,7 +1019,7 @@ function render(b){
  if(nextEv)up+=row('c-week','#week','cal','Next event',`${nextEv.title}, ${rel(nextEv.s)} ${fmtTime(nextEv.s)}`);
  if(hols.length){const h=hols[0],d=new Date(h.date+'T12:00:00');up+=row('c-hol','#week','gift','Public holiday',`${h.name}, ${h.date===today?'today':h.date===k1?'tomorrow':wkdLong(d)}`+(hols.length>1?`, then ${hols.length-1} more this week`:''))}
  if(dueOpen.length){const r=dueOpen[0],n=daysTo(r.dt);up+=row('c-job','#week','clock','Next job closing',`${n===0?'Today':n===1?'Tomorrow':'In '+n+' days'}: ${r.where||r.what}`)}
- up+=row('c-mail','#mail','mail','Mail',!m.total?'Nothing new overnight':`${say(m.total,'new email')}`+(look.length?`, ${look.length===m.total?(m.total===2?'both':'all'):look.length} worth a look`:', nothing that needs you')+(star.length?`, ${star.length} starred`:''));
+ up+=row('c-mail','#mail','mail','Mail',!m.total?'Nothing new overnight':`${say(m.total,'new email')}`+(look.length?`, ${look.length===m.total?(m.total===2?'both':'all'):look.length} worth a look`:', nothing that needs you')+(star.length?`, ${star.length} flagged`:'')+(filedN?`, ${filedN} filed`:''));
  $('up').innerHTML=up;
 
  /* worth knowing */
@@ -1082,11 +1089,14 @@ function render(b){
 
  /* ---- mail ---- */
  $('mailCounts').textContent=!m.total?`Nothing new since ${m.since||'yesterday'}.`:`${say(m.total,'new email')} since ${m.since||'yesterday'}. `+(look.length?(look.length===m.total?(m.total===1?'It\u2019s worth a look.':m.total===2?'Both are worth a look.':'All are worth a look.'):`${look.length} of them ${look.length===1?'is':'are'} worth a look.`):'Nothing needs you.');
- const card=(x,starred)=>{const inner=`<span class="av">${esc((x.from||'?').trim().charAt(0).toUpperCase())}</span><span><span class="f">${esc(x.from)}${starred?`<small class="star">${ico('star')} Starred</small>`:''}</span><span class="j">${esc(x.summary)}</span></span>`;return `<li>${okUrl(x.url)?link(x.url,inner):`<span class="row">${inner}</span>`}</li>`};
+ $('mailFiled').hidden=!filed;
+ if(filed){const ls=(filed.labels||[]).filter(l=>l&&l.name&&l.count>0);
+  $('mailFiled').innerHTML=`${ico('tag')}<span>Ezra filed ${esc(filedN===1?'one email':lc(filedN)+' emails')} into your folders${ls.length?': '+ls.map(l=>`<b>${esc(l.name)}</b> ${esc(l.count)}`).join(', '):''}.${star.some(x=>x.flagged)?` He flagged ${esc(lc(star.filter(x=>x.flagged).length))} that ${star.filter(x=>x.flagged).length===1?'needs':'need'} you, and left ${star.filter(x=>x.flagged).length===1?'it':'them'} in your inbox.`:''}</span>`}
+ const card=(x,starred)=>{const inner=`<span class="av">${esc((x.from||'?').trim().charAt(0).toUpperCase())}</span><span><span class="f">${esc(x.from)}${starred?`<small class="star">${ico('star')} ${x.flagged?'Flagged by Ezra':'Starred'}</small>`:''}</span><span class="j">${esc(x.summary)}</span></span>`;return `<li>${okUrl(x.url)?link(x.url,inner):`<span class="row">${inner}</span>`}</li>`};
  $('mailHint').textContent=PHONE?'Tap an email to open Outlook. It opens to your inbox, because Outlook can\u2019t be sent straight to one email.':'Tap an email to open it in Gmail.';
  let mh='';
  const secH=(icon,title)=>`<div class="sec-h"><span class="sec-i">${ico(icon)}</span><h3>${esc(title)}</h3></div>`;
- if(star.length)mh+=`<section class="panel p-brass">${secH('star','Starred to act on')}<ul class="ml">`+star.map(x=>card(x,true)).join('')+'</ul></section>';
+ if(star.length)mh+=`<section class="panel p-brass">${secH('star','Needs your attention')}<ul class="ml">`+star.map(x=>card(x,true)).join('')+'</ul></section>';
  mh+=`<section class="panel p-paper">${secH('eye','Worth a look')}`+(look.length?'<ul class="ml">'+look.map(x=>card(x)).join('')+'</ul>':'<p class="empty">Nothing that needs you.</p>')+'</section>';
  if(rout.length)mh+=`<section class="plain">${secH('tag','Routine')}`+rout.map(r=>`<details class="rt"><summary><span>${esc(r.group)} <span style="color:var(--mute);font-weight:500">(${esc(r.count)})</span></span><svg class="ic ch" aria-hidden="true"><use href="#i-down"/></svg></summary><p>From ${esc((r.from||[]).join(', '))}.</p></details>`).join('')+'</section>';
  $('mailBody').innerHTML=mh;
@@ -1183,6 +1193,7 @@ function speechLines(){
   c.trips.slice(0,2).forEach(tripLine);
   if(m.total){L.push(`${say(m.total,'new email')} overnight${look.length?`, ${look.length===m.total?(m.total===2?'both':'all'):lc(look.length)} worth a look`:''}.`);star.concat(look).forEach(x=>L.push(`${x.from}. ${endDot(x.summary)}`))}
   else L.push('No new email overnight.');
+  if(m.filed&&m.filed.count>0){const fl=star.filter(x=>x.flagged).length;L.push(`I filed ${m.filed.count===1?'one email':lc(m.filed.count)+' emails'} into your folders${fl?` and flagged ${lc(fl)} that ${fl===1?'needs':'need'} you`:''}.`)}
   const soon=c.dueOpen.filter(x=>x.dt-startOfDay(new Date())<=7*86400000);
   if(soon.length)soon.forEach(x=>L.push(`${x.where||x.what} closes ${c.rel(x.dt)}.`));
   else if(c.dueOpen.length){const x=c.dueOpen[0];L.push(`The next job application closes on ${longDate(x.dt)}: ${x.where||x.what}.`)}

@@ -54,9 +54,10 @@ picks the holidays for that state.
   "mail": {
     "since": "6 pm yesterday",
     "total": 2,                                // new threads since then
-    "starred": [ { "from": "Name", "summary": "What they need, own words", "url": "https://mail.google.com/…" } ],
+    "starred": [ { "from": "Name", "summary": "What they need, own words", "url": "https://mail.google.com/…", "flagged": true } ],  // starred threads in the inbox; flagged = starred by this run
     "look":    [ { "from": "Name", "summary": "What it says, own words",    "url": "https://mail.google.com/…" } ],
-    "routine": [ { "group": "Newsletters and offers", "count": 3, "from": ["Sender", "Sender"] } ]
+    "routine": [ { "group": "Newsletters and offers", "count": 3, "from": ["Sender", "Sender"] } ],
+    "filed": { "count": 12, "labels": [ { "name": "Shopping", "count": 4 } ] }   // optional: threads this run filed into labels and archived (up to 8 labels)
   },
 
   "news": {
