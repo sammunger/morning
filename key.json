@@ -1,0 +1,14 @@
+{
+ "v": 1,
+ "curve": "P-256",
+ "kdf": {
+  "name": "PBKDF2",
+  "hash": "SHA-256",
+  "iter": 600000,
+  "salt": "LLlEtTLu5adOAXiNBHvkXg=="
+ },
+ "pub": {
+  "x": "FGfpbgprOtdLV6HVzxOaCGKEt8uOqeCmXT4WUAJK4uI",
+  "y": "ywWeRoNy9bjUbZv75jYKwcHAroI8Cpvi0uyamPb2OjU"
+ }
+}

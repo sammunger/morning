@@ -1,0 +1,472 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#1b2a41">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Morning">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="icon" href="icon-180.png">
+<title>Morning brief</title>
+<style>
+@font-face{font-family:Figtree;font-weight:400;font-display:swap;src:url(fonts/figtree-latin-400-normal.woff2) format("woff2")}
+@font-face{font-family:Figtree;font-weight:500;font-display:swap;src:url(fonts/figtree-latin-500-normal.woff2) format("woff2")}
+@font-face{font-family:Figtree;font-weight:600;font-display:swap;src:url(fonts/figtree-latin-600-normal.woff2) format("woff2")}
+@font-face{font-family:Figtree;font-weight:700;font-display:swap;src:url(fonts/figtree-latin-700-normal.woff2) format("woff2")}
+@font-face{font-family:"Source Serif 4";font-weight:600;font-display:swap;src:url(fonts/source-serif-4-latin-600-normal.woff2) format("woff2")}
+@font-face{font-family:"Source Serif 4";font-weight:700;font-display:swap;src:url(fonts/source-serif-4-latin-700-normal.woff2) format("woff2")}
+@font-face{font-family:"Source Serif 4";font-weight:400;font-style:italic;font-display:swap;src:url(fonts/source-serif-4-latin-400-italic.woff2) format("woff2")}
+:root{color-scheme:light dark;
+--bg:light-dark(#eceae4,#0d0f12);
+--card:light-dark(#ffffff,#171a1f);
+--ink:light-dark(#16191d,#ebe8e1);
+--mute:light-dark(#545b62,#a3a8ad);
+--line:light-dark(#e2ded5,#2a2f36);
+--mast:light-dark(#1b2a41,#1b2433);
+--c0:light-dark(#334155,#cbd5e1);--t0:light-dark(#f1f3f6,#1c222b);
+--c1:light-dark(#c2410c,#fb923c);--t1:light-dark(#fff1e6,#2b1b10);
+--c2:light-dark(#1d4ed8,#93b4ff);--t2:light-dark(#eaf0ff,#141d33);
+--c3:light-dark(#0f766e,#5eead4);--t3:light-dark(#e3f5f1,#0f2523);
+--c4:light-dark(#6d28d9,#c4a5ff);--t4:light-dark(#f1ebff,#1e1630);
+--c5:light-dark(#15803d,#86efac);--t5:light-dark(#e9f6ed,#0f2416);
+--cv:light-dark(#a16207,#fcd34d);--tv:light-dark(#fdf5e1,#262012);
+--on:light-dark(#ffffff,#0d0f12);
+--serif:"Source Serif 4",Georgia,"Times New Roman",serif}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:70px;-webkit-text-size-adjust:100%}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 Figtree,system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip}
+a{color:inherit}
+[hidden]{display:none!important}
+.page{max-width:800px;margin:0 auto;padding:max(clamp(12px,3vw,28px),env(safe-area-inset-top,0px)) max(12px,env(safe-area-inset-right,0px)) 40px max(12px,env(safe-area-inset-left,0px))}
+svg.ic{width:1.15em;height:1.15em;flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;vertical-align:-.2em}
+/* masthead */
+.mast{background:var(--mast);color:#fff;border-radius:18px;padding:clamp(18px,4vw,30px)}
+.kicker{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:#c4cfdd;margin:0}
+h1{font-family:var(--serif);font-weight:700;font-size:clamp(38px,9vw,58px);line-height:1;margin:12px 0 14px;letter-spacing:-.015em}
+.dateline{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;border-top:1px solid #ffffff33;padding-top:12px}
+.dateline p{margin:0;display:flex;gap:8px;align-items:center;flex-wrap:wrap}.dateline b{font-weight:600}
+.dateline .sun{color:#fcd34d}
+button{font:inherit;font-size:15px;min-height:40px;padding:0 16px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer;display:inline-flex;align-items:center;gap:8px}
+.mast button{background:transparent;color:#fff;border-color:#ffffff66}
+button:focus-visible,a:focus-visible,summary:focus-visible,input:focus-visible{outline:3px solid var(--c1);outline-offset:2px}
+/* section jump bar */
+nav.toc{position:sticky;top:0;z-index:2;background:var(--bg);display:flex;gap:8px;overflow-x:auto;padding:10px 0;scrollbar-width:none}
+nav.toc::-webkit-scrollbar{display:none}
+nav.toc a{flex:none;display:inline-flex;align-items:center;gap:6px;text-decoration:none;font-size:14px;font-weight:600;padding:6px 12px;border-radius:999px;background:var(--card);border:1px solid var(--line)}
+nav.toc a.s1{color:var(--c1)}nav.toc a.s2{color:var(--c2)}nav.toc a.s3{color:var(--c3)}nav.toc a.s4{color:var(--c4)}nav.toc a.s5{color:var(--c5)}
+/* cards */
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;overflow:hidden;margin-top:18px}
+.card>.hd{display:flex;align-items:center;gap:12px;padding:14px clamp(16px,3vw,22px);background:var(--t);border-bottom:1px solid var(--line)}
+.card>.bd{padding:6px clamp(16px,3vw,22px) 18px}
+.tile{display:inline-grid;place-items:center;width:38px;height:38px;border-radius:11px;background:var(--c);color:var(--on);flex:none}
+.tile svg.ic{width:20px;height:20px}
+.hd .n{font-size:12px;letter-spacing:.1em;text-transform:uppercase;font-weight:700;color:var(--c);display:block}
+h2{font-family:var(--serif);font-weight:700;font-size:clamp(22px,4.2vw,27px);line-height:1.15;margin:0}
+.k0{--c:var(--c0);--t:var(--t0)}.k1{--c:var(--c1);--t:var(--t1)}.k2{--c:var(--c2);--t:var(--t2)}.k3{--c:var(--c3);--t:var(--t3)}.k4{--c:var(--c4);--t:var(--t4)}.k5{--c:var(--c5);--t:var(--t5)}.kv{--c:var(--cv);--t:var(--tv)}
+.lede{color:var(--mute);margin:10px 0 6px;font-size:15px}
+.lede.big{color:var(--ink);font-family:var(--serif);font-size:clamp(19px,3.4vw,21px);line-height:1.4;margin:14px 0 8px}
+h3{display:flex;align-items:center;gap:8px;font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--c,var(--mute));font-weight:700;margin:20px 0 4px}
+.two{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:24px}
+@media(max-width:640px){.two{grid-template-columns:minmax(0,1fr);gap:0}}
+/* lock */
+.lock p{margin:12px 0 0;color:var(--mute);font-size:15px}
+.lock form{display:grid;gap:12px;margin:14px 0 4px}
+.lock label.f{font-size:13px;letter-spacing:.08em;text-transform:uppercase;font-weight:700;color:var(--c)}
+.lock input[type=password]{font:inherit;font-size:17px;width:100%;min-height:48px;padding:0 14px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--ink)}
+.lock .row{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.lock .rem{display:flex;gap:8px;align-items:center;font-size:15px;color:var(--mute)}
+.lock .rem input{width:18px;height:18px;accent-color:var(--c1)}
+.lock button.go{background:var(--mast);color:#fff;border-color:var(--mast);font-weight:600}
+.lock .err{color:var(--c1);font-weight:600}
+.lock .err:empty{display:none}
+.hidden-user{position:absolute;width:1px;height:1px;opacity:0;pointer-events:none}
+/* at a glance */
+ul.gl{list-style:none;margin:0;padding:0}
+ul.gl li+li{border-top:1px solid var(--line)}
+ul.gl a{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:12px;align-items:center;padding:11px 0;text-decoration:none}
+ul.gl .tile{width:32px;height:32px;border-radius:9px}ul.gl .tile svg.ic{width:17px;height:17px}
+ul.gl .k{display:block;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--mute);font-weight:700}
+ul.gl .v{display:block;font-weight:500;line-height:1.35}ul.gl .v.flag{color:var(--c1);font-weight:700}
+ul.gl .v.flag::before{content:"● ";font-size:.8em}
+ul.gl .go{color:var(--mute)}
+ul.gl a:hover .v{text-decoration:underline;text-underline-offset:3px}
+.stale{border-left:3px solid var(--c1);padding:8px 12px;margin:12px 0 4px;background:var(--t1);border-radius:0 10px 10px 0;font-size:15px}
+/* verse */
+.verse{margin:0;padding:16px clamp(16px,3vw,22px) 18px}
+.verse blockquote{margin:0;font-family:var(--serif);font-style:italic;font-size:clamp(19px,3.4vw,22px);line-height:1.4}
+.verse figcaption{margin-top:6px;font-size:14px;color:var(--mute)}
+/* tasks */
+ul.tk{list-style:none;margin:0;padding:0}
+ul.tk li{border-top:1px solid var(--line)}
+ul.tk label{display:grid;grid-template-columns:auto minmax(0,1fr);gap:12px;padding:11px 0;cursor:pointer}
+ul.tk input{appearance:none;-webkit-appearance:none;margin:2px 0 0;width:22px;height:22px;border-radius:7px;border:2px solid var(--c);background:var(--card);display:grid;place-items:center;cursor:pointer}
+ul.tk input:checked{background:var(--c)}
+ul.tk input:checked::after{content:"";width:6px;height:11px;border:solid var(--on);border-width:0 2.5px 2.5px 0;transform:translateY(-1px) rotate(45deg)}
+ul.tk .t{font-weight:600;line-height:1.35;display:block}
+ul.tk .w{color:var(--c);font-weight:700;font-variant-numeric:tabular-nums;margin-right:6px}
+ul.tk .d{display:block;color:var(--mute);font-size:15px;line-height:1.45;margin-top:2px}
+ul.tk .d a{text-underline-offset:3px;text-decoration-color:var(--line)}
+ul.tk li.done .t,ul.tk li.done .d{color:var(--mute);text-decoration:line-through;text-decoration-color:var(--mute)}
+/* lists */
+.first{display:flex;gap:12px;align-items:flex-start;background:var(--t);border-radius:12px;padding:14px 16px;margin:12px 0 6px}
+.first .k{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--c);margin:0;font-weight:700}
+.first .w{font-family:var(--serif);font-size:22px;font-weight:700;line-height:1.2;margin:2px 0}
+.first .w a{text-decoration:none}.first .w a:hover{text-decoration:underline}
+.first .m{margin:0;color:var(--mute)}
+ul.ev,ul.ml,ul.due,ul.nw,ul.ex{list-style:none;margin:0;padding:0}
+ul.ev li,ul.due li{display:grid;grid-template-columns:6.5em minmax(0,1fr);gap:12px;padding:9px 0;border-top:1px solid var(--line)}
+ul.ev a,ul.due a{text-decoration:none}ul.ev a:hover,ul.due a:hover{text-decoration:underline}
+.tm{color:var(--mute);font-variant-numeric:tabular-nums}
+.s{font-weight:500}.l{color:var(--mute);font-size:15px}
+ul.due .soon{color:var(--c1);font-weight:700}
+.none{display:flex;gap:8px;align-items:center;color:var(--mute);padding:9px 0;border-top:1px solid var(--line);margin:0}
+.count{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0 4px}
+.count span{border-radius:999px;padding:3px 12px;font-size:15px;color:var(--mute);background:var(--t)}
+.count b{color:var(--ink)}
+ul.ml li{display:grid;grid-template-columns:auto minmax(0,1fr);gap:10px;padding:10px 0;border-top:1px solid var(--line)}
+ul.ml li>svg.ic{color:var(--c);margin-top:3px}
+ul.ml a,ul.ml .row{color:inherit;text-decoration:none;display:block}
+ul.ml .f{font-weight:600}ul.ml .j{color:var(--mute);font-size:15px;line-height:1.45;display:block}
+ul.ml a:hover .f{text-decoration:underline}
+.quiet{color:var(--mute);font-size:15px;margin:6px 0 0}
+details.cat{border-top:1px solid var(--line);margin-top:10px}
+details.cat>summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:12px;padding:8px 0}
+details.cat>summary::-webkit-details-marker{display:none}
+details.cat>summary h3{margin:0;color:var(--mute)}
+details.cat>summary .more{color:var(--mute);transition:transform .2s}
+details.cat[open]>summary .more{transform:rotate(180deg)}
+/* worth knowing */
+ul.ex li{display:grid;grid-template-columns:auto minmax(0,1fr);gap:10px;padding:11px 0;border-top:1px solid var(--line)}
+ul.ex li:first-child{border-top:0}
+ul.ex li>svg.ic{color:var(--c);margin-top:3px}
+ul.ex b{display:block;font-weight:600;line-height:1.35}
+ul.ex b a{text-underline-offset:3px;text-decoration-color:var(--line)}
+ul.ex span{display:block;color:var(--mute);font-size:15px;line-height:1.45;margin-top:2px}
+/* news */
+.ncat h3{margin-top:18px}
+ul.nw li{display:grid;grid-template-columns:auto minmax(0,1fr);gap:0 10px;padding:9px 0;border-top:1px solid var(--line)}
+ul.nw li::before{content:"";grid-row:1/span 2;width:6px;height:6px;border-radius:50%;background:var(--c);margin-top:8.7px}
+ul.nw b{display:block;font-family:var(--serif);font-weight:600;font-size:18px;line-height:1.3;grid-column:2}
+ul.nw b a{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px;text-decoration-color:var(--line)}
+ul.nw b a:hover{text-decoration-color:currentColor}
+ul.nw span{grid-column:2;color:var(--mute);font-size:15px;line-height:1.45;margin-top:2px}
+ul.nw:not(.open) li:nth-child(n+4){display:none}
+button.all{min-height:36px;font-size:14px;margin:6px 0 0 16px;color:var(--c)}
+footer{margin-top:24px;text-align:center;color:var(--mute);font-size:13px;padding:0 12px}
+footer .end{display:flex;justify-content:center;align-items:center;gap:8px;font-family:var(--serif);font-weight:700;color:var(--ink);font-size:16px;margin:0 0 6px}
+footer button{min-height:32px;font-size:13px;margin-top:10px;color:var(--mute)}
+.spin{animation:spin 1s linear infinite}@keyframes spin{to{transform:rotate(360deg)}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.spin{animation:none}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+ <symbol id="i-glance" viewBox="0 0 24 24"><path d="M8 6h13M8 12h13M8 18h13"/><path d="m3 6 1 1 2-2M3 12l1 1 2-2M3 18l1 1 2-2"/></symbol>
+ <symbol id="i-bell" viewBox="0 0 24 24"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></symbol>
+ <symbol id="i-star" viewBox="0 0 24 24"><path d="m12 2 3.1 6.3 6.9 1-5 4.9 1.2 6.8-6.2-3.2-6.2 3.2L7 14.2 2 9.3l6.9-1Z"/></symbol>
+ <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></symbol>
+ <symbol id="i-cal" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></symbol>
+ <symbol id="i-mail" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 5L2 7"/></symbol>
+ <symbol id="i-news" viewBox="0 0 24 24"><path d="M4 22h16a2 2 0 0 0 2-2V4a2 2 0 0 0-2-2H8a2 2 0 0 0-2 2v16a2 2 0 0 1-2 2Zm0 0a2 2 0 0 1-2-2v-9c0-1.1.9-2 2-2h2"/><path d="M18 14h-8M15 18h-5M10 6h8v4h-8Z"/></symbol>
+ <symbol id="i-book" viewBox="0 0 24 24"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2zM22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></symbol>
+ <symbol id="i-eye" viewBox="0 0 24 24"><path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></symbol>
+ <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></symbol>
+ <symbol id="i-tag" viewBox="0 0 24 24"><path d="M12 2H2v10l9.3 9.3a1 1 0 0 0 1.4 0l8.6-8.6a1 1 0 0 0 0-1.4Z"/><circle cx="7" cy="7" r="1.5"/></symbol>
+ <symbol id="i-pin" viewBox="0 0 24 24"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></symbol>
+ <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></symbol>
+ <symbol id="i-smile" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M8 14s1.5 2 4 2 4-2 4-2M9 9h.01M15 9h.01"/></symbol>
+ <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M6.3 17.7l-1.4 1.4M19.1 4.9l-1.4 1.4"/></symbol>
+ <symbol id="i-refresh" viewBox="0 0 24 24"><path d="M21 12a9 9 0 1 1-3-6.7L21 8"/><path d="M21 3v5h-5"/></symbol>
+ <symbol id="i-down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+ <symbol id="i-check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></symbol>
+ <symbol id="i-list" viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M9 8h7M9 12h7M9 16h4"/><path d="M4 8h1M4 12h1M4 16h1"/></symbol>
+ <symbol id="i-lock" viewBox="0 0 24 24"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></symbol>
+ <symbol id="i-bulb" viewBox="0 0 24 24"><path d="M9 18h6M10 22h4"/><path d="M12 2a7 7 0 0 0-4 12.7c.6.5 1 1.3 1 2.3h6c0-1 .4-1.8 1-2.3A7 7 0 0 0 12 2Z"/></symbol>
+ <symbol id="i-dot" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/></symbol>
+</svg>
+<div class="page">
+ <header class="mast">
+  <p class="kicker"><span>Daily briefing · <span id="no">No. 1</span></span><span id="prep">Prepared each morning</span></p>
+  <h1>Morning brief</h1>
+  <div class="dateline">
+   <p><svg class="ic sun" aria-hidden="true"><use href="#i-sun"/></svg><b id="today">Today</b><span id="greet">Good morning, Sam</span></p>
+   <button id="refresh" type="button"><svg class="ic" aria-hidden="true"><use href="#i-refresh"/></svg>Refresh</button>
+  </div>
+ </header>
+
+ <!-- locked -->
+ <section class="card k0 lock" id="lock" hidden aria-labelledby="lockh">
+  <div class="hd"><span class="tile"><svg class="ic" aria-hidden="true"><use href="#i-lock"/></svg></span><div><span class="n">Private</span><h2 id="lockh">Open your brief</h2></div></div>
+  <div class="bd">
+   <p id="lockMsg">This page is encrypted. Enter your passphrase to open it on this device.</p>
+   <form id="lockForm" autocomplete="on">
+    <input class="hidden-user" type="text" name="username" autocomplete="username" value="morning-brief" tabindex="-1" aria-hidden="true">
+    <label class="f" for="pass">Passphrase</label>
+    <input id="pass" name="password" type="password" autocomplete="current-password" autocapitalize="none" autocorrect="off" spellcheck="false" required>
+    <div class="row">
+     <label class="rem"><input type="checkbox" id="remember" checked>Remember on this device</label>
+     <button class="go" type="submit" id="goBtn">Open brief</button>
+    </div>
+    <p class="err" id="lockErr" role="alert"></p>
+   </form>
+  </div>
+ </section>
+
+ <!-- loading / problems -->
+ <section class="card k0" id="status" aria-live="polite">
+  <div class="bd"><p class="lede" id="statusText">Loading your brief…</p></div>
+ </section>
+
+ <!-- unlocked -->
+ <div id="brief" hidden>
+ <nav class="toc" aria-label="Sections">
+  <a class="s1" href="#tasks"><svg class="ic" aria-hidden="true"><use href="#i-list"/></svg>Today</a>
+  <a class="s2" href="#week"><svg class="ic" aria-hidden="true"><use href="#i-cal"/></svg>Your week</a>
+  <a class="s3" href="#mail"><svg class="ic" aria-hidden="true"><use href="#i-mail"/></svg>Mail</a>
+  <a class="s5" href="#extra" id="tocExtra"><svg class="ic" aria-hidden="true"><use href="#i-bulb"/></svg>Worth knowing</a>
+  <a class="s4" href="#news"><svg class="ic" aria-hidden="true"><use href="#i-news"/></svg>News</a>
+ </nav>
+
+ <div class="card k0" aria-labelledby="glh">
+  <div class="hd"><span class="tile"><svg class="ic" aria-hidden="true"><use href="#i-glance"/></svg></span><div><span class="n">Summary</span><h2 id="glh">At a glance</h2></div></div>
+  <div class="bd">
+   <p class="stale" id="stale" hidden></p>
+   <p class="lede big" id="summary"></p>
+   <ul class="gl">
+    <li><a class="k1" href="#tasks"><span class="tile"><svg class="ic" aria-hidden="true"><use href="#i-list"/></svg></span><span><span class="k">Today</span><span class="v" id="gTasks"></span></span><svg class="ic go" aria-hidden="true"><use href="#i-down"/></svg></a></li>
+    <li><a class="k1" href="#tasks"><span class="tile"><svg class="ic" aria-hidden="true"><use href="#i-clock"/></svg></span><span><span class="k">Closing soon</span><span class="v" id="gDue"></span></span><svg class="ic go" aria-hidden="true"><use href="#i-down"/></svg></a></li>
+    <li><a class="k2" href="#week"><span class="tile"><svg class="ic" aria-hidden="true"><use href="#i-cal"/></svg></span><span><span class="k">Next up</span><span class="v" id="gNext"></span></span><svg class="ic go" aria-hidden="true"><use href="#i-down"/></svg></a></li>
+    <li><a class="k3" href="#mail"><span class="tile"><svg class="ic" aria-hidden="true"><use href="#i-mail"/></svg></span><span><span class="k">Overnight mail</span><span class="v" id="gMail"></span></span><svg class="ic go" aria-hidden="true"><use href="#i-down"/></svg></a></li>
+    <li><a class="k4" href="#news"><span class="tile"><svg class="ic" aria-hidden="true"><use href="#i-news"/></svg></span><span><span class="k">Top story</span><span class="v" id="gNews"></span></span><svg class="ic go" aria-hidden="true"><use href="#i-down"/></svg></a></li>
+   </ul>
+  </div>
+ </div>
+
+ <div class="card kv" id="vsCard" hidden>
+  <div class="hd"><span class="tile"><svg class="ic" aria-hidden="true"><use href="#i-book"/></svg></span><div><span class="n">Start the day</span><h2>Verse for today</h2></div></div>
+  <figure class="verse"><blockquote id="vText"></blockquote><figcaption id="vRef"></figcaption></figure>
+ </div>
+
+ <section class="card k1" id="tasks" aria-labelledby="tasksh">
+  <div class="hd"><span class="tile"><svg class="ic" aria-hidden="true"><use href="#i-list"/></svg></span><div><span class="n">Section 1</span><h2 id="tasksh">Today</h2></div></div>
+  <div class="bd">
+   <p class="lede">What the day asks of you, from your calendar, mail and job search. Tick things off as you go.</p>
+   <div class="two">
+    <div><h3><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg>Tasks</h3><div id="taskBody"></div></div>
+    <div><h3><svg class="ic" aria-hidden="true"><use href="#i-clock"/></svg>Closing soon</h3><ul class="due" id="dueBody"></ul><p class="quiet">From your weekly job search.</p></div>
+   </div>
+  </div>
+ </section>
+
+ <section class="card k2" id="week" aria-labelledby="weekh">
+  <div class="hd"><span class="tile"><svg class="ic" aria-hidden="true"><use href="#i-cal"/></svg></span><div><span class="n">Section 2</span><h2 id="weekh">Your week</h2></div></div>
+  <div class="bd">
+   <p class="lede" id="calLede"></p>
+   <div id="calBody"></div>
+  </div>
+ </section>
+
+ <section class="card k3" id="mail" aria-labelledby="mailh">
+  <div class="hd"><span class="tile"><svg class="ic" aria-hidden="true"><use href="#i-mail"/></svg></span><div><span class="n">Section 3</span><h2 id="mailh">Overnight mail</h2></div></div>
+  <div class="bd">
+   <p class="lede" id="mailLede"></p>
+   <div id="mailBody"></div>
+  </div>
+ </section>
+
+ <section class="card k5" id="extra" aria-labelledby="extrah">
+  <div class="hd"><span class="tile"><svg class="ic" aria-hidden="true"><use href="#i-bulb"/></svg></span><div><span class="n">Section 4</span><h2 id="extrah">Worth knowing</h2></div></div>
+  <div class="bd"><ul class="ex" id="extraBody"></ul></div>
+ </section>
+
+ <section class="card k4" id="news" aria-labelledby="newsh">
+  <div class="hd"><span class="tile"><svg class="ic" aria-hidden="true"><use href="#i-news"/></svg></span><div><span class="n" id="newsN">Section 5</span><h2 id="newsh">In the news</h2></div></div>
+  <div class="bd">
+   <p class="lede" id="newsLede"></p>
+   <div class="ncat"><h3><svg class="ic" aria-hidden="true"><use href="#i-pin"/></svg>Australia</h3><ul class="nw" id="nAu"></ul><button type="button" class="all" data-for="nAu" hidden>Show all</button></div>
+   <div class="ncat"><h3><svg class="ic" aria-hidden="true"><use href="#i-globe"/></svg>World</h3><ul class="nw" id="nWorld"></ul><button type="button" class="all" data-for="nWorld" hidden>Show all</button></div>
+   <div class="ncat"><h3><svg class="ic" aria-hidden="true"><use href="#i-smile"/></svg>Something lighter</h3><ul class="nw" id="nLight"></ul><button type="button" class="all" data-for="nLight" hidden>Show all</button></div>
+  </div>
+ </section>
+
+ <footer>
+  <p class="end"><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg>End of brief</p>
+  <span id="foot"></span>
+  <br><button type="button" id="forget">Forget this device</button>
+ </footer>
+ </div>
+</div>
+<script>
+{
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const okUrl=u=>typeof u==='string'&&/^https:\/\/[a-z0-9.-]+\.[a-z]{2,}(:\d+)?(\/[^\s"'<>\\]*)?$/i.test(u);
+const link=(u,inner,cls='')=>okUrl(u)?`<a${cls?` class="${cls}"`:''} href="${esc(u)}" target="_blank" rel="noopener noreferrer">${inner}</a>`:inner;
+const ico=n=>`<svg class="ic" aria-hidden="true"><use href="#i-${n}"/></svg>`;
+const pad=n=>String(n).padStart(2,'0');
+const ymd=d=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
+const store={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}},del(k){try{localStorage.removeItem(k)}catch(e){}}};
+const KEY_STORE='morning.key.v1';
+
+/* ---------- crypto (P-256 ECDH + HKDF-SHA256 + AES-256-GCM; key from passphrase via PBKDF2) ---------- */
+const N=BigInt('0xFFFFFFFF00000000FFFFFFFFFFFFFFFFBCE6FAADA7179E84F3B9CAC2FC632551');
+const S=crypto.subtle,enc=new TextEncoder();
+const unb64=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
+const b64url=u=>btoa(String.fromCharCode(...u)).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');
+const hex=u=>[...u].map(b=>b.toString(16).padStart(2,'0')).join('');
+async function jwkFromPassphrase(pass,key){
+ const base=await S.importKey('raw',enc.encode(pass.normalize('NFC')),'PBKDF2',false,['deriveBits']);
+ const bits=new Uint8Array(await S.deriveBits({name:'PBKDF2',hash:'SHA-256',salt:unb64(key.kdf.salt),iterations:key.kdf.iter},base,384));
+ const d=(BigInt('0x'+hex(bits))%(N-1n))+1n;
+ const dh=d.toString(16).padStart(64,'0');
+ const db=Uint8Array.from(dh.match(/../g),h=>parseInt(h,16));
+ return {kty:'EC',crv:'P-256',x:key.pub.x,y:key.pub.y,d:b64url(db),ext:true};
+}
+async function open(box,jwk){
+ const priv=await S.importKey('jwk',jwk,{name:'ECDH',namedCurve:'P-256'},false,['deriveBits']);
+ const epk=await S.importKey('raw',unb64(box.epk),{name:'ECDH',namedCurve:'P-256'},false,[]);
+ const secret=await S.deriveBits({name:'ECDH',public:epk},priv,256);
+ const hk=await S.importKey('raw',secret,'HKDF',false,['deriveKey']);
+ const aes=await S.deriveKey({name:'HKDF',hash:'SHA-256',salt:new Uint8Array(0),info:enc.encode('morning-brief v1')},hk,{name:'AES-GCM',length:256},false,['decrypt']);
+ const pt=await S.decrypt({name:'AES-GCM',iv:unb64(box.iv)},aes,unb64(box.ct));
+ return JSON.parse(new TextDecoder().decode(pt));
+}
+
+/* ---------- header ---------- */
+function header(){
+ const now=new Date(),h=now.getHours();
+ $('greet').textContent=(h<12?'Good morning':h<17?'Good afternoon':'Good evening')+', Sam';
+ $('today').textContent=now.toLocaleDateString('en-AU',{weekday:'long',day:'numeric',month:'long',year:'numeric'});
+ const y0=new Date(now.getFullYear(),0,1);
+ $('no').textContent='No. '+(Math.round((new Date(now.getFullYear(),now.getMonth(),now.getDate())-y0)/86400000)+1);
+}
+const glance=(id,text,flag)=>{const e=$(id);e.textContent=text;e.classList.toggle('flag',!!flag)};
+const fmtDate=s=>new Date(s+'T12:00:00').toLocaleDateString('en-AU',{weekday:'long',day:'numeric',month:'long'});
+
+/* ---------- render ---------- */
+function render(b){
+ $('prep').textContent='Prepared '+(b.prepared||'');
+ const today=ymd(new Date());
+ const st=$('stale');
+ if(b.date<today){st.hidden=false;st.textContent=`This is the brief for ${fmtDate(b.date)}. Today's hasn't come through yet; press Refresh in a little while.`}else st.hidden=true;
+ $('summary').textContent=b.summary||'';
+
+ /* verse */
+ if(b.verse&&b.verse.text){$('vsCard').hidden=false;$('vText').textContent='\u201C'+b.verse.text+'\u201D';$('vRef').textContent=b.verse.ref+(b.verse.version?' ('+b.verse.version+')':'')}else $('vsCard').hidden=true;
+
+ /* tasks */
+ const tasks=b.tasks||[],doneKey='morning.done.'+b.date;
+ let done={};try{done=JSON.parse(store.get(doneKey)||'{}')}catch(e){}
+ const tIcon={calendar:'cal',mail:'mail',job:'clock',prep:'check',other:'dot'};
+ $('taskBody').innerHTML=tasks.length?'<ul class="tk">'+tasks.map((t,i)=>{
+  const id='t'+i,k=String(i)+':'+t.text;
+  return `<li class="${done[k]?'done':''}" data-k="${esc(k)}"><label for="${id}"><input type="checkbox" id="${id}"${done[k]?' checked':''}><span><span class="t">${t.when?`<span class="w">${esc(t.when)}</span>`:''}${esc(t.text)}</span>${t.note||okUrl(t.url)?`<span class="d">${esc(t.note||'')}${okUrl(t.url)?(t.note?' ':'')+link(t.url,'Open'):''}</span>`:''}</span></label></li>`}).join('')+'</ul>'
+  :'<p class="none">'+ico('check')+'Nothing on the list today</p>';
+ for(const li of $('taskBody').querySelectorAll('li')){const cb=li.querySelector('input');cb.addEventListener('change',()=>{li.classList.toggle('done',cb.checked);if(cb.checked)done[li.dataset.k]=1;else delete done[li.dataset.k];store.set(doneKey,JSON.stringify(done));glanceTasks()})}
+ function glanceTasks(){const left=tasks.length-Object.keys(done).length;glance('gTasks',!tasks.length?'Nothing on the list':left<=0?'All done':left+' of '+tasks.length+' to do'+(tasks[0]&&tasks[0].when&&!done['0:'+tasks[0].text]?', first at '+tasks[0].when:''),left>0&&tasks.some(t=>t.kind==='mail'||t.kind==='job'))}
+ glanceTasks();
+
+ /* closing soon */
+ const t0=new Date();t0.setHours(0,0,0,0);
+ const due=(b.due||[]).map(x=>({...x,dt:new Date(x.date+'T00:00:00')})).filter(x=>!isNaN(x.dt)&&x.dt>=t0&&x.dt-t0<=31*86400000).sort((a,b)=>a.dt-b.dt);
+ if(due.length){const r=due[0],n=Math.round((r.dt-t0)/86400000);glance('gDue',r.what+', '+(n===0?'today':n===1?'tomorrow':r.dt.toLocaleDateString('en-AU',{weekday:'short'})+' '+r.dt.toLocaleDateString('en-AU',{day:'numeric',month:'short'})+' ('+n+' days)'),n<=3)}else glance('gDue','Nothing in the next month');
+ $('dueBody').innerHTML=due.length?due.map(x=>{const n=Math.round((x.dt-t0)/86400000),when=n===0?'Today':n===1?'Tomorrow':x.dt.toLocaleDateString('en-AU',{day:'numeric',month:'short'});
+  return `<li><span class="tm${n<=3?' soon':''}">${esc(when)}<br><span class="l">${n<=1?'':esc(n+' days')}</span></span><span><span class="s">${link(x.url,esc(x.what))}</span>${x.where?`<br><span class="l">${esc(x.where)}</span>`:''}</span></li>`}).join('')
+  :'<li><span class="tm">–</span><span class="l">Nothing closing in the next month</span></li>';
+
+ /* calendar */
+ const c=b.calendar||{};
+ $('calLede').textContent='From '+(c.source||'your calendar')+', in your local time.';
+ let ch='';
+ if(c.next){glance('gNext',c.next.title+', '+c.next.when,/^today/i.test(c.next.when));
+  ch+=`<div class="first"><span class="tile">${ico('clock')}</span><div><p class="k">Next on your calendar</p><p class="w">${link(c.next.url,esc(c.next.title))}</p><p class="m">${esc(c.next.when)}${c.next.where?' · '+esc(c.next.where):''}</p></div></div>`}
+ else{glance('gNext','Nothing on your calendar this week');ch+=`<div class="first"><span class="tile">${ico('check')}</span><div><p class="k">Next on your calendar</p><p class="w">Nothing in the next week</p><p class="m">Your calendar is clear.</p></div></div>`}
+ for(const d of c.days||[]){
+  ch+=`<h3>${ico('cal')}${esc(d.label)}</h3>`;
+  ch+=(d.items||[]).length?'<ul class="ev">'+d.items.map(e=>`<li><span class="tm">${esc(e.time)}</span><span><span class="s">${link(e.url,esc(e.title))}</span>${e.where?`<br><span class="l">${esc(e.where)}</span>`:''}</span></li>`).join('')+'</ul>':'<p class="none">'+ico('check')+'Nothing on</p>';
+ }
+ $('calBody').innerHTML=ch;
+
+ /* mail */
+ const m=b.mail||{},star=m.starred||[],look=m.look||[],rout=m.routine||[],rn=rout.reduce((a,r)=>a+(r.count||0),0);
+ $('mailLede').textContent='Gmail since '+(m.since||'yesterday')+', summarised. Tap one to open it.';
+ glance('gMail',(!m.total?'Nothing new':!look.length?m.total+' new, nothing that needs you':look.length===m.total?(m.total===1?'1 new, worth a look':m.total===2?'2 new, both worth a look':m.total+' new, all worth a look'):look.length+' of '+m.total+' new worth a look')+(star.length?', '+star.length+' starred':''),look.length+star.length>0);
+ const ml=(arr,icon)=>'<ul class="ml">'+arr.map(x=>{const inner=`<span class="f">${esc(x.from)}</span><span class="j">${esc(x.summary)}</span>`;return `<li>${ico(icon)}${okUrl(x.url)?link(x.url,inner):`<span class="row">${inner}</span>`}</li>`}).join('')+'</ul>';
+ let mh=`<p class="count"><span><b>${esc(m.total||0)}</b> new</span><span><b>${look.length}</b> worth a look</span><span><b>${rn}</b> routine</span>${star.length?`<span><b>${star.length}</b> starred</span>`:''}</p>`;
+ if(star.length)mh+='<h3>'+ico('star')+'Starred to act on</h3>'+ml(star,'star');
+ mh+='<h3>'+ico('eye')+'Worth a look</h3>'+(look.length?ml(look,'mail'):'<p class="none">'+ico('check')+'Nothing that needs you</p>');
+ for(const r of rout){const icon=/secur|sign/i.test(r.group)?'shield':'tag';mh+=`<details class="cat"><summary><h3>${ico(icon)}${esc(r.group)} (${esc(r.count)})</h3><svg class="ic more" aria-hidden="true"><use href="#i-down"/></svg></summary><p class="quiet">From ${esc((r.from||[]).join(', '))}.</p></details>`}
+ $('mailBody').innerHTML=mh;
+
+ /* worth knowing */
+ const ex=b.extras||[];
+ $('extra').hidden=!ex.length;$('tocExtra').hidden=!ex.length;$('newsN').textContent='Section '+(ex.length?5:4);
+ $('extraBody').innerHTML=ex.map(x=>`<li>${ico('bulb')}<div><b>${link(x.url,esc(x.title))}</b><span>${esc(x.text)}</span></div></li>`).join('');
+
+ /* news */
+ const nw=b.news||{};
+ $('newsLede').textContent=`The main stories as at ${nw.at||''}, kept calm and short. Tap a headline for the full story. From ${nw.src||'the news'}.`;
+ const li=a=>(a||[]).map(x=>`<li><b>${link(x.u,esc(x.h))}</b><span>${esc(x.s)}</span></li>`).join('');
+ $('nAu').innerHTML=li(nw.au);$('nWorld').innerHTML=li(nw.world);$('nLight').innerHTML=li(nw.light);
+ for(const btn of document.querySelectorAll('button.all')){const u=$(btn.dataset.for),n=u.children.length;u.classList.remove('open');btn.hidden=n<=3;btn.textContent='Show all '+n;btn.onclick=()=>{const o=u.classList.toggle('open');btn.textContent=o?'Show fewer':'Show all '+n}}
+ const top=(nw.au||[])[0]||(nw.world||[])[0];const total=['au','world','light'].reduce((a,k)=>a+(nw[k]||[]).length,0);
+ glance('gNews',top?top.h+(total>1?' and '+(total-1)+' more':''):'No headlines today');
+
+ $('foot').textContent=`Prepared at ${b.prepared||'dawn'} from your Gmail, Outlook calendar, job search and ${nw.src||'the news'}. Encrypted: only your passphrase opens it.`;
+}
+
+/* ---------- flow ---------- */
+let KEY=null,BOX=null;
+function show(which,msg){
+ $('status').hidden=which!=='status';$('lock').hidden=which!=='lock';$('brief').hidden=which!=='brief';
+ if(msg!==undefined)$('statusText').textContent=msg;
+}
+async function fetchJson(u){const r=await fetch(u+'?t='+Date.now(),{cache:'no-store'});if(!r.ok)throw new Error(u+' '+r.status);return r.json()}
+
+async function load(){
+ header();
+ if(!window.crypto||!crypto.subtle){show('status','This browser can\u2019t open encrypted pages here. Open the page over https in Safari or Chrome.');return}
+ try{[KEY,BOX]=await Promise.all([fetchJson('key.json'),fetchJson('brief.enc.json')])}
+ catch(e){show('status','The brief hasn\u2019t been published yet, or the page couldn\u2019t reach it. Press Refresh to try again.');return}
+ const saved=store.get(KEY_STORE);
+ if(saved){
+  try{const jwk=JSON.parse(saved);if(jwk.x!==KEY.pub.x)throw 0;render(await open(BOX,jwk));show('brief');return}
+  catch(e){store.del(KEY_STORE);$('lockMsg').textContent='The passphrase has changed since you last opened this. Enter the new one.'}
+ }
+ show('lock');setTimeout(()=>$('pass').focus(),50);
+}
+
+$('lockForm').addEventListener('submit',async ev=>{
+ ev.preventDefault();
+ const pass=$('pass').value;if(!pass)return;
+ const btn=$('goBtn');btn.disabled=true;btn.textContent='Opening…';$('lockErr').textContent='';
+ try{
+  const jwk=await jwkFromPassphrase(pass.trim(),KEY);
+  const b=await open(BOX,jwk);
+  if($('remember').checked)store.set(KEY_STORE,JSON.stringify(jwk));
+  $('pass').value='';render(b);show('brief');window.scrollTo(0,0);
+ }catch(e){$('lockErr').textContent='That passphrase didn\u2019t open it. Check it and try again.'}
+ finally{btn.disabled=false;btn.textContent='Open brief'}
+});
+
+$('refresh').addEventListener('click',async()=>{
+ const i=$('refresh').querySelector('svg');i.classList.add('spin');
+ const keep=window.scrollY;
+ if($('brief').hidden)await load();
+ else{try{BOX=await fetchJson('brief.enc.json');const saved=store.get(KEY_STORE);if(saved)render(await open(BOX,JSON.parse(saved)));else await load()}catch(e){await load()}}
+ window.scrollTo(0,keep);i.classList.remove('spin');
+});
+$('forget').addEventListener('click',()=>{store.del(KEY_STORE);$('lockMsg').textContent='This device has forgotten the passphrase. Enter it to open the brief again.';show('lock')});
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&BOX&&!$('brief').hidden&&BOX.date<ymd(new Date()))$('refresh').click()});
+
+load();
+}
+</script>
+</body>
+</html>
