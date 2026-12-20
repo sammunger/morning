@@ -10,4 +10,4 @@ The brief itself is encrypted (`brief.enc.json`). The page asks for a passphrase
 - `tools/seal.mjs` checks a day's `brief.json` against `tools/FORMAT.md` and encrypts it
 - `tools/keygen.mjs` makes a new key if the passphrase ever changes
 
-Fonts: Figtree and Source Serif 4, under the SIL Open Font License (see `fonts/`).
+Fonts: Figtree and Cormorant Garamond, under the SIL Open Font License (see `fonts/`).
