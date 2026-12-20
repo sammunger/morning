@@ -29,7 +29,7 @@ picks the holidays for that state.
   "tasks": [                                  // what the day asks for, in order; may be []
     { "text": "Check the fire ban for the trip",   // <= 90 chars, own words
       "at": "2026-12-21T17:30:00+10:30",              // "" if untimed
-      "note": "Before Tuesday's camping trip.",       // <= 200 chars, may be ""
+      "note": "Before Saturday's camping trip.",       // <= 200 chars, may be ""
       "kind": "prep",                                 // calendar | mail | job | prep | other
       "url": "" }
   ],
@@ -127,7 +127,7 @@ Job closing dates: one `due` item per role, so each can be marked Applied or Not
 ## Answers for Ezra
 
 When the reader answers Ezra's questions or marks a role, the page opens an email to themselves
-with the subject "Answers for Ezra". Each run reads those emails (from Sam's own address,
+with the subject "Answers for Ezra". Each run reads those emails (from the reader's own address,
 last 30 days) and uses them: it doesn't ask an answered question again, drops roles marked
 Applied or Not for me from `due`, and lets the answers shape tasks, prep and trip checks.
 
