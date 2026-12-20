@@ -1,6 +1,7 @@
 {
- "name": "Morning brief",
- "short_name": "Morning",
+ "name": "Ezra",
+ "short_name": "Ezra",
+ "description": "Ezra, your morning brief",
  "start_url": "./#today",
  "scope": "./",
  "display": "standalone",

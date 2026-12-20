@@ -115,6 +115,38 @@ else {
   }
 
   list(b.extras, 'extras', 4, (x, w) => { text(x.title, w + '.title', 80); text(x.text, w + '.text', 240); url(x.url, w + '.url'); });
+
+  // Ezra: optional parts
+  text(b.signoff, 'signoff', 120, { optional: true });
+  if (b.answersTo !== undefined && !(typeof b.answersTo === 'string' && /^[^\s@<>"']+@[^\s@<>"']+\.[a-z]{2,}$/i.test(b.answersTo))) bad('answersTo', 'must be an email address');
+  if (b.ask !== undefined) list(b.ask, 'ask', 3, (q, w) => {
+    if (typeof q.id !== 'string' || !/^[a-z0-9-]{3,60}$/.test(q.id)) bad(w + '.id', 'must be a short lower-case id like trip-nights-2027-01-09');
+    text(q.q, w + '.q', 140); text(q.why, w + '.why', 120, { optional: true });
+    if (q.opts !== undefined) { if (!Array.isArray(q.opts) || q.opts.length > 3) bad(w + '.opts', 'must be a list of up to 3'); else q.opts.forEach((o, i) => text(o, `${w}.opts[${i}]`, 30)); }
+  });
+  if (b.evening !== undefined) {
+    const e = b.evening;
+    if (!isObj(e)) bad('evening', 'must be an object');
+    else {
+      text(e.summary, 'evening.summary', 200);
+      if (e.tonight !== undefined) list(e.tonight, 'evening.tonight', 4, (t, w) => { text(t.text, w + '.text', 90); text(t.note, w + '.note', 200, { optional: true }); });
+      if (e.verse !== undefined && e.verse !== null) { if (!isObj(e.verse)) bad('evening.verse', 'must be an object or null'); else { text(e.verse.text, 'evening.verse.text', 240); text(e.verse.ref, 'evening.verse.ref', 40); text(e.verse.version, 'evening.verse.version', 10); } }
+      text(e.rest, 'evening.rest', 200, { optional: true });
+    }
+  }
+  if (b.week !== undefined) {
+    if (!isObj(b.week)) bad('week', 'must be an object');
+    else { list(b.week.ahead, 'week.ahead', 6, (x, w) => { text(x.t, w + '.t', 60); text(x.s, w + '.s', 200); }); text(b.week.focus, 'week.focus', 200, { optional: true }); }
+  }
+  if (b.trips !== undefined) list(b.trips, 'trips', 3, (t, w) => {
+    text(t.place, w + '.place', 80);
+    if (!DATE.test(t.date || '')) bad(w + '.date', 'must be YYYY-MM-DD');
+    text(t.what, w + '.what', 60, { optional: true }); text(t.district, w + '.district', 60, { optional: true });
+    if (!['', 'No rating', 'Moderate', 'High', 'Extreme', 'Catastrophic'].includes(t.rating ?? '')) bad(w + '.rating', 'must be "", No rating, Moderate, High, Extreme or Catastrophic');
+    if (!(t.ban === true || t.ban === false || t.ban === null || t.ban === undefined)) bad(w + '.ban', 'must be true, false or null');
+    if (t.alerts !== undefined) list(t.alerts, w + '.alerts', 4, (a, w2) => { text(a.t, w2 + '.t', 200); url(a.url, w2 + '.url'); });
+    text(t.src, w + '.src', 120, { optional: true }); url(t.url, w + '.url');
+  });
 }
 
 if (errors.length) {

@@ -10,13 +10,14 @@
 <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#141c26">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="Morning">
+<meta name="apple-mobile-web-app-title" content="Ezra">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icon-180.png">
 <link rel="icon" href="icon-192.png">
 <link rel="preload" href="fonts/cormorant-garamond-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
-<title>Morning brief</title>
+<title>Ezra</title>
+<meta name="description" content="Ezra, your morning brief">
 <style>
 @font-face{font-family:Figtree;font-weight:400;font-display:swap;src:url(fonts/figtree-latin-400-normal.woff2) format("woff2")}
 @font-face{font-family:Figtree;font-weight:500;font-display:swap;src:url(fonts/figtree-latin-500-normal.woff2) format("woff2")}
@@ -42,6 +43,8 @@
 --sage:light-dark(#dde8e1,#1d2b25);
 --sage-ink:light-dark(#3e6b55,#9cc7b0);
 --on:light-dark(#fdfbf7,#141c26);
+--night:light-dark(#e4e3ef,#1c2033);
+--night-ink:light-dark(#43477a,#b8bce6);
 --serif:"Cormorant Garamond",Garamond,"Times New Roman",serif;
 --sans:Figtree,system-ui,-apple-system,"Segoe UI",sans-serif}
 *{box-sizing:border-box;min-width:0}
@@ -190,6 +193,7 @@ ul.heads a{font-family:var(--serif);font-weight:600;font-size:23px;line-height:1
 ul.heads a:hover{text-decoration:underline;text-underline-offset:4px;text-decoration-color:var(--brass)}
 
 footer{margin:40px 0 0;padding-top:20px;border-top:1px solid var(--line);color:var(--mute);font-size:13px;text-align:center;line-height:1.6}
+footer .sig .name{display:block;font-size:22px;font-weight:600;margin-top:2px}
 footer .sig{display:block;font-family:var(--serif);font-style:italic;font-size:18px;color:var(--brass-ink);margin-bottom:6px}
 footer button{margin-top:12px;min-height:34px;padding:0 14px;border-radius:999px;border:1px solid var(--line);background:none;font-size:13px;color:var(--mute)}
 
@@ -289,7 +293,133 @@ p.src>a{color:var(--ink);font-weight:600;text-underline-offset:3px;text-decorati
 .status{color:var(--mute);margin-top:24px}
 .spin{animation:spin 1s linear infinite}@keyframes spin{to{transform:rotate(360deg)}}
 @media (prefers-reduced-motion:reduce){.spin{animation:none}.progress i b{transition:none}}
-#v-today>section.p-blue{margin-top:4px}
+
+/* ---------- Ezra: evening, your own to-dos, questions, trips and reading aloud ---------- */
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.view>.lead{margin-top:4px}
+.view>.plain.lead{margin-top:8px}
+.hbtns{display:flex;gap:8px}
+.iconbtn[aria-pressed=true]{background:var(--ink);color:var(--on);border-color:var(--ink)}
+.seg.two{grid-template-columns:repeat(2,1fr);margin:0 0 18px;background:var(--night)}
+.seg.two button{color:var(--night-ink)}
+.p-night{background:var(--night)}
+.p-night .sec-i{background:var(--surface);border-color:var(--night-ink);color:var(--night-ink)}
+.sec-d{margin-left:auto;font-size:14px;color:var(--mute);text-align:right}
+.eve-sum{margin:0 0 12px;font-size:17px;line-height:1.5}
+ul.tmw{border-top-color:color-mix(in srgb,var(--night-ink) 22%,transparent)}
+ul.tmw li{border-bottom-color:color-mix(in srgb,var(--night-ink) 18%,transparent)}
+ul.tmw .tm{color:var(--night-ink)}
+ul.tmw .quiet{font-weight:500;color:var(--mute)}
+ul.ag li.trip .tm{color:light-dark(#9a4a12,#f2a66b)}
+.tmw-sun{display:flex;align-items:center;gap:8px;margin:10px 0 0;font-size:14px;color:var(--mute)}
+.tmw-sun svg{color:var(--brass)}
+.p-sage .verse blockquote{font-size:clamp(22px,5.6vw,25px)}
+.rest{margin:16px 0 0;font-size:17px;line-height:1.55}
+.review{margin:14px 0 0;font-size:15px;color:var(--mute)}
+.review:empty{display:none}
+#windBody .grat{margin-top:20px;padding-top:18px;border-top:1px solid color-mix(in srgb,var(--sage-ink) 22%,transparent)}
+.divider{display:flex;align-items:center;gap:14px;margin:40px 0 -8px;font-size:13px;font-weight:600;color:var(--mute)}
+.divider::before,.divider::after{content:"";flex:1;height:1px;background:var(--line)}
+.lbl+ul.tk{margin-top:-4px}
+#looseWrap{margin-top:14px}
+#tonightBody+#looseWrap{padding-top:14px;border-top:1px solid var(--hair)}
+#tonightBody:empty+#looseWrap{margin-top:0;padding-top:0;border-top:0}
+
+/* lists with actions */
+ul.tk li{display:flex;gap:6px;align-items:flex-start}
+ul.tk li>label{flex:1}
+.acts{display:flex;gap:6px;padding-top:11px}
+.act{display:inline-grid;place-items:center;width:34px;height:34px;border-radius:50%;border:1px solid var(--line);background:transparent;color:var(--mute);text-decoration:none}
+.act svg{width:16px;height:16px}
+.act.rem{color:var(--brass-ink);border-color:color-mix(in srgb,var(--brass) 45%,var(--line))}
+ul.own:empty{display:none}
+#taskBody:empty+ul.own li:first-child{border-top:0}
+#taskBody:not(:empty)+ul.own:not(:empty){border-top:1px solid var(--hair)}
+.addrow{display:flex;gap:8px;margin-top:10px}
+.addrow input{flex:1;font:inherit;font-size:16px;min-height:46px;padding:0 14px;border-radius:12px;border:1px solid var(--line);background:var(--paper);color:var(--ink)}
+.addrow input::placeholder{color:var(--mute);opacity:.85}
+.addrow button{flex:none;width:46px;height:46px;border-radius:50%;border:0;background:var(--ink);color:var(--on);display:grid;place-items:center}
+.hint{margin:8px 0 0;font-size:13px;line-height:1.5;color:var(--mute)}
+.hint a{color:var(--ink);font-weight:600;text-underline-offset:3px;text-decoration-color:var(--brass)}
+
+/* Ezra asks */
+ol.asks{list-style:none;margin:6px 0 0;padding:0}
+ol.asks li{padding:16px 0;border-top:1px solid color-mix(in srgb,var(--brass) 28%,transparent)}
+ol.asks li:first-child{border-top:0;padding-top:8px}
+ol.asks .q{margin:0;font-family:var(--serif);font-weight:600;font-size:22px;line-height:1.25}
+ol.asks .why{margin:4px 0 0;font-size:14px;color:var(--mute)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.chip{min-height:40px;padding:0 16px;border-radius:999px;border:1px solid color-mix(in srgb,var(--brass) 55%,var(--line));background:var(--surface);font-size:15px;font-weight:500;color:var(--ink)}
+.chip[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:var(--on);font-weight:600}
+.ansrow{display:flex;gap:10px;align-items:center;margin-top:10px}
+.ansrow input{flex:1;font:inherit;font-size:16px;min-height:42px;padding:0 12px;border-radius:10px;border:1px solid color-mix(in srgb,var(--brass) 35%,var(--line));background:var(--surface);color:var(--ink)}
+.ansrow input::placeholder{color:var(--mute);opacity:.85}
+.skip{flex:none;background:none;border:0;padding:6px 2px;font-size:14px;color:var(--mute);text-decoration:underline;text-underline-offset:3px}
+.sendrow{margin-top:14px;padding-top:14px;border-top:1px solid color-mix(in srgb,var(--brass) 28%,transparent);display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px}
+#jobSend{border-top-color:color-mix(in srgb,var(--blue-ink) 18%,transparent)}
+.sendrow .hint{flex-basis:100%;margin:0}
+.send{display:inline-flex;align-items:center;gap:8px;min-height:46px;padding:0 20px;border-radius:999px;border:0;background:var(--ink);color:var(--on);font-size:16px;font-weight:600}
+.alt{font-size:14px;color:var(--mute);text-underline-offset:3px}
+.hint.sent{display:flex;gap:8px;align-items:flex-start;color:var(--ink);font-size:14px}
+.hint.sent svg{color:var(--sage-ink);margin-top:1px}
+
+/* trip check: Australian Fire Danger Rating colours */
+.p-trip{background:var(--surface);border:1px solid var(--line);border-left:4px solid light-dark(#d97a2b,#e48d45)}
+.p-trip .sec-i{border-color:light-dark(#d97a2b,#e48d45);color:light-dark(#9a4a12,#f2a66b)}
+.tc+.tc{margin-top:18px;padding-top:18px;border-top:1px solid var(--hair)}
+.tc h4{margin:0;font-family:var(--serif);font-weight:600;font-size:24px;line-height:1.2}
+.tc h4 a{text-underline-offset:3px;text-decoration-color:var(--brass)}
+.tc h4 small{display:block;font-family:var(--sans);font-size:14px;font-weight:400;color:var(--mute);margin-top:2px}
+.fdr{display:flex;align-items:center;gap:14px;margin:12px 0 0;padding:10px 12px;border-radius:12px;background:var(--paper)}
+.fdr small{display:block;font-size:13px;color:var(--mute)}
+.fdr b{font-size:17px}
+.meter{display:grid;grid-template-columns:repeat(4,14px);gap:3px;flex:none}
+.meter i{height:14px;border-radius:3px;opacity:.28}
+.meter i.on{opacity:1;outline:2px solid var(--ink);outline-offset:1px}
+.meter .r-m{background:#64bf30}.meter .r-h{background:#ffe800}.meter .r-e{background:#f78100}.meter .r-c{background:#ad0909}
+.fdr.r-x .meter i{opacity:.22}
+.ban{display:flex;gap:8px;align-items:flex-start;margin:10px 0 0;font-size:15px}
+.ban svg{color:light-dark(#d97a2b,#e48d45);margin-top:2px}
+ul.alerts{list-style:none;margin:10px 0 0;padding:0}
+ul.alerts li{position:relative;padding:8px 0 8px 18px;font-size:15px;line-height:1.45;border-top:1px solid var(--hair)}
+ul.alerts li::before{content:"";position:absolute;left:3px;top:16px;width:6px;height:6px;border-radius:50%;background:var(--brass)}
+ul.alerts a{font-weight:600;text-underline-offset:3px;text-decoration-color:var(--brass)}
+.tc .src{margin:8px 0 0;font-size:13px;color:var(--mute)}
+.strip .trip .dots i:last-child{background:light-dark(#d97a2b,#e48d45)}
+
+/* jobs: applied, not for me */
+.jact{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.jact button,.undo{display:inline-flex;align-items:center;gap:6px;min-height:34px;padding:0 13px;border-radius:999px;border:1px solid color-mix(in srgb,var(--blue-ink) 30%,transparent);background:var(--surface);font-size:13.5px;font-weight:600;color:var(--blue-ink)}
+.jact svg,.undo svg{width:15px;height:15px}
+details.marked{margin-top:6px}
+details.marked summary{cursor:pointer;padding:10px 0;font-size:14px;font-weight:600;color:var(--blue-ink)}
+details.marked li{align-items:center}
+
+/* week ahead and looking back */
+ul.ahead-l{list-style:none;margin:0;padding:0}
+ul.ahead-l li{padding:10px 0;border-top:1px solid color-mix(in srgb,var(--blue-ink) 18%,transparent)}
+ul.ahead-l li:first-child{border-top:0;padding-top:0}
+ul.ahead-l b{display:block;font-weight:600}
+ul.ahead-l span{display:block;color:var(--mute);font-size:15px;line-height:1.45}
+.focus{margin:12px 0 0;padding:12px 14px;border-radius:12px;background:var(--surface);font-family:var(--serif);font-style:italic;font-weight:500;font-size:19px;line-height:1.35;color:var(--blue-ink)}
+#aheadPanel{margin-top:18px}
+#backPanel .review{margin-top:0;color:var(--ink)}
+ul.back-l{list-style:none;margin:8px 0 0;padding:0}
+ul.back-l li{padding:8px 0;border-top:1px solid color-mix(in srgb,var(--sage-ink) 20%,transparent);font-size:15px}
+ul.back-l b{display:block;font-size:13px;font-weight:600;color:var(--sage-ink)}
+
+/* the reading bar */
+.player{position:fixed;left:max(12px,env(safe-area-inset-left,0px));right:max(12px,env(safe-area-inset-right,0px));bottom:calc(78px + env(safe-area-inset-bottom,0px));z-index:6;display:flex;align-items:center;gap:10px;max-width:640px;margin:0 auto;padding:8px 8px 8px 10px;border-radius:18px;background:var(--ink);color:var(--on);box-shadow:0 6px 24px rgb(20 28 38/.25)}
+.player .pl{flex:1;min-width:0;line-height:1.3}
+.player .pl b{display:block;font-size:12px;font-weight:600;opacity:.75}
+.player #pNow{display:block;font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pbtn{flex:none;display:grid;place-items:center;width:40px;height:40px;border-radius:50%;border:1px solid color-mix(in srgb,var(--on) 35%,transparent);background:transparent;color:var(--on)}
+.pv{flex:none;max-width:34%}
+.pv select{width:100%;font:inherit;font-size:13px;min-height:36px;padding:0 6px;border-radius:10px;border:1px solid color-mix(in srgb,var(--on) 35%,transparent);background:transparent;color:var(--on)}
+.pv select option{color:#1f2e3d}
+body.reading main{padding-bottom:calc(170px + env(safe-area-inset-bottom,0px))}
+@media (min-width:900px){.player{bottom:20px}body.reading main{padding-bottom:110px}}
+@media (max-width:380px){.pv{display:none}}
 </style>
 </head>
 <body>
@@ -322,12 +452,23 @@ p.src>a{color:var(--ink);font-weight:600;text-underline-offset:3px;text-decorati
  <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
  <symbol id="i-right" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></symbol>
  <symbol id="i-gift" viewBox="0 0 24 24"><rect x="3" y="8" width="18" height="4" rx="1"/><path d="M12 8v13M19 12v7a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2v-7"/><path d="M7.5 8a2.5 2.5 0 0 1 0-5C11 3 12 8 12 8s1-5 4.5-5a2.5 2.5 0 0 1 0 5"/></symbol>
+ <symbol id="i-moon" viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5Z"/></symbol>
+ <symbol id="i-speaker" viewBox="0 0 24 24"><path d="M11 5 6 9H3v6h3l5 4Z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"/></symbol>
+ <symbol id="i-pause" viewBox="0 0 24 24"><path d="M9 5v14M15 5v14"/></symbol>
+ <symbol id="i-play" viewBox="0 0 24 24"><path d="M7 4.5v15l12-7.5Z"/></symbol>
+ <symbol id="i-ask" viewBox="0 0 24 24"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1.1-4.6A8 8 0 1 1 21 12Z"/><path d="M10 9.5a2 2 0 1 1 2.8 1.8c-.5.3-.8.7-.8 1.2v.5M12 15.5h.01"/></symbol>
+ <symbol id="i-flame" viewBox="0 0 24 24"><path d="M12 22c4 0 7-2.8 7-6.8 0-3.6-2.4-6.2-4.2-8.2-.4 2-1.5 3.4-3 4C12 8 10.6 4.9 8.5 2.5 8.4 6 5 8.6 5 13.6 5 18.6 8 22 12 22Z"/></symbol>
+ <symbol id="i-send" viewBox="0 0 24 24"><path d="M22 2 11 13M22 2l-7 20-4-9-9-4Z"/></symbol>
+ <symbol id="i-x" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></symbol>
+ <symbol id="i-tent" viewBox="0 0 24 24"><path d="M3.5 21 12 4l8.5 17M8 21l4-7 4 7M2 21h20"/></symbol>
+ <symbol id="i-undo" viewBox="0 0 24 24"><path d="M9 14 4 9l5-5"/><path d="M4 9h11a5 5 0 0 1 0 10h-3"/></symbol>
+ <symbol id="i-forward" viewBox="0 0 24 24"><path d="M15 14l5-5-5-5"/><path d="M20 9H9a5 5 0 0 0 0 10h3"/></symbol>
 </svg>
 <header class="head" id="sky">
  <div class="wrap">
-  <div class="head-top"><span id="dateLine">Today</span><button class="iconbtn" id="refresh" type="button" aria-label="Refresh"><svg class="ic" aria-hidden="true"><use href="#i-refresh"/></svg></button></div>
+  <div class="head-top"><span id="dateLine">Today</span><span class="hbtns"><button class="iconbtn" id="speak" type="button" aria-label="Have Ezra read the brief aloud" hidden><svg class="ic" aria-hidden="true"><use href="#i-speaker"/></svg></button><button class="iconbtn" id="refresh" type="button" aria-label="Refresh"><svg class="ic" aria-hidden="true"><use href="#i-refresh"/></svg></button></span></div>
   <h1 class="hello" id="hello">Good morning, Sam.</h1>
-  <p class="gist"><span id="ready">Your brief is ready.</span> <span id="gist"></span></p>
+  <p class="gist"><span id="ready">Ezra has your brief ready.</span> <span id="gist"></span></p>
   <p class="prepared" id="prepared" hidden></p>
   <svg class="arc" id="arc" viewBox="0 0 340 92" role="img" aria-label="The sun's path today"></svg>
   <p class="suns" id="suns"></p>
@@ -336,18 +477,25 @@ p.src>a{color:var(--ink);font-weight:600;text-underline-offset:3px;text-decorati
 </header>
 
 <nav class="tabs" id="tabs" aria-label="Sections" hidden>
- <a class="t-today" href="#today" data-v="today"><svg class="ic" aria-hidden="true"><use href="#i-sun"/></svg>Today<span class="badge" id="bToday" hidden></span></a>
+ <a class="t-today" href="#today" data-v="today"><svg class="ic" aria-hidden="true"><use id="todayIcon" href="#i-sun"/></svg><span id="todayLbl">Today</span><span class="badge" id="bToday" hidden></span></a>
  <a class="t-week" href="#week" data-v="week"><svg class="ic" aria-hidden="true"><use href="#i-cal"/></svg>Week<span class="badge" id="bWeek" hidden></span></a>
  <a class="t-mail" href="#mail" data-v="mail"><svg class="ic" aria-hidden="true"><use href="#i-mail"/></svg>Mail<span class="badge" id="bMail" hidden></span></a>
  <a class="t-news" href="#news" data-v="news"><svg class="ic" aria-hidden="true"><use href="#i-news"/></svg>News</a>
 </nav>
 
+<div class="player" id="player" hidden role="region" aria-label="Ezra reading aloud">
+ <button type="button" class="pbtn" id="pPlay" aria-label="Pause"><svg class="ic" aria-hidden="true"><use id="pPlayIcon" href="#i-pause"/></svg></button>
+ <span class="pl"><b>Ezra is reading</b><span id="pNow" aria-live="off"></span></span>
+ <label class="pv"><span class="vh">Voice</span><select id="pVoice"></select></label>
+ <button type="button" class="pbtn" id="pStop" aria-label="Stop reading"><svg class="ic" aria-hidden="true"><use href="#i-x"/></svg></button>
+</div>
+
 <main id="main">
  <div class="wrap">
 
   <section class="lock" id="lock" hidden aria-labelledby="lockh">
-   <h2 id="lockh">Open your brief</h2>
-   <p id="lockMsg">This page is encrypted. Enter your passphrase once on this device.</p>
+   <h2 id="lockh">Ezra has your brief ready</h2>
+   <p id="lockMsg">It's encrypted, so enter your passphrase once on this device.</p>
    <form id="lockForm" autocomplete="on">
     <input class="hidden-user" type="text" name="username" autocomplete="username" value="morning-brief" tabindex="-1" aria-hidden="true">
     <label class="f" for="pass">Passphrase</label>
@@ -360,24 +508,44 @@ p.src>a{color:var(--ink);font-weight:600;text-underline-offset:3px;text-decorati
    </form>
   </section>
 
-  <p class="status" id="status" aria-live="polite">Loading your brief…</p>
+  <p class="status" id="status" aria-live="polite">Ezra is fetching your brief…</p>
 
   <div id="brief" hidden>
 
-   <!-- TODAY -->
+   <!-- TODAY (sections are put in order for morning or evening by app.js) -->
    <section class="view" id="v-today" tabindex="-1" aria-labelledby="h-today">
     <h2 id="h-today" hidden>Today</h2>
     <p class="note" id="stale" hidden></p>
     <p class="note" id="offline" hidden></p>
     <p class="note" id="install" hidden></p>
 
-    <section class="panel p-blue" aria-labelledby="h-begin">
+    <div class="seg two" id="modeSeg" role="group" aria-label="Which brief" hidden>
+     <button type="button" data-m="evening" aria-pressed="true">Tomorrow</button>
+     <button type="button" data-m="morning" aria-pressed="false">This morning</button>
+    </div>
+
+    <!-- evening -->
+    <section class="panel p-night" id="tmwPanel" aria-labelledby="h-tmw" hidden>
+     <div class="sec-h"><span class="sec-i"><svg class="ic" aria-hidden="true"><use href="#i-moon"/></svg></span><h3 id="h-tmw">Tomorrow</h3><small class="sec-d" id="tmwDate"></small></div>
+     <p class="eve-sum" id="eveSum"></p>
+     <ul class="ag tmw" id="tmwList"></ul>
+     <p class="tmw-sun" id="tmwSun"></p>
+    </section>
+
+    <section class="panel p-paper" id="tonightPanel" aria-labelledby="h-tonight" hidden>
+     <div class="sec-h"><span class="sec-i"><svg class="ic" aria-hidden="true"><use href="#i-list"/></svg></span><h3 id="h-tonight">Tonight</h3></div>
+     <div id="tonightBody"></div>
+     <div id="looseWrap"><span class="lbl">Still open from today</span><ul class="tk" id="looseList"></ul></div>
+    </section>
+
+    <!-- morning -->
+    <section class="panel p-blue" id="beginPanel" aria-labelledby="h-begin">
      <div class="sec-h"><span class="sec-i"><svg class="ic" aria-hidden="true"><use href="#i-sunrise"/></svg></span><h3 id="h-begin">Start the day</h3></div>
-     <div class="begin">
-      <span class="lbl">A verse to begin</span>
+     <div class="begin" id="beginBody">
+      <span class="lbl" id="verseLbl">A verse to begin</span>
       <figure class="verse" id="verse"><blockquote id="vText"></blockquote><figcaption id="vRef"></figcaption></figure>
       <div class="thought" id="thought"><span class="lbl">Thought for today</span><p id="thoughtText"></p></div>
-      <div class="grat">
+      <div class="grat" id="grat">
        <label class="q" for="g0"><svg class="ic" aria-hidden="true"><use href="#i-heart"/></svg><span id="gPrompt"></span></label>
        <ol id="gList"></ol>
        <div class="row"><button type="button" id="gAdd"><svg class="ic" aria-hidden="true"><use href="#i-plus"/></svg>Add another</button><span id="gSaved">Kept on this phone only</span></div>
@@ -386,13 +554,43 @@ p.src>a{color:var(--ink);font-weight:600;text-underline-offset:3px;text-decorati
      </div>
     </section>
 
-    <section class="panel p-paper" aria-labelledby="h-list">
+    <section class="panel p-paper" id="listPanel" aria-labelledby="h-list">
      <div class="sec-h"><span class="sec-i"><svg class="ic" aria-hidden="true"><use href="#i-list"/></svg></span><h3 id="h-list">Today's list</h3></div>
      <div class="progress" id="progress"><i><b></b></i><span></span></div>
      <div id="taskBody"></div>
+     <ul class="tk own" id="todoList"></ul>
+     <form class="addrow" id="todoForm">
+      <label class="vh" for="todoIn">Add a to-do</label>
+      <input id="todoIn" type="text" maxlength="90" enterkeyhint="done" placeholder="Add a to-do" autocomplete="off">
+      <button type="submit" aria-label="Add to-do"><svg class="ic" aria-hidden="true"><use href="#i-plus"/></svg></button>
+     </form>
+     <p class="hint" id="todoHint"></p>
     </section>
 
-    <section class="plain" aria-labelledby="h-up">
+    <section class="panel p-trip" id="tripWrap" aria-labelledby="h-trip" hidden>
+     <div class="sec-h"><span class="sec-i"><svg class="ic" aria-hidden="true"><use href="#i-tent"/></svg></span><h3 id="h-trip">Trip check</h3></div>
+     <div id="tripBody"></div>
+    </section>
+
+    <section class="panel p-brass" id="askWrap" aria-labelledby="h-ask" hidden>
+     <div class="sec-h"><span class="sec-i"><svg class="ic" aria-hidden="true"><use href="#i-ask"/></svg></span><h3 id="h-ask">Ezra asks</h3></div>
+     <p class="sub">Quick answers help him get future briefs and reminders right.</p>
+     <ol class="asks" id="askList"></ol>
+     <div class="sendrow" id="askSend"></div>
+    </section>
+
+    <section class="panel p-sage" id="windPanel" aria-labelledby="h-wind" hidden>
+     <div class="sec-h"><span class="sec-i"><svg class="ic" aria-hidden="true"><use href="#i-sunset"/></svg></span><h3 id="h-wind">Wind down</h3></div>
+     <div class="begin" id="windBody">
+      <figure class="verse" id="eVerse"><blockquote id="eText"></blockquote><figcaption id="eRef"></figcaption></figure>
+      <p class="rest" id="eRest"></p>
+      <p class="review" id="eReview"></p>
+     </div>
+    </section>
+
+    <p class="divider" id="morningDiv" hidden><span>From this morning</span></p>
+
+    <section class="plain" id="upPanel" aria-labelledby="h-up">
      <div class="sec-h"><span class="sec-i"><svg class="ic" aria-hidden="true"><use href="#i-cal"/></svg></span><h3 id="h-up">Coming up</h3></div>
      <ul class="up" id="up"></ul>
     </section>
@@ -402,27 +600,39 @@ p.src>a{color:var(--ink);font-weight:600;text-underline-offset:3px;text-decorati
      <div class="rail" id="rail"></div>
     </section>
 
-    <section class="plain editorial" aria-labelledby="h-heads">
+    <section class="plain editorial" id="headsPanel" aria-labelledby="h-heads">
      <div class="sec-h"><span class="sec-i"><svg class="ic" aria-hidden="true"><use href="#i-news"/></svg></span><h3 id="h-heads">Top stories</h3></div>
      <ul class="heads" id="heads"></ul>
      <a class="more" href="#news">All the news<svg class="ic" aria-hidden="true"><use href="#i-right"/></svg></a>
     </section>
 
-    <footer><span class="sig" id="sig"></span><span id="foot"></span><br><button type="button" id="forget">Forget this device</button></footer>
+    <footer id="todayFoot"><span class="sig"><span id="signoff"></span><span class="name">Ezra</span></span><span id="foot"></span><br><button type="button" id="forget">Forget this device</button></footer>
    </section>
 
    <!-- WEEK -->
    <section class="view" id="v-week" tabindex="-1" aria-labelledby="h-week" hidden>
     <h2 id="h-week">Your week</h2>
     <p class="sub" id="weekSub"></p>
+    <section class="panel p-blue ahead" id="aheadPanel" aria-labelledby="h-ahead" hidden>
+     <div class="sec-h"><span class="sec-i"><svg class="ic" aria-hidden="true"><use href="#i-glance"/></svg></span><h3 id="h-ahead">The week ahead</h3></div>
+     <ul class="ahead-l" id="aheadList"></ul>
+     <p class="focus" id="aheadFocus"></p>
+    </section>
     <div class="strip" id="strip"></div>
     <p class="legend" id="legend"></p>
     <div id="agenda"></div>
-    <section class="panel p-blue" aria-labelledby="h-jobs">
+    <section class="panel p-blue" id="jobsPanel" aria-labelledby="h-jobs">
      <div class="sec-h"><span class="sec-i"><svg class="ic" aria-hidden="true"><use href="#i-clock"/></svg></span><h3 id="h-jobs">Job applications closing</h3></div>
-     <p class="sub">The next 31 days, from your weekly job search.</p>
+     <p class="sub">The next 31 days, from your weekly job search. Mark a role once you've applied or passed on it.</p>
      <div class="runway" id="runway" aria-hidden="true"></div>
      <ul class="jobs" id="jobs"></ul>
+     <details class="marked" id="marked" hidden><summary></summary><ul class="jobs" id="markedList"></ul></details>
+     <div class="sendrow" id="jobSend"></div>
+    </section>
+    <section class="panel p-sage" id="backPanel" aria-labelledby="h-back" hidden>
+     <div class="sec-h"><span class="sec-i"><svg class="ic" aria-hidden="true"><use href="#i-heart"/></svg></span><h3 id="h-back">Looking back</h3></div>
+     <p class="review" id="backDone"></p>
+     <ul class="back-l" id="backList"></ul>
     </section>
    </section>
 
@@ -475,6 +685,15 @@ const words=['No','One','Two','Three','Four','Five','Six','Seven','Eight','Nine'
 const say=(n,w,ws)=>(n<=10?words[n]:n)+' '+(n===1?w:(ws||w+'s'));
 const store={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}},del(k){try{localStorage.removeItem(k)}catch(e){}}};
 const KEY_STORE='morning.key.v1',GRAT_STORE='morning.grat.v1';
+const TODO_STORE='morning.todos.v1',JOB_STORE='morning.jobs.v1',ASK_STORE='morning.ask.v1',VOICE_STORE='morning.voice.v1';
+const IOS=/iPhone|iPad|iPod/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+const readJ=(k,d)=>{try{const v=JSON.parse(store.get(k)||'null');return v==null?d:v}catch(e){return d}};
+const writeJ=(k,v)=>store.set(k,JSON.stringify(v));
+const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,6);
+const dayOf=s=>new Date(s+'T00:00:00');
+const longDate=d=>d.toLocaleDateString('en-AU',{weekday:'long',day:'numeric',month:'long'});
+const endDot=s=>{s=String(s||'').trim();return /[.!?]$/.test(s)?s:s+'.'};
+const lc=n=>String(n<=10?words[n]:n).toLowerCase();
 
 /* ---------- where you are: time zone -> place ---------- */
 const P=(name,lat,lng,st)=>({name,lat,lng,st});
@@ -584,81 +803,217 @@ function route(fromSwipe){
   const top=$('main').getBoundingClientRect().top+window.scrollY;if(window.scrollY>top)window.scrollTo(0,top);}
 }
 window.addEventListener('hashchange',()=>route());
-// swipe left or right between tabs (not on the card rail)
+// swipe left or right between tabs (not on the card rail or anything you type in)
 let sx=0,sy=0,st=0,skip=false;
-$('main').addEventListener('touchstart',e=>{const t=e.touches[0];sx=t.clientX;sy=t.clientY;st=Date.now();skip=!!e.target.closest('.rail,input,.seg,.strip')},{passive:true});
+$('main').addEventListener('touchstart',e=>{const t=e.touches[0];sx=t.clientX;sy=t.clientY;st=Date.now();skip=!!e.target.closest('.rail,input,select,.seg,.strip,.chips,.addrow')},{passive:true});
 $('main').addEventListener('touchend',e=>{if(skip||$('brief').hidden)return;const t=e.changedTouches[0],dx=t.clientX-sx,dy=t.clientY-sy;
  if(Math.abs(dx)>70&&Math.abs(dx)>Math.abs(dy)*1.8&&Date.now()-st<600){const i=VIEWS.indexOf(current)+(dx<0?1:-1);if(i>=0&&i<VIEWS.length)location.hash=VIEWS[i]}},{passive:true});
 
+/* ---------- morning or evening ---------- */
+// From 5 pm (and until 4 am) Today turns to tomorrow: what's on, what to do tonight, and a quiet close to the day.
+let forceMode=null,lastDate='',MODE='morning',lastNatural='';
+function naturalMode(b){const now=new Date(),h=now.getHours(),today=ymd(now);
+ if(b.date===today&&h>=17)return'evening';
+ if(h<4&&b.date===ymd(addDays(startOfDay(now),-1)))return'evening';
+ return'morning'}
+
+/* ---------- things kept on this device ---------- */
+const remHref=t=>'shortcuts://run-shortcut?name='+encodeURIComponent('Ezra to Reminders')+'&input=text&text='+encodeURIComponent(t);
+const remBtn=t=>IOS?`<a class="act rem" href="${esc(remHref(t))}" aria-label="Send to Reminders: ${esc(t)}" title="Send to Reminders">${ico('bell')}</a>`:'';
+function loadTodos(today){
+ let t=readJ(TODO_STORE,[]);if(!Array.isArray(t))t=[];
+ const cut=ymd(addDays(dayOf(today),-8));
+ t=t.filter(x=>x&&typeof x.text==='string'&&(!x.done||(x.doneOn||'')>=cut)).slice(-60);
+ return t}
+let answers={},jobsMarked={},justSent=false;
+const jkey=x=>x.date+'|'+(x.where||x.what);
+
 /* ---------- render ---------- */
-let B=null,OFFLINE=false;
+let B=null,OFFLINE=false,CTX={};
 function render(b){
- B=b;sky();
+ B=b;if(b.date!==lastDate){forceMode=null;lastDate=b.date}
+ lastNatural=naturalMode(b);MODE=forceMode||lastNatural;const EVE=MODE==='evening';
+ sky();
  const now=new Date(),t0=startOfDay(now),today=ymd(now),k1=ymd(addDays(t0,1));
+ const bDay=dayOf(b.date),tmw=addDays(bDay,1),tk=ymd(tmw);
  const prep=b.prepared?new Date(b.prepared):null;
  const state=here?here.st:((PLACES[b.tz]||{}).st||'SA');
- $('gist').textContent=b.summary||'';
- const prepTxt=prep&&!isNaN(prep)?(ymd(prep)===today?'at '+fmtTime(prep):'on '+wkdLong(prep)+' at '+fmtTime(prep)):'';
- $('prepared').hidden=!prepTxt;$('prepared').textContent='Prepared for you '+prepTxt;
- $('sig').textContent=prepTxt?'Prepared for you '+prepTxt:'Prepared for you';
+ const stateOk=h=>!h.states||!h.states.length||h.states.includes(state);
+ const ev=b.evening||{};
+
+ /* header */
+ $('ready').textContent=EVE?'Ezra has tomorrow ready.':'Ezra has your brief ready.';
+ $('gist').textContent=EVE?(ev.summary||'Here is what tomorrow holds.'):(b.summary||'');
+ const prepTxt=prep&&!isNaN(prep)?(ymd(prep)===today?(EVE&&prep.getHours()<12?'this morning at ':'at ')+fmtTime(prep):'on '+wkdLong(prep)+' at '+fmtTime(prep)):'';
+ $('prepared').hidden=!prepTxt;$('prepared').textContent='Prepared by Ezra '+prepTxt;
+ $('todayLbl').textContent=EVE?'Tonight':'Today';$('todayIcon').setAttribute('href',EVE?'#i-moon':'#i-sun');
+ $('signoff').textContent=EVE?'Good night, Sam.':(b.signoff||'Have a good day, Sam.');
 
  /* notes at the top of Today */
  $('stale').hidden=!(b.date<today);
- $('stale').textContent=`This is the brief for ${fmtDate(b.date)}. Today's hasn't arrived yet; it's usually ready before 5${NB}am.`;
+ $('stale').textContent=`This is the brief for ${fmtDate(b.date)}. Ezra usually has the next one ready before 5${NB}am.`;
  $('offline').hidden=!OFFLINE;
  $('offline').textContent=`You're offline, so this is the brief saved on this phone${prep?' at '+fmtTime(prep)+' '+wkdLong(prep):''}.`;
  const standalone=window.navigator.standalone||matchMedia('(display-mode: standalone)').matches;
- const ios=/iPhone|iPad|iPod/.test(navigator.userAgent);
- $('install').hidden=standalone||!ios||store.get('morning.installTip')==='no';
+ $('install').hidden=standalone||!/iPhone|iPad|iPod/.test(navigator.userAgent)||store.get('morning.installTip')==='no';
  $('install').innerHTML='For the full-screen version, tap Share, then Add to Home Screen. It opens like an app and works offline.<button type="button" id="noTip">Hide this</button>';
  const nt=$('noTip');if(nt)nt.onclick=()=>{store.set('morning.installTip','no');$('install').hidden=true};
 
+ /* morning or evening switch (only shown in the evening) */
+ const seg=$('modeSeg');seg.hidden=lastNatural!=='evening'&&!forceMode;
+ for(const btn of seg.querySelectorAll('button')){btn.setAttribute('aria-pressed',btn.dataset.m===MODE);btn.onclick=()=>{const m=btn.dataset.m;forceMode=m===lastNatural?null:m;render(B);window.scrollTo(0,0)}}
+
  /* start the day */
- const v=b.verse;$('verse').hidden=!(v&&v.text);document.querySelector('.begin>.lbl').hidden=!(v&&v.text);
+ const v=b.verse;$('verse').hidden=!(v&&v.text);$('verseLbl').hidden=!(v&&v.text);
  if(v&&v.text){$('vText').textContent='\u201C'+v.text+'\u201D';$('vRef').textContent=v.ref+(v.version?' ('+v.version+')':'')}
  $('thought').hidden=!b.thought;$('thoughtText').textContent=b.thought||'';
+ (EVE?$('windBody'):$('beginBody')).appendChild($('grat'));
  gratitude(b.gratitude);
-
- /* today's list */
- const tasks=b.tasks||[],doneKey='morning.done.'+b.date;
- let done={};try{done=JSON.parse(store.get(doneKey)||'{}')||{}}catch(e){}
- const when=t=>{if(!t.at)return'';const d=new Date(t.at);if(isNaN(d))return'';return(ymd(d)===today?'':wkd(d)+' ')+fmtTime(d)};
- const key=(t,i)=>i+':'+t.text;
- $('taskBody').innerHTML=tasks.length?'<ul class="tk">'+tasks.map((t,i)=>{const k=key(t,i),w=when(t);
-  return `<li class="${done[k]?'done':''}" data-k="${esc(k)}"><label for="t${i}"><input type="checkbox" id="t${i}"${done[k]?' checked':''}><span><span class="t">${w?`<span class="w">${esc(w)}</span>`:''}${esc(t.text)}</span>${t.note||okUrl(t.url)?`<span class="d">${esc(t.note||'')}${okUrl(t.url)?(t.note?' ':'')+link(t.url,'Open'):''}</span>`:''}</span></label></li>`}).join('')+'</ul>'
-  :'<p class="empty">Nothing on the list today.</p>';
- const progress=()=>{const n=tasks.filter((t,i)=>done[key(t,i)]).length,p=$('progress');p.hidden=!tasks.length;
-  p.querySelector('b').style.setProperty('--p',(tasks.length?n/tasks.length*100:0)+'%');p.querySelector('span').textContent=n===tasks.length?'All done':`${n} of ${tasks.length} done`;
-  const left=tasks.length-n,bt=$('bToday');bt.hidden=!left;bt.textContent=left};
- for(const li of $('taskBody').querySelectorAll('li')){const cb=li.querySelector('input');cb.addEventListener('change',()=>{li.classList.toggle('done',cb.checked);if(cb.checked)done[li.dataset.k]=1;else delete done[li.dataset.k];store.set(doneKey,JSON.stringify(done));progress()})}
- progress();
 
  /* calendar, in this device's local time */
  const c=b.calendar||{};
  const evs=(c.events||[]).map(e=>{const s=e.allDay?new Date(e.start+'T00:00:00'):new Date(e.start),en=e.allDay?addDays(new Date(e.start+'T00:00:00'),1):(e.end?new Date(e.end):s);return{...e,s,en}}).filter(e=>!isNaN(e.s)&&e.en>t0&&e.s<addDays(t0,7)).sort((a,z)=>a.s-z.s);
- const hols=(b.holidays||[]).filter(h=>(!h.states||!h.states.length||h.states.includes(state))&&h.date>=today&&h.date<ymd(addDays(t0,7)));
- const nextEv=evs.find(e=>!e.allDay&&e.en>now);
+ const hols=(b.holidays||[]).filter(h=>stateOk(h)&&h.date>=today&&h.date<ymd(addDays(t0,7)));
  const rel=d=>ymd(d)===today?'today':ymd(d)===k1?'tomorrow':wkdLong(d);
- const nx=$('next');
- if(nextEv){nx.hidden=false;nx.innerHTML=`${ico('clock').replace('class="ic"','class="ic nxi"')}<span><small>Next on your calendar, ${esc(rel(nextEv.s))} at ${esc(fmtTime(nextEv.s))}</small><b>${esc(nextEv.title)}</b></span>${ico('right').replace('class="ic"','class="ic go"')}`}
- else{nx.hidden=false;nx.innerHTML=`${ico('check').replace('class="ic"','class="ic nxi"')}<span><small>Your calendar</small><b>Nothing on in the next seven days</b></span>${ico('right').replace('class="ic"','class="ic go"')}`}
+ const onDay=(e,k)=>ymd(e.s)===k||(e.allDay&&e.s<=dayOf(k)&&e.en>dayOf(k));
+ const nextEv=evs.find(e=>!e.allDay&&e.en>now);
 
- /* closing soon */
- const due=(b.due||[]).map(x=>({...x,dt:new Date(x.date+'T00:00:00')})).filter(x=>!isNaN(x.dt)&&x.dt>=t0&&x.dt-t0<=31*86400000).sort((a,z)=>a.dt-z.dt);
+ /* job closing dates, minus the ones you've marked */
+ jobsMarked=readJ(JOB_STORE,{});
+ for(const k of Object.keys(jobsMarked))if(k.slice(0,10)<ymd(addDays(t0,-14)))delete jobsMarked[k];
+ writeJ(JOB_STORE,jobsMarked);
+ const dueAll=(b.due||[]).map(x=>({...x,dt:dayOf(x.date)})).filter(x=>!isNaN(x.dt)&&x.dt>=t0&&x.dt-t0<=31*86400000).sort((a,z)=>a.dt-z.dt);
+ const dueOpen=dueAll.filter(x=>!jobsMarked[jkey(x)]),dueMarked=dueAll.filter(x=>jobsMarked[jkey(x)]);
  const daysTo=d=>Math.round((startOfDay(d)-t0)/86400000);
 
+ /* trips */
+ const trips=(b.trips||[]).filter(t=>t&&t.date>=today).sort((a,z)=>a.date<z.date?-1:1);
+
+ /* ---- today's list: Ezra's items and your own ---- */
+ const tasks=b.tasks||[],doneKey='morning.done.'+b.date;
+ let done=readJ(doneKey,{});
+ let todos=loadTodos(today);writeJ(TODO_STORE,todos);
+ const saveTodos=()=>writeJ(TODO_STORE,todos);
+ const when=t=>{if(!t.at)return'';const d=new Date(t.at);if(isNaN(d))return'';return(ymd(d)===today?'':wkd(d)+' ')+fmtTime(d)};
+ const key=(t,i)=>i+':'+t.text;
+ const laterTask=t=>{if(!t.at)return false;const d=new Date(t.at);return!isNaN(d)&&ymd(d)>b.date};
+ const shownTodos=()=>todos.filter(t=>(!t.day||t.day<=today)&&(!t.done||t.doneOn===today));
+ const taskRow=(t,i,acts)=>{const k=key(t,i),w=when(t),dn=!!done[k];
+  return `<li class="${dn?'done':''}" data-k="${esc(k)}"><label for="t${acts?'l':''}${i}"><input type="checkbox" id="t${acts?'l':''}${i}"${dn?' checked':''}><span><span class="t">${w?`<span class="w">${esc(w)}</span>`:''}${esc(t.text)}</span>${t.note||okUrl(t.url)?`<span class="d">${esc(t.note||'')}${okUrl(t.url)?(t.note?' ':'')+link(t.url,'Open'):''}</span>`:''}</span></label>${acts?`<span class="acts"><button type="button" class="act fwd" aria-label="Carry over to tomorrow: ${esc(t.text)}" title="Carry over to tomorrow">${ico('forward')}</button>${remBtn(t.text)}</span>`:''}</li>`};
+ const todoRow=t=>`<li class="${t.done?'done':''}" data-id="${esc(t.id)}"><label><input type="checkbox"${t.done?' checked':''}><span><span class="t">${esc(t.text)}</span>${t.from==='brief'?'<span class="d">Carried over</span>':''}</span></label><span class="acts">${t.done?'':remBtn(t.text)}<button type="button" class="act del" aria-label="Remove ${esc(t.text)}" title="Remove">${ico('x')}</button></span></li>`;
+
+ const drawList=()=>{
+  $('taskBody').innerHTML=tasks.length?'<ul class="tk">'+tasks.map((t,i)=>taskRow(t,i,false)).join('')+'</ul>':'';
+  const own=shownTodos();
+  $('todoList').innerHTML=own.map(todoRow).join('');
+  if(!tasks.length&&!own.length)$('taskBody').innerHTML='<p class="empty">Nothing on the list today.</p>';
+  progress()};
+ const progress=()=>{const own=shownTodos(),n=tasks.filter((t,i)=>done[key(t,i)]).length+own.filter(t=>t.done).length,tot=tasks.length+own.length,p=$('progress');p.hidden=!tot;
+  p.querySelector('b').style.setProperty('--p',(tot?n/tot*100:0)+'%');p.querySelector('span').textContent=n===tot?'All done':`${n} of ${tot} done`;
+  badges()};
+ $('todoHint').innerHTML=IOS?`Your own to-dos stay on this phone and carry over until they're done. The bell sends one to Reminders through your Ezra to Reminders shortcut. <a href="x-apple-reminderkit://">Open Reminders</a>`:'Your own to-dos stay on this device and carry over until they\u2019re done.';
+ $('todoForm').onsubmit=e=>{e.preventDefault();const v=$('todoIn').value.trim();if(!v)return;todos.push({id:uid(),text:v.slice(0,90),day:today,done:false});saveTodos();$('todoIn').value='';drawList();if(EVE)drawEvening()};
+
+ // one set of handlers for every list on Today
+ const onListClick=e=>{
+  const li=e.target.closest('li');if(!li)return;
+  if(e.target.closest('.rem')){const id=li.dataset.id;if(id){const t=todos.find(x=>x.id===id);if(t){t.rem=true;saveTodos()}}return}
+  if(e.target.closest('.del')){todos=todos.filter(x=>x.id!==li.dataset.id);saveTodos();drawList();if(EVE)drawEvening();return}
+  if(e.target.closest('.fwd')){const k=li.dataset.k,i=+k.split(':')[0],t=tasks[i];if(t){todos.push({id:uid(),text:t.text.slice(0,90),day:tk,done:false,from:'brief'});saveTodos();done[k]='moved';writeJ(doneKey,done);drawList();drawEvening()}return}
+ };
+ const onListChange=e=>{
+  const cb=e.target;if(cb.type!=='checkbox')return;const li=cb.closest('li');
+  if(li.dataset.k!==undefined){if(cb.checked)done[li.dataset.k]=1;else delete done[li.dataset.k];writeJ(doneKey,done)}
+  else if(li.dataset.id){const t=todos.find(x=>x.id===li.dataset.id);if(t){t.done=cb.checked;t.doneOn=cb.checked?today:undefined;saveTodos()}}
+  else if(li.dataset.n!==undefined){const tn=readJ('morning.tonight.'+b.date,{});if(cb.checked)tn[li.dataset.n]=1;else delete tn[li.dataset.n];writeJ('morning.tonight.'+b.date,tn)}
+  li.classList.toggle('done',cb.checked);
+  if(li.closest('#looseList'))setTimeout(()=>{drawList();drawEvening()},350);else if(li.closest('#tonightBody'))badges();else{progress();if(EVE)drawEvening()}};
+ for(const id of ['taskBody','todoList','looseList','tonightBody']){$(id).onclick=onListClick;$(id).onchange=onListChange}
+
+ /* ---- evening: tomorrow, tonight, wind down ---- */
+ const drawEvening=()=>{
+  $('tmwDate').textContent=longDate(tmw);
+  $('eveSum').hidden=true;
+  const rows=[];
+  for(const h of (b.holidays||[]).filter(h=>stateOk(h)&&h.date===tk))rows.push(`<li class="h"><span class="tm">Holiday</span><span class="s">${esc(h.name)}</span></li>`);
+  for(const e of evs.filter(e=>onDay(e,tk)))rows.push(`<li><span class="tm">${esc(e.allDay?'All day':fmtTime(e.s))}</span><span><span class="s">${link(e.url,esc(e.title))}</span>${e.where?`<span class="l">${esc(e.where)}</span>`:''}</span></li>`);
+  for(const t of trips.filter(t=>t.date===tk))rows.push(`<li class="trip"><span class="tm">Trip</span><span><span class="s">${esc(t.place)}</span><span class="l">${esc(ratingText(t))}</span></span></li>`);
+  for(const x of dueOpen.filter(x=>x.date===tk))rows.push(`<li><span class="tm">Closes</span><span><span class="s">${link(x.url,esc(x.where||x.what))}</span><span class="l">${esc(x.what)}</span></span></li>`);
+  for(const t of todos.filter(t=>!t.done&&t.day===tk))rows.push(`<li><span class="tm">List</span><span class="s">${esc(t.text)}</span></li>`);
+  if(!rows.length)rows.push(`<li><span class="tm"></span><span class="s quiet">Nothing on ${esc(c.source||'your calendar')}.</span></li>`);
+  $('tmwList').innerHTML=rows.join('');
+  const pl=skyPlace(),s2=sunTimes(tmw,pl.lat,pl.lng);
+  $('tmwSun').innerHTML=s2?`${ico('sunrise')}Sunrise ${esc(fmtTime(s2.rise))} in ${esc(pl.name)}`:'';
+  // tonight
+  const tn=readJ('morning.tonight.'+b.date,{});
+  const prepItems=(ev.tonight||[]);
+  $('tonightBody').innerHTML=prepItems.length?'<ul class="tk">'+prepItems.map((t,i)=>`<li class="${tn[i]?'done':''}" data-n="${i}"><label for="tn${i}"><input type="checkbox" id="tn${i}"${tn[i]?' checked':''}><span><span class="t">${esc(t.text)}</span>${t.note?`<span class="d">${esc(t.note)}</span>`:''}</span></label></li>`).join('')+'</ul>':'';
+  const loose=tasks.map((t,i)=>[t,i]).filter(([t,i])=>!done[key(t,i)]&&!laterTask(t));
+  const looseOwn=todos.filter(t=>!t.done&&(!t.day||t.day<=b.date));
+  $('looseList').innerHTML=loose.map(([t,i])=>taskRow(t,i,true)).join('')+looseOwn.map(todoRow).join('');
+  $('looseWrap').hidden=!(loose.length+looseOwn.length);
+  if(!prepItems.length&&!(loose.length+looseOwn.length))$('tonightBody').innerHTML='<p class="empty">Nothing left for tonight. Everything from today is done.</p>';
+  // wind down
+  const ev2=ev.verse;$('eVerse').hidden=!(ev2&&ev2.text);
+  if(ev2&&ev2.text){$('eText').textContent='\u201C'+ev2.text+'\u201D';$('eRef').textContent=ev2.ref+(ev2.version?' ('+ev2.version+')':'')}
+  $('eRest').textContent=ev.rest||'';$('eRest').hidden=!ev.rest;
+  const nDone=Object.values(done).filter(x=>x&&x!=='moved').length+todos.filter(t=>t.done&&t.doneOn===b.date).length;
+  const g=(readJ(GRAT_STORE,{})[b.date]||[]).length;
+  const parts=[];if(nDone)parts.push(`${say(nDone,'thing')} ticked off today`);if(g)parts.push(`${lc(g)} ${g===1?'thing':'things'} you were thankful for`);
+  $('eReview').textContent=parts.length?endDot(parts.join(', and ')):'';$('eReview').hidden=!parts.length;
+  badges()};
+
+ /* ---- trip check ---- */
+ $('tripWrap').hidden=!trips.length;
+ $('tripBody').innerHTML=trips.map(t=>{const d=dayOf(t.date),w=t.date===today?'Today':t.date===k1?'Tomorrow':wkdLong(d),r=RATING[t.rating]||'',lvl=LEVELS.indexOf(r);
+  const alerts=(t.alerts||[]).filter(a=>a&&a.t);
+  return `<article class="tc"><h4>${link(t.url,esc(t.place))}<small>${esc(w)}, ${esc(dayMon(d))}${t.what?', '+esc(t.what):''}</small></h4>
+   <div class="fdr r-${r||'x'}"><span class="meter" aria-hidden="true">${LEVELS.map((x,i)=>`<i class="r-${x}${i===lvl?' on':''}"></i>`).join('')}</span><span><small>Fire danger${t.district?' in '+esc(t.district):''}</small><b>${esc(t.rating&&t.rating!==''?t.rating:'Not issued yet')}</b></span></div>
+   <p class="ban">${ico('flame')}<span>${esc(banText(t))}</span></p>
+   ${alerts.length?`<ul class="alerts">${alerts.map(a=>`<li>${esc(a.t)}${okUrl(a.url)?' '+link(a.url,'Details'):''}</li>`).join('')}</ul>`:''}
+   ${t.src?`<p class="src">${esc(t.src)}</p>`:''}</article>`}).join('');
+
+ /* ---- Ezra asks ---- */
+ answers=readJ(ASK_STORE,{});
+ for(const k of Object.keys(answers))if((answers[k].on||'')<ymd(addDays(t0,-60)))delete answers[k];
+ writeJ(ASK_STORE,answers);
+ const drawAsks=()=>{
+  const asks=(b.ask||[]).filter(q=>{const a=answers[q.id];return!(a&&(a.skip||a.sent))});
+  $('askWrap').hidden=!asks.length&&!justSent;
+  $('askList').innerHTML=asks.map(q=>{const a=answers[q.id],opts=q.opts||[],typed=a&&a.a&&!opts.includes(a.a)?a.a:'';
+   return `<li data-id="${esc(q.id)}" class="${a&&a.a?'answered':''}"><p class="q">${esc(q.q)}</p>${q.why?`<p class="why">${esc(q.why)}</p>`:''}${opts.length?`<div class="chips">${opts.map(o=>`<button type="button" class="chip" aria-pressed="${!!(a&&a.a===o)}">${esc(o)}</button>`).join('')}</div>`:''}<div class="ansrow"><input class="ans" type="text" maxlength="140" enterkeyhint="done" placeholder="${opts.length?'Or a short answer':'A short answer'}" aria-label="Answer: ${esc(q.q)}" value="${esc(typed)}"><button type="button" class="skip">Not now</button></div></li>`}).join('');
+  sendRows()};
+ $('askList').onclick=e=>{const li=e.target.closest('li');if(!li)return;const q=(b.ask||[]).find(x=>x.id===li.dataset.id);if(!q)return;
+  const chip=e.target.closest('.chip');
+  if(chip){const o=chip.textContent,a=answers[q.id];if(a&&a.a===o)delete answers[q.id];else answers[q.id]={a:o,q:q.q,on:today};writeJ(ASK_STORE,answers);
+   for(const c2 of li.querySelectorAll('.chip'))c2.setAttribute('aria-pressed',!!(answers[q.id]&&answers[q.id].a===c2.textContent));li.querySelector('.ans').value='';li.classList.toggle('answered',!!answers[q.id]);justSent=false;sendRows();return}
+  if(e.target.closest('.skip')){answers[q.id]={skip:true,on:today};writeJ(ASK_STORE,answers);drawAsks()}};
+ let at=null;
+ $('askList').oninput=e=>{const inp=e.target.closest('.ans');if(!inp)return;const li=inp.closest('li'),q=(b.ask||[]).find(x=>x.id===li.dataset.id);if(!q)return;
+  clearTimeout(at);at=setTimeout(()=>{const v=inp.value.trim();if(v)answers[q.id]={a:v.slice(0,140),q:q.q,on:today};else if(answers[q.id]&&!(q.opts||[]).includes(answers[q.id].a))delete answers[q.id];
+   writeJ(ASK_STORE,answers);if(v)for(const c2 of li.querySelectorAll('.chip'))c2.setAttribute('aria-pressed','false');li.classList.toggle('answered',!!answers[q.id]);justSent=false;sendRows()},350)};
+
+ /* ---- the order of Today ---- */
+ const ORDER=EVE?['modeSeg','tmwPanel','tripWrap','tonightPanel','askWrap','windPanel','morningDiv','upPanel','extraWrap','headsPanel','todayFoot']
+  :['modeSeg','beginPanel','listPanel','tripWrap','askWrap','upPanel','extraWrap','headsPanel','todayFoot'];
+ const view=$('v-today');
+ for(const id of ['tmwPanel','tonightPanel','windPanel','morningDiv','beginPanel','listPanel'])$(id).hidden=!ORDER.includes(id);
+ for(const id of ORDER)view.appendChild($(id));
+  for(const el of view.querySelectorAll('.lead'))el.classList.remove('lead');
+ const first=ORDER.map($).find(el=>!el.hidden&&el.id!=='modeSeg');if(first)first.classList.add('lead');
+
  /* coming up: one row per other tab */
- const m=b.mail||{},star=m.starred||[],look=m.look||[],rout=m.routine||[],rn=rout.reduce((a,r)=>a+(r.count||0),0);
+ const m=b.mail||{},star=m.starred||[],look=m.look||[],rout=m.routine||[];
  const nw=b.news||{};
  let up='';
  const row=(cls,href,icon,label,text)=>`<li><a class="${cls}" href="${href}"><span class="ico">${ico(icon)}</span><span><b>${esc(label)}</b><span class="v">${esc(text)}</span></span>${ico('right').replace('class="ic"','class="ic go"')}</a></li>`;
+ const wk=b.week||{};
+ if(wk.ahead&&wk.ahead.length&&dayOf(b.date).getDay()===0)up+=row('c-week','#week','glance','The week ahead',wk.focus||'Ezra has set out the week');
  if(nextEv)up+=row('c-week','#week','cal','Next event',`${nextEv.title}, ${rel(nextEv.s)} ${fmtTime(nextEv.s)}`);
  if(hols.length){const h=hols[0],d=new Date(h.date+'T12:00:00');up+=row('c-hol','#week','gift','Public holiday',`${h.name}, ${h.date===today?'today':h.date===k1?'tomorrow':wkdLong(d)}`+(hols.length>1?`, then ${hols.length-1} more this week`:''))}
- if(due.length){const r=due[0],n=daysTo(r.dt);up+=row('c-job','#week','clock','Next job closing',`${n===0?'Today':n===1?'Tomorrow':'In '+n+' days'}: ${r.where||r.what}`)}
+ if(dueOpen.length){const r=dueOpen[0],n=daysTo(r.dt);up+=row('c-job','#week','clock','Next job closing',`${n===0?'Today':n===1?'Tomorrow':'In '+n+' days'}: ${r.where||r.what}`)}
  up+=row('c-mail','#mail','mail','Mail',!m.total?'Nothing new overnight':`${say(m.total,'new email')}`+(look.length?`, ${look.length===m.total?(m.total===2?'both':'all'):look.length} worth a look`:', nothing that needs you')+(star.length?`, ${star.length} starred`:''));
  $('up').innerHTML=up;
- const bm=$('bMail'),mc=look.length+star.length;bm.hidden=!mc;bm.textContent=mc;
- const bw=$('bWeek'),todayEvs=evs.filter(e=>ymd(e.s)===today).length;bw.hidden=!todayEvs;bw.textContent=todayEvs;
 
  /* worth knowing */
  const ex=b.extras||[];$('extraWrap').hidden=!ex.length;
@@ -668,33 +1023,62 @@ function render(b){
  const pick=[['Australia',(nw.au||[])[0]],['World',(nw.world||[])[0]],['Something lighter',(nw.light||[])[0]]].filter(p=>p[1]);
  $('heads').innerHTML=pick.map(([k,x])=>`<li><small>${esc(k)}${x.src?', '+esc(x.src):''}</small>${link(x.u,esc(x.h))}</li>`).join('');
 
- $('foot').textContent=`From your Gmail, Outlook calendar, job search and ${nw.src||'the news'}. Encrypted, so only your passphrase opens it. Gratitude notes and ticks stay on this device.`;
+ $('foot').textContent=`From your Gmail, Outlook calendar, job search and ${nw.src||'the news'}. Encrypted, so only your passphrase opens it. Ticks, to-dos and gratitude notes stay on this device, and answers leave it only when you send them to Ezra.`;
+
+ /* header row: what's next */
+ const nx=$('next');nx.hidden=false;
+ const nxRow=(icon,small,big)=>`${ico(icon).replace('class="ic"','class="ic nxi"')}<span><small>${esc(small)}</small><b>${esc(big)}</b></span>${ico('right').replace('class="ic"','class="ic go"')}`;
+ if(EVE){const te=evs.filter(e=>onDay(e,tk)),th=(b.holidays||[]).find(h=>stateOk(h)&&h.date===tk),first=te.find(e=>!e.allDay)||te[0];
+  nx.setAttribute('href','#today');
+  nx.innerHTML=first?nxRow('moon',`First tomorrow${first.allDay?'':', at '+fmtTime(first.s)}`,first.title):th?nxRow('gift','Tomorrow',th.name):nxRow('moon','Tomorrow','Nothing on your calendar')}
+ else{nx.setAttribute('href','#week');
+  nx.innerHTML=nextEv?nxRow('clock',`Next on your calendar, ${rel(nextEv.s)} at ${fmtTime(nextEv.s)}`,nextEv.title):nxRow('check','Your calendar','Nothing on in the next seven days')}
 
  /* ---- week ---- */
  const tzNote=here&&b.tz&&devTz!==b.tz&&PLACES[b.tz]&&here.name!==PLACES[b.tz].name?` Times are in ${here.name} time.`:'';
  $('weekSub').textContent=`${evs.length?say(evs.length,'event')+' in the next seven days':'A clear week'}, from ${c.source||'your calendar'}.${tzNote}`;
+ $('aheadPanel').hidden=!(wk.ahead&&wk.ahead.length);
+ $('aheadList').innerHTML=(wk.ahead||[]).map(x=>`<li><b>${esc(x.t)}</b><span>${esc(x.s)}</span></li>`).join('');
+ $('aheadFocus').textContent=wk.focus||'';$('aheadFocus').hidden=!wk.focus;
  let sh='';
- for(let i=0;i<7;i++){const d=addDays(t0,i),k=ymd(d),n=evs.filter(e=>ymd(e.s)===k||(e.allDay&&e.s<=d&&e.en>d)).length,h=hols.some(x=>x.date===k);
-  sh+=`<button type="button" class="${i===0?'now ':''}${h?'hol':''}" data-day="${k}" aria-label="${esc(d.toLocaleDateString('en-AU',{weekday:'long',day:'numeric',month:'long'}))}${n?', '+plural(n,'event'):''}${h?', public holiday':''}"><span class="dn">${esc(i===0?'Today':wkd(d))}</span><span class="dd">${d.getDate()}</span><span class="dots">${'<i></i>'.repeat(Math.min(n,3))}</span></button>`}
+ for(let i=0;i<7;i++){const d=addDays(t0,i),k=ymd(d),n=evs.filter(e=>onDay(e,k)).length,h=hols.some(x=>x.date===k),tr=trips.some(t=>t.date===k);
+  sh+=`<button type="button" class="${i===0?'now ':''}${h?'hol ':''}${tr?'trip':''}" data-day="${k}" aria-label="${esc(longDate(d))}${n?', '+plural(n,'event'):''}${h?', public holiday':''}${tr?', trip':''}"><span class="dn">${esc(i===0?'Today':wkd(d))}</span><span class="dd">${d.getDate()}</span><span class="dots">${'<i></i>'.repeat(Math.min(n+(tr?1:0),3))}</span></button>`}
  $('strip').innerHTML=sh;
  $('legend').innerHTML=`<span><i></i>Event</span>${hols.length?`<span><s></s>Public holiday in ${esc(state)}</span>`:''}`;
  let ag='';
  for(let i=0;i<7;i++){const d=addDays(t0,i),k=ymd(d);
-  const de=evs.filter(e=>ymd(e.s)===k),dh=hols.filter(h=>h.date===k);
-  if(!de.length&&!dh.length&&i>1)continue;
+  const de=evs.filter(e=>ymd(e.s)===k),dh=hols.filter(h=>h.date===k),dt=trips.filter(t=>t.date===k);
+  if(!de.length&&!dh.length&&!dt.length&&i>1)continue;
   ag+=`<div class="day" id="d-${k}"><h4>${esc(i===0?'Today':i===1?'Tomorrow':wkdLong(d))}<small>${esc(d.toLocaleDateString('en-AU',{weekday:i<2?'long':undefined,day:'numeric',month:'long'}))}</small></h4>`;
-  if(!de.length&&!dh.length)ag+=`<p class="clear">Nothing on.</p>`;
-  else ag+='<ul class="ag">'+dh.map(h=>`<li class="h"><span class="tm">Holiday</span><span class="s">${esc(h.name)}</span></li>`).join('')+de.map(e=>`<li><span class="tm">${esc(e.allDay?'All day':fmtTime(e.s))}</span><span><span class="s">${link(e.url,esc(e.title))}</span>${e.where?`<span class="l">${esc(e.where)}</span>`:''}</span></li>`).join('')+'</ul>';
+  if(!de.length&&!dh.length&&!dt.length)ag+=`<p class="clear">Nothing on.</p>`;
+  else ag+='<ul class="ag">'+dh.map(h=>`<li class="h"><span class="tm">Holiday</span><span class="s">${esc(h.name)}</span></li>`).join('')+dt.map(t=>`<li class="trip"><span class="tm">Trip</span><span><span class="s">${esc(t.place)}</span><span class="l">${esc(ratingText(t))}</span></span></li>`).join('')+de.map(e=>`<li><span class="tm">${esc(e.allDay?'All day':fmtTime(e.s))}</span><span><span class="s">${link(e.url,esc(e.title))}</span>${e.where?`<span class="l">${esc(e.where)}</span>`:''}</span></li>`).join('')+'</ul>';
   ag+='</div>'}
- const later=evs.filter(e=>ymd(e.s)>k1).length+hols.filter(h=>h.date>k1).length;
+ const later=evs.filter(e=>ymd(e.s)>k1).length+hols.filter(h=>h.date>k1).length+trips.filter(t=>t.date>k1).length;
  if(!later)ag+=`<p class="clear" style="margin-top:18px">Nothing else on this week.</p>`;
  $('agenda').innerHTML=ag;
  for(const btn of $('strip').querySelectorAll('button'))btn.onclick=()=>{const el=$('d-'+btn.dataset.day);if(el)el.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'start'});else{const c=$('agenda').lastElementChild;if(c)c.scrollIntoView({block:'center'})}};
- // runway: the next 31 days as a line, a dot for each closing date
- const byDay={};for(const x of due){const n=daysTo(x.dt);(byDay[n]=byDay[n]||[]).push(x)}
+
+ // jobs: runway, the open roles with Applied and Not for me, and the ones you've marked
+ const byDay={};for(const x of dueOpen){const n=daysTo(x.dt);(byDay[n]=byDay[n]||[]).push(x)}
  $('runway').innerHTML=`<span style="left:0">Today</span>`+Object.entries(byDay).map(([n,arr])=>`<i class="${arr.length>1?'many':''}" style="left:${(n/31*100).toFixed(2)}%"></i>`).join('')+`<span style="left:50%">${esc(dayMon(addDays(t0,15)))}</span><span style="left:100%">${esc(dayMon(addDays(t0,31)))}</span>`;
- $('runway').hidden=!due.length;
- $('jobs').innerHTML=due.length?due.map(x=>{const n=daysTo(x.dt);return `<li><span><span class="s">${link(x.url,esc(x.where||x.what))}</span><span class="l">${esc(x.what)}, ${esc(x.dt.toLocaleDateString('en-AU',{weekday:'long',day:'numeric',month:'long'}))}</span></span><span class="pill${n<=3?' soon':''}">${n===0?'Today':n===1?'Tomorrow':n+' days'}</span></li>`}).join(''):'<li><span class="l">Nothing closing in the next month.</span></li>';
+ $('runway').hidden=!dueOpen.length;
+ $('jobs').innerHTML=dueOpen.length?dueOpen.map(x=>{const n=daysTo(x.dt);return `<li data-k="${esc(jkey(x))}"><span><span class="s">${link(x.url,esc(x.where||x.what))}</span><span class="l">${esc(x.what)}, ${esc(longDate(x.dt))}</span><span class="jact"><button type="button" data-s="applied">${ico('check')}Applied</button><button type="button" data-s="no">Not for me</button></span></span><span class="pill${n<=3?' soon':''}">${n===0?'Today':n===1?'Tomorrow':n+' days'}</span></li>`}).join(''):'<li><span class="l">Nothing closing in the next month.</span></li>';
+ $('marked').hidden=!dueMarked.length;
+ $('marked').querySelector('summary').textContent=`Marked (${dueMarked.length})`;
+ $('markedList').innerHTML=dueMarked.map(x=>{const s=jobsMarked[jkey(x)];return `<li data-k="${esc(jkey(x))}"><span><span class="s">${esc(x.where||x.what)}</span><span class="l">${s.s==='applied'?'Applied':'Not for me'}, closes ${esc(dayMon(x.dt))}${s.sent?'. Ezra knows':''}</span></span><button type="button" class="undo">${ico('undo')}Undo</button></li>`}).join('');
+ $('jobsPanel').onclick=e=>{const btn=e.target.closest('button');if(!btn)return;const li=btn.closest('li');if(!li||!li.dataset.k)return;const k=li.dataset.k,x=dueAll.find(y=>jkey(y)===k);
+  if(btn.dataset.s&&x){jobsMarked[k]={s:btn.dataset.s,on:today,label:`${x.where||x.what}, closing ${longDate(x.dt)}`,sent:false};writeJ(JOB_STORE,jobsMarked);justSent=false;render(B)}
+  else if(btn.classList.contains('undo')){delete jobsMarked[k];writeJ(JOB_STORE,jobsMarked);render(B)}};
+
+ // Sundays: looking back over the week (from this device)
+ const isSun=now.getDay()===0;
+ $('backPanel').hidden=!isSun;
+ if(isSun){let nDone=0;const wkAgo=ymd(addDays(t0,-6));
+  for(let i=0;i<7;i++){const dm=readJ('morning.done.'+ymd(addDays(t0,-i)),{});nDone+=Object.values(dm).filter(x=>x&&x!=='moved').length}
+  nDone+=todos.filter(t=>t.done&&(t.doneOn||'')>=wkAgo).length;
+  const g=readJ(GRAT_STORE,{}),gd=Object.keys(g).filter(k=>k>=wkAgo&&k<=today).sort().reverse();
+  $('backDone').textContent=nDone?`${say(nDone,'thing')} ticked off this past week${gd.length?`, and ${lc(gd.reduce((a,k)=>a+g[k].length,0))} things you were thankful for`:''}.`:gd.length?'What you were thankful for this past week:':'Gratitude notes and ticks from the week gather here on Sundays.';
+  $('backList').innerHTML=gd.map(k=>`<li><b>${esc(dayOf(k).toLocaleDateString('en-AU',{weekday:'long',day:'numeric',month:'short'}))}</b>${esc(g[k].join('; '))}</li>`).join('')}
 
  /* ---- mail ---- */
  $('mailCounts').textContent=!m.total?`Nothing new since ${m.since||'yesterday'}.`:`${say(m.total,'new email')} since ${m.since||'yesterday'}. `+(look.length?(look.length===m.total?(m.total===1?'It\u2019s worth a look.':m.total===2?'Both are worth a look.':'All are worth a look.'):`${look.length} of them ${look.length===1?'is':'are'} worth a look.`):'Nothing needs you.');
@@ -717,23 +1101,150 @@ function render(b){
  $('newsSub').textContent=`Calm stories from ${nw.src||'the news'}${nat&&!isNaN(nat)?', as at '+fmtTime(nat)+' '+wkdLong(nat):''}. Political stories are written neutrally, with where each side stands.`;
  const showNews=k=>{const a=nw[k]||[];for(const btn of $('seg').querySelectorAll('button'))btn.setAttribute('aria-pressed',btn.dataset.k===k);
   $('newsBody').innerHTML=a.length?`<div class="story">${link(a[0].u,esc(a[0].h))}<p>${esc(a[0].s)}</p>${extraNews(a[0])}</div><ul class="nw">`+a.slice(1).map(x=>`<li>${link(x.u,esc(x.h))}<p>${esc(x.s)}</p>${extraNews(x)}</li>`).join('')+'</ul>':'<p class="empty">No stories here today.</p>'};
- for(const btn of $('seg').querySelectorAll('button')){const n=(nw[btn.dataset.k]||[]).length;btn.textContent=btn.textContent.replace(/ \(\d+\)$/,'');btn.onclick=()=>showNews(btn.dataset.k)}
+ for(const btn of $('seg').querySelectorAll('button'))btn.onclick=()=>showNews(btn.dataset.k);
  showNews('au');
+
+ /* badges */
+ const badges=()=>{const own=shownTodos();
+  const left=EVE?((ev.tonight||[]).filter((t,i)=>!readJ('morning.tonight.'+b.date,{})[i]).length+tasks.filter((t,i)=>!done[key(t,i)]&&!laterTask(t)).length+todos.filter(t=>!t.done&&(!t.day||t.day<=b.date)).length)
+   :tasks.filter((t,i)=>!done[key(t,i)]).length+own.filter(t=>!t.done).length;
+  const bt=$('bToday');bt.hidden=!left;bt.textContent=left;
+  const bm=$('bMail'),mc=look.length+star.length;bm.hidden=!mc;bm.textContent=mc;
+  const bw=$('bWeek'),todayEvs=evs.filter(e=>ymd(e.s)===today).length;bw.hidden=!todayEvs;bw.textContent=todayEvs};
+
+ drawList();drawEvening();drawAsks();
+
+ // what the read-aloud needs
+ CTX={EVE,today,tk,tmw,evs,nextEv,rel,onDay,trips,dueOpen,stateOk,
+  openItems:()=>tasks.map((t,i)=>[t,i]).filter(([t,i])=>!done[key(t,i)]).map(([t])=>({text:t.text,at:t.at?new Date(t.at):null})).concat(shownTodos().filter(t=>!t.done).map(t=>({text:t.text,at:null}))),
+  total:()=>tasks.length+shownTodos().length,
+  tonight:()=>(ev.tonight||[]).filter((t,i)=>!readJ('morning.tonight.'+b.date,{})[i]),
+  loose:()=>tasks.filter((t,i)=>!done[key(t,i)]&&!laterTask(t)).map(t=>t.text).concat(todos.filter(t=>!t.done&&(!t.day||t.day<=b.date)).map(t=>t.text)),
+  tmwTodos:()=>todos.filter(t=>!t.done&&t.day===tk).map(t=>t.text),
+  asks:()=>(b.ask||[]).filter(q=>{const a=answers[q.id];return!(a&&(a.skip||a.sent||a.a))})};
 }
+
+/* ---------- fire danger ---------- */
+const LEVELS=['m','h','e','c'],RATING={'Moderate':'m','High':'h','Extreme':'e','Catastrophic':'c','No rating':'n'};
+function ratingText(t){return t.rating&&t.rating!=='No rating'?`Fire danger ${t.rating}${t.district?' in '+t.district:''}`:t.rating==='No rating'?'No fire danger rating':'Fire danger rating not out yet'}
+function banText(t){return t.ban===true?'Total fire ban declared':t.ban===false?'No total fire ban':'Total fire bans are declared the afternoon before'}
+
+/* ---------- answers back to Ezra (an email to yourself he reads next run) ---------- */
+function pending(){const out=[];
+ for(const [id,a] of Object.entries(answers))if(a&&a.a&&!a.skip&&!a.sent)out.push({kind:'ask',id,q:a.q||'',a:a.a});
+ for(const [k,j] of Object.entries(jobsMarked))if(j&&!j.sent)out.push({kind:'job',id:k,q:j.label||k.slice(11),a:j.s==='applied'?'Applied':'Not for me'});
+ return out}
+function mailHref(p,plain){
+ const lines=['Answers for Ezra, '+longDate(new Date()),''];
+ for(const x of p)lines.push(x.kind==='ask'?'Ezra asked: '+x.q:'Job: '+x.q,'Sam: '+x.a,'');
+ lines.push('Sent from the morning brief.');
+ const to=B.answersTo,sub=encodeURIComponent('Answers for Ezra'),body=encodeURIComponent(lines.join('\n'));
+ return PHONE&&!plain?`ms-outlook://compose?to=${encodeURIComponent(to)}&subject=${sub}&body=${body}`:`mailto:${to}?subject=${sub}&body=${body}`}
+function markSent(p){for(const x of p){if(x.kind==='ask'&&answers[x.id])answers[x.id].sent=true;if(x.kind==='job'&&jobsMarked[x.id])jobsMarked[x.id].sent=true}
+ writeJ(ASK_STORE,answers);writeJ(JOB_STORE,jobsMarked)}
+const EMAIL=/^[^\s@<>"']+@[^\s@<>"']+\.[a-z]{2,}$/i;
+function sendRows(){
+ const p=pending(),to=B&&B.answersTo&&EMAIL.test(B.answersTo)?B.answersTo:'';
+ let html='';
+ if(justSent)html=`<p class="hint sent">${ico('check')}<span>Your answers are in a new email${PHONE?' in Outlook':''}. Once it's sent, Ezra reads it before your next brief.</span></p>`;
+ else if(p.length&&!to)html=`<p class="hint">Saved on this device.</p>`;
+ else if(p.length){const what=p.some(x=>x.kind==='job')?'update':'answer';html=`<button type="button" class="send">${ico('send')}Send ${p.length===1?'your '+what:lc(p.length)+' '+what+'s'} to Ezra</button>${PHONE?`<a class="alt" href="#">Use Mail instead</a>`:''}<p class="hint">Opens an email to yourself${PHONE?' in Outlook':''}, ready to send. Ezra reads it before your next brief.</p>`}
+ for(const id of ['askSend','jobSend']){const el=$(id);el.innerHTML=html;el.hidden=!html;
+  const go=plain=>e=>{e.preventDefault();const h=mailHref(p,plain);markSent(p);justSent=true;sendRows();location.href=h};
+  const s=el.querySelector('.send');if(s)s.onclick=go(false);
+  const a=el.querySelector('.alt');if(a)a.onclick=go(true)}
+ if(justSent)$('askWrap').hidden=false;
+}
+
+/* ---------- Ezra reads it aloud (the phone's own voices, nothing leaves the device) ---------- */
+const SY=window.speechSynthesis||null;
+let voices=[],vPick=null,queue=[],qi=0,TOK=0,paused=false,fails=0;
+function loadVoices(){
+ if(!SY)return;voices=(SY.getVoices()||[]).filter(v=>/^en/i.test(v.lang));
+ const saved=store.get(VOICE_STORE),prefer=[/^Lee\b/,/^Gordon\b/,/^Daniel\b/,/^Arthur\b/,/^Oliver\b/,/^Malcolm\b/];
+ const score=v=>{let s=0;const i=prefer.findIndex(r=>r.test(v.name));if(i>=0)s+=100-i*5;if(/en[-_]AU/i.test(v.lang))s+=20;else if(/en[-_]GB/i.test(v.lang))s+=12;if(/Enhanced|Premium|Neural|Natural/i.test(v.name))s+=8;if(v.localService)s+=2;return s};
+ vPick=voices.find(v=>v.voiceURI===saved)||voices.slice().sort((a,z)=>score(z)-score(a))[0]||null;
+ $('pVoice').innerHTML=voices.map(v=>`<option value="${esc(v.voiceURI)}"${v===vPick?' selected':''}>${esc(v.name)} (${esc(v.lang)})</option>`).join('');
+ $('pVoice').parentElement.hidden=voices.length<2}
+if(SY){$('speak').hidden=false;loadVoices();if('onvoiceschanged' in SY)SY.onvoiceschanged=loadVoices}
+function speechLines(){
+ const b=B,c=CTX,L=[],tm=d=>fmtTime(d).replace(/\u00a0/g,' '),m=b.mail||{},look=m.look||[],star=m.starred||[];
+ const tripLine=t=>{const w=t.date===c.today?'today':t.date===c.tk?'tomorrow':'on '+wkdLong(dayOf(t.date));
+  let s=`For ${t.place} ${w}: `+(t.rating&&t.rating!=='No rating'?`fire danger is ${t.rating}${t.district?' in the '+t.district:''}.`:t.rating==='No rating'?'there is no fire danger rating.':'the fire danger rating isn\u2019t out yet.');
+  L.push(s);if(t.ban===true)L.push('A total fire ban has been declared.');const a=(t.alerts||[])[0];if(a&&a.t)L.push(endDot(a.t))};
+ const askLines=()=>{const q=c.asks();if(!q.length)return;L.push(q.length===1?'I have one quick question for you on the page.':`I have ${lc(q.length)} quick questions for you on the page.`);q.forEach(x=>L.push(x.q))};
+ if(!c.EVE){
+  L.push(`${$('hello').textContent} It's ${longDate(new Date())}.`);
+  if(b.summary)L.push(b.summary);
+  if(c.nextEv)L.push(`Next on your calendar: ${c.nextEv.title}, ${c.rel(c.nextEv.s)} at ${tm(c.nextEv.s)}.`);
+  const open=c.openItems();
+  if(open.length){L.push(open.length===1?'There is one thing on today\u2019s list.':`There are ${lc(open.length)} things on today's list.`);open.forEach(o=>{let w='';if(o.at&&!isNaN(o.at)){const r=c.rel(o.at);w=(r==='today'?'At ':r==='tomorrow'?'Tomorrow at ':'On '+r+' at ')+tm(o.at)+', '}L.push(w+endDot(o.text))})}
+  else if(c.total())L.push('Everything on today\u2019s list is done.');
+  c.trips.slice(0,2).forEach(tripLine);
+  if(m.total){L.push(`${say(m.total,'new email')} overnight${look.length?`, ${look.length===m.total?(m.total===2?'both':'all'):lc(look.length)} worth a look`:''}.`);star.concat(look).forEach(x=>L.push(`${x.from}. ${endDot(x.summary)}`))}
+  else L.push('No new email overnight.');
+  const soon=c.dueOpen.filter(x=>x.dt-startOfDay(new Date())<=7*86400000);
+  if(soon.length)soon.forEach(x=>L.push(`${x.where||x.what} closes ${c.rel(x.dt)}.`));
+  else if(c.dueOpen.length){const x=c.dueOpen[0];L.push(`The next job application closes on ${longDate(x.dt)}: ${x.where||x.what}.`)}
+  askLines();
+  if(b.verse&&b.verse.text)L.push(`Your verse this morning is from ${b.verse.ref}.`,b.verse.text);
+  if(b.thought)L.push(b.thought);
+  const nw=b.news||{},hs=[(nw.au||[])[0],(nw.world||[])[0],(nw.light||[])[0]].filter(Boolean);
+  if(hs.length){L.push('In the news.');hs.forEach(x=>L.push(endDot(x.h)))}
+  L.push(b.signoff||'Have a good day, Sam.');
+ }else{
+  const ev=b.evening||{};
+  L.push(`Good evening, Sam. Here's tomorrow, ${longDate(c.tmw)}.`);
+  if(ev.summary)L.push(ev.summary);
+  const hol=(b.holidays||[]).filter(h=>c.stateOk(h)&&h.date===c.tk);hol.forEach(h=>L.push(`Tomorrow is ${endDot(h.name)}`));
+  const te=c.evs.filter(e=>c.onDay(e,c.tk));
+  if(te.length)te.forEach(e=>L.push(e.allDay?`All day: ${endDot(e.title)}`:`At ${tm(e.s)}: ${endDot(e.title)}`));else L.push('Nothing is on your calendar tomorrow.');
+  const tt=c.tmwTodos();if(tt.length)L.push('On your list for tomorrow: '+endDot(tt.join('; ')));
+  c.trips.filter(t=>t.date===c.tk).forEach(tripLine);
+  c.dueOpen.filter(x=>x.date===c.tk).forEach(x=>L.push(`${x.where||x.what} closes tomorrow.`));
+  const tn=c.tonight();if(tn.length){L.push(tn.length===1?'One thing for tonight.':`${say(tn.length,'thing')} for tonight.`);tn.forEach(t=>L.push(endDot(t.text)))}
+  const lo=c.loose();if(lo.length){L.push(lo.length===1?'One thing from today is still open.':`${say(lo.length,'thing')} from today are still open.`);lo.forEach(t=>L.push(endDot(t)))}
+  askLines();
+  if(ev.verse&&ev.verse.text)L.push(`To close the day, from ${ev.verse.ref}.`,ev.verse.text);
+  if(ev.rest)L.push(ev.rest);
+  L.push('Good night, Sam.');
+ }
+ // speak in short pieces so long passages don't stall
+ const out=[];for(const s of L.map(x=>String(x).replace(/\u00a0/g,' ').replace(/\s+/g,' ').trim()).filter(Boolean)){if(s.length<=220){out.push(s);continue}
+  let cur='';for(const part of s.split(/(?<=[.;:!?])\s+/)){if((cur+' '+part).trim().length>220&&cur){out.push(cur);cur=part}else cur=(cur+' '+part).trim()}if(cur)out.push(cur)}
+ return out}
+function sayNext(){
+ if(qi>=queue.length){stopReading();return}
+ const tok=++TOK,u=new SpeechSynthesisUtterance(queue[qi]);
+ if(vPick){u.voice=vPick;u.lang=vPick.lang}else u.lang='en-AU';
+ u.rate=1;u.pitch=1;
+ u.onstart=()=>{fails=0};
+ u.onend=()=>{if(tok!==TOK)return;qi++;sayNext()};
+ u.onerror=e=>{if(tok!==TOK)return;if(e.error==='interrupted'||e.error==='canceled')return;
+  if(++fails>=2){TOK++;SY.cancel();$('pNow').textContent='This device couldn\u2019t read the brief aloud. Check that a voice is installed in its settings.';setTimeout(stopReading,5000);return}
+  qi++;sayNext()};
+ $('pNow').textContent=queue[qi];SY.speak(u)}
+function setPlayIcon(){$('pPlayIcon').setAttribute('href',paused?'#i-play':'#i-pause');$('pPlay').setAttribute('aria-label',paused?'Carry on reading':'Pause')}
+function startReading(){if(!SY||!B)return;TOK++;SY.cancel();loadVoices();queue=speechLines();qi=0;paused=false;fails=0;setPlayIcon();$('player').hidden=false;document.body.classList.add('reading');$('speak').setAttribute('aria-pressed','true');sayNext()}
+function stopReading(){TOK++;if(SY)SY.cancel();paused=false;$('player').hidden=true;document.body.classList.remove('reading');$('speak').setAttribute('aria-pressed','false')}
+$('speak').addEventListener('click',()=>$('player').hidden?startReading():stopReading());
+$('pStop').addEventListener('click',stopReading);
+$('pPlay').addEventListener('click',()=>{if(!SY)return;if(paused){SY.resume();paused=false;if(!SY.speaking){sayNext()}}else{SY.pause();paused=true}setPlayIcon()});
+$('pVoice').addEventListener('change',()=>{vPick=voices.find(v=>v.voiceURI===$('pVoice').value)||vPick;if(vPick)store.set(VOICE_STORE,vPick.voiceURI);if(!$('player').hidden){TOK++;SY.cancel();paused=false;setPlayIcon();setTimeout(sayNext,60)}});
 
 /* ---------- flow ---------- */
 let KEY=null,BOX=null;
 function show(which,msg){
  $('status').hidden=which!=='status';$('lock').hidden=which!=='lock';$('brief').hidden=which!=='brief';$('tabs').hidden=which!=='brief';
  if(msg!==undefined)$('status').textContent=msg;
- if(which==='brief')route();
+ if(which==='brief')route();else stopReading();
 }
 async function fetchJson(u){const r=await fetch(u+'?t='+Date.now(),{cache:'no-store'});if(!r.ok)throw new Error(u+' '+r.status);if(r.headers.get('x-morning-offline'))OFFLINE=true;return r.json()}
 async function load(){
  sky();OFFLINE=false;
  if(!S){show('status','This browser can\u2019t open encrypted pages here. Open the page over https in Safari or Chrome.');return}
  try{[KEY,BOX]=await Promise.all([fetchJson('key.json'),fetchJson('brief.enc.json')])}
- catch(e){show('status',navigator.onLine===false?'You\u2019re offline and this phone hasn\u2019t saved a brief yet. Open it once while online.':'The brief couldn\u2019t be reached. Press refresh to try again.');return}
+ catch(e){show('status',navigator.onLine===false?'You\u2019re offline and this phone hasn\u2019t saved a brief yet. Open it once while online.':'Ezra couldn\u2019t reach the brief. Press refresh to try again.');return}
  const saved=store.get(KEY_STORE);
  if(saved){
   try{const jwk=JSON.parse(saved);if(jwk.x!==KEY.pub.x)throw 0;render(await open(BOX,jwk));show('brief');return}
@@ -758,8 +1269,8 @@ $('refresh').addEventListener('click',async()=>{
  i.classList.remove('spin');
 });
 $('forget').addEventListener('click',()=>{store.del(KEY_STORE);$('lockMsg').textContent='This device has forgotten the passphrase. Enter it to open the brief again.';show('lock');window.scrollTo(0,0)});
-document.addEventListener('visibilitychange',()=>{if(document.visibilityState!=='visible')return;sky();if(BOX&&!$('brief').hidden&&BOX.date<ymd(new Date()))$('refresh').click();else if(B&&!$('brief').hidden)render(B)});
-setInterval(()=>{if(document.visibilityState==='visible')sky()},60000);
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState!=='visible')return;sky();if(BOX&&!$('brief').hidden&&BOX.date<ymd(new Date()))$('refresh').click();else if(B&&!$('brief').hidden&&$('player').hidden&&!document.activeElement.matches('input'))render(B)});
+setInterval(()=>{if(document.visibilityState!=='visible')return;sky();if(B&&!$('brief').hidden&&naturalMode(B)!==lastNatural&&!document.activeElement.matches('input'))render(B)},60000);
 let rz=0;window.addEventListener('resize',()=>{clearTimeout(rz);rz=setTimeout(sky,150)});
 if('serviceWorker' in navigator&&location.protocol==='https:'||location.hostname==='127.0.0.1')navigator.serviceWorker&&navigator.serviceWorker.register('sw.js').catch(()=>{});
 load();

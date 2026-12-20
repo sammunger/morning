@@ -83,6 +83,54 @@ picks the holidays for that state.
 }
 ```
 
+## Ezra's optional parts
+
+The page works without any of these; add them when there is something true to say.
+
+```jsonc
+{
+  "signoff": "Enjoy the rest of your Sunday, Sam. Monday's brief will be ready before five.",  // <= 120, Ezra's closing line
+  "answersTo": "you@example.com",       // where the page's "Send to Ezra" email goes (Sam's own address)
+
+  "ask": [                                    // 0 to 3 short, polite questions; only when an answer would change a future brief or reminder
+    { "id": "campsite-booked-2027-01-09",  // lower-case, stable for the same question (the page hides ids already answered or skipped)
+      "q": "Is your the campground campsite booked and paid?",   // <= 140
+      "why": "Sites must be booked online before you arrive.", // <= 120, optional
+      "opts": ["Booked", "Not yet"] }                          // optional, up to 3 quick answers of <= 30
+  ],
+
+  "evening": {                                // what Today shows from 5 pm: tomorrow at a glance
+    "summary": "One calm sentence about tomorrow.",            // <= 200
+    "tonight": [ { "text": "Check your the campground booking", "note": "Why, in a line." } ],  // 0 to 4 things worth doing tonight for tomorrow
+    "verse": { "text": "…", "ref": "Psalm 4:8", "version": "NET" },   // a short evening verse, or null
+    "rest": "One quiet line to close the day."                 // <= 200, optional
+  },
+
+  "week": {                                   // Sundays only: the week ahead
+    "ahead": [ { "t": "Tuesday: the trip", "s": "One line on it." } ],   // up to 6; t <= 60, s <= 200
+    "focus": "One gentle line on what would make the week go well."         // <= 200, optional
+  },
+
+  "trips": [                                  // outdoor places on the calendar in the next 7 days, up to 3
+    { "place": "Example National Park", "date": "2027-01-09", "what": "Camping at the campground",
+      "district": "Mount Lofty Ranges",       // the fire weather district
+      "rating": "",                           // "", "No rating", "Moderate", "High", "Extreme" or "Catastrophic" ("" = not issued yet)
+      "ban": null,                            // true, false, or null if not declared yet
+      "alerts": [ { "t": "Park closure, fire restriction or booking notice, in own words", "url": "https://…" } ],  // up to 4
+      "src": "Checked 4:40 am with NPWS SA and the CFS.", "url": "https://…" }
+  ]
+}
+```
+
+Job closing dates: one `due` item per role, so each can be marked Applied or Not for me on the page.
+
+## Answers for Ezra
+
+When Sam answers Ezra's questions or marks a role, the page opens an email to himself
+with the subject "Answers for Ezra". Each run reads those emails (from Sam's own address,
+last 30 days) and uses them: it doesn't ask an answered question again, drops roles marked
+Applied or Not for me from `due`, and lets the answers shape tasks, prep and trip checks.
+
 ## Verse log
 
 `tools/verses-used.txt` lists past verse references (date and reference only).
