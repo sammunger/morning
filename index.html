@@ -35,7 +35,8 @@
 --line:light-dark(#ddd7cc,#2b3644);
 --hair:light-dark(#e8e3d9,#232e3b);
 --brass:light-dark(#b8893f,#d3a75e);
---brass-ink:light-dark(#86662b,#dcbb80);
+--brass-ink:light-dark(#7a5c22,#dcbb80);
+--brass-tint:light-dark(#f1e6d1,#2a2418);
 --blue:light-dark(#d6e5ef,#1e2c3b);
 --blue-ink:light-dark(#2f5573,#9dc0dc);
 --sage:light-dark(#dde8e1,#1d2b25);
@@ -100,8 +101,25 @@ main{padding-bottom:calc(100px + env(safe-area-inset-bottom,0px))}
 @media (prefers-reduced-motion:no-preference){.view.enter{animation:enter .2s ease-out}@keyframes enter{from{opacity:.35;transform:translateX(var(--dx,0))}to{opacity:1;transform:none}}}
 
 /* shared type */
-h2{font-family:var(--serif);font-weight:600;font-size:36px;line-height:1.08;margin:0 0 4px}
-h3{font-family:var(--serif);font-weight:600;font-size:27px;line-height:1.15;margin:34px 0 10px;padding-top:22px;border-top:1px solid var(--line)}
+h2{font-family:var(--serif);font-weight:600;font-size:38px;line-height:1.08;margin:0 0 8px}
+.view>h2::after{content:"";display:block;width:44px;height:2px;margin-top:10px;background:var(--brass)}
+h3{font-family:var(--serif);font-weight:600;font-size:27px;line-height:1.15;margin:0}
+
+/* sections: each one framed so it reads as its own block */
+.panel{margin:30px -10px 0;padding:20px 20px 22px;border-radius:20px}
+.panel:first-child{margin-top:0}
+.p-blue{background:var(--blue)}
+.p-sage{background:var(--sage)}
+.p-brass{background:var(--brass-tint)}
+.p-paper{background:var(--surface);border:1px solid var(--line)}
+.plain{margin-top:36px}
+.editorial{margin-top:40px;padding-top:18px;border-top:2px solid var(--ink)}
+.sec-h{display:flex;align-items:center;gap:12px;margin:0 0 14px}
+.sec-i{display:inline-grid;place-items:center;width:38px;height:38px;border-radius:50%;border:1px solid var(--brass);color:var(--brass-ink);flex:none}
+.sec-i svg{width:19px;height:19px}
+.p-blue .sec-i,.p-sage .sec-i,.p-brass .sec-i{background:var(--surface)}
+.p-brass ul.ml .av{background:var(--surface);color:var(--brass-ink)}
+#mailBody .panel:first-child{margin-top:18px}
 .sub{color:var(--mute);margin:0 0 6px;font-size:15px}
 .note{background:var(--surface);border:1px solid var(--line);padding:11px 14px;border-radius:12px;margin:0 0 18px;font-size:15px}
 .note button{background:none;border:0;padding:0;margin-left:6px;text-decoration:underline;text-underline-offset:3px;color:var(--mute)}
@@ -109,7 +127,7 @@ h3{font-family:var(--serif);font-weight:600;font-size:27px;line-height:1.15;marg
 .more{display:inline-flex;align-items:center;gap:6px;margin-top:14px;min-height:42px;padding:0 18px;border-radius:999px;border:1px solid var(--line);background:transparent;font-size:15px;font-weight:600;color:var(--ink);text-decoration:none}
 
 /* ---------- today: a verse, a thought, a moment of thanks ---------- */
-.begin{padding-top:4px}
+.begin{padding-top:0}
 .verse{margin:0}
 .verse blockquote{margin:0;font-family:var(--serif);font-style:italic;font-weight:500;font-size:clamp(23px,6vw,27px);line-height:1.3;text-wrap:pretty}
 .verse figcaption{margin-top:8px;font-size:13px;color:var(--mute)}
@@ -155,7 +173,7 @@ ul.up span.v{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:
 ul.up .go{color:var(--mute)}
 
 /* worth knowing: cards you swipe */
-.rail{scroll-padding-inline:22px;display:grid;grid-auto-flow:column;grid-auto-columns:min(78%,290px);gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding:2px 22px 8px;margin:0 -22px;scrollbar-width:none;overscroll-behavior-x:contain}
+.rail{scroll-padding-inline:20px;display:grid;grid-auto-flow:column;grid-auto-columns:min(80%,290px);gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding:2px 20px 4px;margin:0 -20px;scrollbar-width:none;overscroll-behavior-x:contain}
 .rail::-webkit-scrollbar{display:none}
 .rail article{scroll-snap-align:start;background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:16px 16px 18px}
 .rail h4{font-family:var(--serif);font-weight:600;font-size:21px;line-height:1.2;margin:8px 0 6px}
@@ -171,7 +189,7 @@ ul.heads small{display:block;font-size:13px;font-weight:600;color:var(--brass-in
 ul.heads a{font-family:var(--serif);font-weight:600;font-size:23px;line-height:1.2;text-decoration:none}
 ul.heads a:hover{text-decoration:underline;text-underline-offset:4px;text-decoration-color:var(--brass)}
 
-footer{margin:44px 0 0;padding-top:20px;border-top:1px solid var(--line);color:var(--mute);font-size:13px;text-align:center;line-height:1.6}
+footer{margin:40px 0 0;padding-top:20px;border-top:1px solid var(--line);color:var(--mute);font-size:13px;text-align:center;line-height:1.6}
 footer .sig{display:block;font-family:var(--serif);font-style:italic;font-size:18px;color:var(--brass-ink);margin-bottom:6px}
 footer button{margin-top:12px;min-height:34px;padding:0 14px;border-radius:999px;border:1px solid var(--line);background:none;font-size:13px;color:var(--mute)}
 
@@ -189,36 +207,39 @@ footer button{margin-top:12px;min-height:34px;padding:0 14px;border-radius:999px
 .legend span{display:inline-flex;align-items:center;gap:6px}
 .legend i{width:6px;height:6px;border-radius:50%;background:var(--brass)}
 .legend s{width:16px;height:3px;border-radius:2px;background:var(--sage-ink)}
-.day{margin-top:26px}
-.day h4{display:flex;align-items:baseline;gap:10px;margin:0 0 4px;font-family:var(--serif);font-weight:600;font-size:24px}
+.day{margin-top:14px;background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:14px 16px 4px}
+#agenda{margin-top:18px}
+.day h4{display:flex;align-items:baseline;gap:10px;margin:0 0 6px;font-family:var(--serif);font-weight:600;font-size:24px}
 .day h4 small{font-family:var(--sans);font-size:14px;font-weight:400;color:var(--mute)}
-ul.ag{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
-ul.ag li{display:grid;grid-template-columns:5.6em minmax(0,1fr);gap:12px;align-items:baseline;padding:12px 0;border-bottom:1px solid var(--hair)}
+ul.ag{list-style:none;margin:0 0 6px;padding:0;border-top:1px solid var(--hair)}
+ul.ag li{display:grid;grid-template-columns:5.6em minmax(0,1fr);gap:12px;align-items:baseline;padding:11px 0;border-bottom:1px solid var(--hair)}
+ul.ag li:last-child{border-bottom:0}
 ul.ag .tm{font-weight:600;color:var(--brass-ink);font-variant-numeric:tabular-nums}
 ul.ag .s{font-weight:600}
 ul.ag a{text-decoration:none}ul.ag a:hover{text-decoration:underline;text-decoration-color:var(--brass)}
 ul.ag .l{display:block;color:var(--mute);font-size:15px}
 ul.ag li.h .tm,ul.ag li.h .s{color:var(--sage-ink)}
-.clear{color:var(--mute);margin:4px 0 0}
+.clear{color:var(--mute);margin:2px 0 10px}
 .runway{position:relative;height:44px;margin:16px 6px 4px}
 .runway::before{content:"";position:absolute;left:0;right:0;top:18px;height:1.5px;background:var(--ink);opacity:.4}
-.runway i{position:absolute;top:13px;width:12px;height:12px;margin-left:-6px;border-radius:50%;background:var(--paper);border:2px solid var(--brass)}
+.runway i{position:absolute;top:13px;width:12px;height:12px;margin-left:-6px;border-radius:50%;background:var(--blue);border:2px solid var(--brass)}
 .runway i.many{background:var(--brass)}
 .runway span{position:absolute;top:30px;font-size:12px;color:var(--mute);transform:translateX(-50%);white-space:nowrap}
 .runway span:first-of-type{transform:none}.runway span:last-of-type{transform:translateX(-100%)}
 ul.jobs{list-style:none;margin:10px 0 0;padding:0}
-ul.jobs li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;align-items:start;padding:13px 0;border-top:1px solid var(--hair)}
+ul.jobs li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;align-items:start;padding:13px 0;border-top:1px solid color-mix(in srgb,var(--blue-ink) 18%,transparent)}
 ul.jobs .s{font-weight:600;display:block}
 ul.jobs a{text-underline-offset:3px;text-decoration-color:var(--brass)}
 ul.jobs .l{display:block;color:var(--mute);font-size:15px;line-height:1.45}
-.pill{display:inline-block;padding:3px 10px;border-radius:999px;font-size:13px;font-weight:600;background:var(--blue);color:var(--blue-ink);white-space:nowrap}
+.pill{display:inline-block;padding:3px 10px;border-radius:999px;font-size:13px;font-weight:600;background:var(--surface);color:var(--blue-ink);white-space:nowrap}
 .pill.soon{background:var(--brass);color:var(--on)}
 
 /* ---------- mail ---------- */
 .counts{font-size:17px;margin:10px 0 0}
-ul.ml{list-style:none;margin:12px 0 0;padding:0;border-top:1px solid var(--line)}
-ul.ml li{border-bottom:1px solid var(--hair)}
-ul.ml a,ul.ml .row{display:grid;grid-template-columns:42px minmax(0,1fr);gap:14px;padding:15px 0;text-decoration:none}
+ul.ml{list-style:none;margin:0;padding:0}
+ul.ml li+li{border-top:1px solid var(--hair)}
+.p-brass ul.ml li+li{border-top-color:color-mix(in srgb,var(--brass) 25%,transparent)}
+ul.ml a,ul.ml .row{display:grid;grid-template-columns:42px minmax(0,1fr);gap:14px;padding:12px 0;text-decoration:none}
 ul.ml .av{display:grid;place-items:center;width:42px;height:42px;border-radius:50%;background:var(--blue);color:var(--blue-ink);font-family:var(--serif);font-weight:600;font-size:22px}
 ul.ml .f{display:flex;justify-content:space-between;gap:10px;font-weight:600}
 ul.ml .f small{font-weight:500;color:var(--brass-ink);font-size:13px;white-space:nowrap}
@@ -231,10 +252,10 @@ details.rt[open] summary svg.ch{transform:rotate(180deg)}
 details.rt p{margin:0 0 13px;color:var(--mute);font-size:15px}
 
 /* ---------- news ---------- */
-.seg{display:grid;grid-template-columns:repeat(3,1fr);margin:18px 0 4px;border-bottom:1px solid var(--line)}
-.seg button{border:0;background:none;min-height:44px;font-size:15px;font-weight:500;color:var(--mute);box-shadow:inset 0 -2px 0 transparent}
-.seg button[aria-pressed=true]{color:var(--ink);font-weight:600;box-shadow:inset 0 -2px 0 var(--brass)}
-.story{margin:20px 0 4px;padding:0 0 20px;border-bottom:1px solid var(--line)}
+.seg{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;margin:18px 0 4px;padding:4px;border-radius:14px;background:var(--blue)}
+.seg button{border:0;background:none;min-height:40px;border-radius:11px;font-size:15px;font-weight:500;color:var(--blue-ink)}
+.seg button[aria-pressed=true]{background:var(--surface);color:var(--ink);font-weight:600;box-shadow:0 1px 2px rgb(31 46 61/.1)}
+.story{margin:22px 0 4px;padding:16px 0 20px;border-top:2px solid var(--ink);border-bottom:1px solid var(--line)}
 .story>a{font-family:var(--serif);font-weight:600;font-size:clamp(30px,8vw,38px);line-height:1.08;text-decoration:none;text-wrap:balance}
 .story>a:hover{text-decoration:underline;text-underline-offset:5px;text-decoration-color:var(--brass)}
 .story>p{margin:10px 0 0;color:var(--mute);font-size:17px;line-height:1.5}
@@ -268,6 +289,7 @@ p.src>a{color:var(--ink);font-weight:600;text-underline-offset:3px;text-decorati
 .status{color:var(--mute);margin-top:24px}
 .spin{animation:spin 1s linear infinite}@keyframes spin{to{transform:rotate(360deg)}}
 @media (prefers-reduced-motion:reduce){.spin{animation:none}.progress i b{transition:none}}
+#v-today>section.p-blue{margin-top:4px}
 </style>
 </head>
 <body>
@@ -349,30 +371,42 @@ p.src>a{color:var(--ink);font-weight:600;text-underline-offset:3px;text-decorati
     <p class="note" id="offline" hidden></p>
     <p class="note" id="install" hidden></p>
 
-    <div class="begin">
-     <span class="lbl">A verse to begin</span>
-     <figure class="verse" id="verse"><blockquote id="vText"></blockquote><figcaption id="vRef"></figcaption></figure>
-     <div class="thought" id="thought"><span class="lbl">Thought for today</span><p id="thoughtText"></p></div>
-     <div class="grat">
-      <label class="q" for="g0"><svg class="ic" aria-hidden="true"><use href="#i-heart"/></svg><span id="gPrompt"></span></label>
-      <ol id="gList"></ol>
-      <div class="row"><button type="button" id="gAdd"><svg class="ic" aria-hidden="true"><use href="#i-plus"/></svg>Add another</button><span id="gSaved">Kept on this phone only</span></div>
-      <details id="gPast" hidden><summary>Your past week</summary><ul id="gPastList"></ul></details>
+    <section class="panel p-blue" aria-labelledby="h-begin">
+     <div class="sec-h"><span class="sec-i"><svg class="ic" aria-hidden="true"><use href="#i-sunrise"/></svg></span><h3 id="h-begin">Start the day</h3></div>
+     <div class="begin">
+      <span class="lbl">A verse to begin</span>
+      <figure class="verse" id="verse"><blockquote id="vText"></blockquote><figcaption id="vRef"></figcaption></figure>
+      <div class="thought" id="thought"><span class="lbl">Thought for today</span><p id="thoughtText"></p></div>
+      <div class="grat">
+       <label class="q" for="g0"><svg class="ic" aria-hidden="true"><use href="#i-heart"/></svg><span id="gPrompt"></span></label>
+       <ol id="gList"></ol>
+       <div class="row"><button type="button" id="gAdd"><svg class="ic" aria-hidden="true"><use href="#i-plus"/></svg>Add another</button><span id="gSaved">Kept on this phone only</span></div>
+       <details id="gPast" hidden><summary>Your past week</summary><ul id="gPastList"></ul></details>
+      </div>
      </div>
-    </div>
+    </section>
 
-    <h3>Today's list</h3>
-    <div class="progress" id="progress"><i><b></b></i><span></span></div>
-    <div id="taskBody"></div>
+    <section class="panel p-paper" aria-labelledby="h-list">
+     <div class="sec-h"><span class="sec-i"><svg class="ic" aria-hidden="true"><use href="#i-list"/></svg></span><h3 id="h-list">Today's list</h3></div>
+     <div class="progress" id="progress"><i><b></b></i><span></span></div>
+     <div id="taskBody"></div>
+    </section>
 
-    <h3>Coming up</h3>
-    <ul class="up" id="up"></ul>
+    <section class="plain" aria-labelledby="h-up">
+     <div class="sec-h"><span class="sec-i"><svg class="ic" aria-hidden="true"><use href="#i-cal"/></svg></span><h3 id="h-up">Coming up</h3></div>
+     <ul class="up" id="up"></ul>
+    </section>
 
-    <div id="extraWrap"><h3>Worth knowing</h3><div class="rail" id="rail"></div></div>
+    <section class="panel p-sage" id="extraWrap" aria-labelledby="h-extra">
+     <div class="sec-h"><span class="sec-i"><svg class="ic" aria-hidden="true"><use href="#i-bulb"/></svg></span><h3 id="h-extra">Worth knowing</h3></div>
+     <div class="rail" id="rail"></div>
+    </section>
 
-    <h3>Top stories</h3>
-    <ul class="heads" id="heads"></ul>
-    <a class="more" href="#news">All the news<svg class="ic" aria-hidden="true"><use href="#i-right"/></svg></a>
+    <section class="plain editorial" aria-labelledby="h-heads">
+     <div class="sec-h"><span class="sec-i"><svg class="ic" aria-hidden="true"><use href="#i-news"/></svg></span><h3 id="h-heads">Top stories</h3></div>
+     <ul class="heads" id="heads"></ul>
+     <a class="more" href="#news">All the news<svg class="ic" aria-hidden="true"><use href="#i-right"/></svg></a>
+    </section>
 
     <footer><span class="sig" id="sig"></span><span id="foot"></span><br><button type="button" id="forget">Forget this device</button></footer>
    </section>
@@ -384,10 +418,12 @@ p.src>a{color:var(--ink);font-weight:600;text-underline-offset:3px;text-decorati
     <div class="strip" id="strip"></div>
     <p class="legend" id="legend"></p>
     <div id="agenda"></div>
-    <h3>Job applications closing</h3>
-    <p class="sub">The next 31 days, from your weekly job search.</p>
-    <div class="runway" id="runway" aria-hidden="true"></div>
-    <ul class="jobs" id="jobs"></ul>
+    <section class="panel p-blue" aria-labelledby="h-jobs">
+     <div class="sec-h"><span class="sec-i"><svg class="ic" aria-hidden="true"><use href="#i-clock"/></svg></span><h3 id="h-jobs">Job applications closing</h3></div>
+     <p class="sub">The next 31 days, from your weekly job search.</p>
+     <div class="runway" id="runway" aria-hidden="true"></div>
+     <ul class="jobs" id="jobs"></ul>
+    </section>
    </section>
 
    <!-- MAIL -->
@@ -665,9 +701,10 @@ function render(b){
  const card=(x,starred)=>{const inner=`<span class="av">${esc((x.from||'?').trim().charAt(0).toUpperCase())}</span><span><span class="f">${esc(x.from)}${starred?`<small class="star">${ico('star')} Starred</small>`:''}</span><span class="j">${esc(x.summary)}</span></span>`;return `<li>${okUrl(x.url)?link(x.url,inner):`<span class="row">${inner}</span>`}</li>`};
  $('mailHint').textContent=PHONE?'Tap an email to open Outlook. It opens to your inbox, because Outlook can\u2019t be sent straight to one email.':'Tap an email to open it in Gmail.';
  let mh='';
- if(star.length)mh+='<h3>Starred to act on</h3><ul class="ml">'+star.map(x=>card(x,true)).join('')+'</ul>';
- if(look.length)mh+=(star.length?'<h3>Worth a look</h3>':'')+'<ul class="ml">'+look.map(x=>card(x)).join('')+'</ul>';
- if(rout.length)mh+='<h3>Routine</h3>'+rout.map(r=>`<details class="rt"><summary><span>${esc(r.group)} <span style="color:var(--mute);font-weight:500">(${esc(r.count)})</span></span><svg class="ic ch" aria-hidden="true"><use href="#i-down"/></svg></summary><p>From ${esc((r.from||[]).join(', '))}.</p></details>`).join('');
+ const secH=(icon,title)=>`<div class="sec-h"><span class="sec-i">${ico(icon)}</span><h3>${esc(title)}</h3></div>`;
+ if(star.length)mh+=`<section class="panel p-brass">${secH('star','Starred to act on')}<ul class="ml">`+star.map(x=>card(x,true)).join('')+'</ul></section>';
+ mh+=`<section class="panel p-paper">${secH('eye','Worth a look')}`+(look.length?'<ul class="ml">'+look.map(x=>card(x)).join('')+'</ul>':'<p class="empty">Nothing that needs you.</p>')+'</section>';
+ if(rout.length)mh+=`<section class="plain">${secH('tag','Routine')}`+rout.map(r=>`<details class="rt"><summary><span>${esc(r.group)} <span style="color:var(--mute);font-weight:500">(${esc(r.count)})</span></span><svg class="ic ch" aria-hidden="true"><use href="#i-down"/></svg></summary><p>From ${esc((r.from||[]).join(', '))}.</p></details>`).join('')+'</section>';
  $('mailBody').innerHTML=mh;
 
  /* ---- news ---- */
