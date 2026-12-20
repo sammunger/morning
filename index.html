@@ -163,6 +163,46 @@ footer .end{display:flex;justify-content:center;align-items:center;gap:8px;font-
 footer button{min-height:32px;font-size:13px;margin-top:10px;color:var(--mute)}
 .spin{animation:spin 1s linear infinite}@keyframes spin{to{transform:rotate(360deg)}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.spin{animation:none}}
+
+/* v2: where you are */
+.sunline{display:flex;gap:4px 12px;flex-wrap:wrap;align-items:center;margin:10px 0 0;font-size:13px;color:#c4cfdd}
+.sunline span{gap:5px!important}
+.sunline span{display:inline-flex;gap:6px;align-items:center}
+.sunline:empty{display:none}
+/* start the day */
+.sd{padding:4px clamp(16px,3vw,22px) 18px}
+.sd .verse{padding:12px 0 4px}
+.thought{margin:4px 0 0;font-size:17px;font-weight:500;line-height:1.5}
+.gp{margin:4px 0 8px;color:var(--mute);font-size:15px}
+ol.gr{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+ol.gr li{display:grid;grid-template-columns:26px minmax(0,1fr);gap:10px;align-items:center}
+ol.gr .num{display:inline-grid;place-items:center;width:26px;height:26px;border-radius:50%;background:var(--t);color:var(--c);font-weight:700;font-size:13px}
+ol.gr input{font:inherit;font-size:16px;width:100%;min-height:44px;padding:0 12px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--ink)}
+ol.gr input:focus-visible{outline:3px solid var(--c);outline-offset:1px}
+.grrow{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-top:10px}
+.grrow button{min-height:36px;font-size:14px;color:var(--c)}
+.grrow .saved{font-size:13px;color:var(--mute)}
+details.past{margin-top:10px;border-top:1px solid var(--line)}
+details.past>summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;padding:8px 0;font-size:14px;color:var(--mute);font-weight:600}
+details.past>summary::-webkit-details-marker{display:none}
+details.past ul{list-style:none;margin:0 0 4px;padding:0}
+details.past li{padding:6px 0;font-size:15px;border-top:1px solid var(--line)}
+details.past li b{display:block;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--mute)}
+/* week strip */
+.wk{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px;margin:14px 0 6px}
+.wk div{border:1px solid var(--line);border-radius:12px;padding:7px 0 6px;text-align:center}
+.wk .dn{display:block;font-size:11px;letter-spacing:.04em;text-transform:uppercase;color:var(--mute);font-weight:700}
+.wk .dd{display:block;font-size:18px;font-weight:700;line-height:1.35}
+.wk .dots{display:flex;justify-content:center;gap:3px;height:6px}
+.wk .dots i{width:6px;height:6px;border-radius:50%;background:var(--c)}
+.wk .now{background:var(--t);border-color:var(--c)}
+.wk .hol .dd{color:var(--c5)}
+.wk .hol{box-shadow:inset 0 -3px 0 var(--c5)}
+.key{display:flex;gap:14px;flex-wrap:wrap;font-size:13px;color:var(--mute);margin:0 0 4px}
+.key span{display:inline-flex;gap:6px;align-items:center}
+.key i{width:6px;height:6px;border-radius:50%;background:var(--c2);display:inline-block}
+.key s{width:14px;height:3px;background:var(--c5);display:inline-block;text-decoration:none}
+ul.ev li.hd2 .s{color:var(--c5)}
 </style>
 </head>
 <body>
@@ -189,6 +229,12 @@ footer button{min-height:32px;font-size:13px;margin-top:10px;color:var(--mute)}
  <symbol id="i-lock" viewBox="0 0 24 24"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></symbol>
  <symbol id="i-bulb" viewBox="0 0 24 24"><path d="M9 18h6M10 22h4"/><path d="M12 2a7 7 0 0 0-4 12.7c.6.5 1 1.3 1 2.3h6c0-1 .4-1.8 1-2.3A7 7 0 0 0 12 2Z"/></symbol>
  <symbol id="i-dot" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/></symbol>
+ <symbol id="i-spark" viewBox="0 0 24 24"><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M5.6 18.4l2.1-2.1M16.3 7.7l2.1-2.1"/><circle cx="12" cy="12" r="3"/></symbol>
+ <symbol id="i-heart" viewBox="0 0 24 24"><path d="M19 14c1.5-1.5 3-3.2 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.8 0-3 .5-4.5 2-1.5-1.5-2.7-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4 3 5.5l7 7Z"/></symbol>
+ <symbol id="i-sunset" viewBox="0 0 24 24"><path d="M12 10V2M4.9 10.9l1.4 1.4M2 18h2M20 18h2M19.1 10.9l-1.4 1.4M22 22H2M16 18a4 4 0 0 0-8 0"/><path d="m16 6-4 4-4-4"/></symbol>
+ <symbol id="i-sunrise" viewBox="0 0 24 24"><path d="M12 2v8M4.9 10.9l1.4 1.4M2 18h2M20 18h2M19.1 10.9l-1.4 1.4M22 22H2M16 18a4 4 0 0 0-8 0"/><path d="m8 6 4-4 4 4"/></symbol>
+ <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+ <symbol id="i-gift" viewBox="0 0 24 24"><rect x="3" y="8" width="18" height="4" rx="1"/><path d="M12 8v13M19 12v7a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2v-7"/><path d="M7.5 8a2.5 2.5 0 0 1 0-5C11 3 12 8 12 8s1-5 4.5-5a2.5 2.5 0 0 1 0 5"/></symbol>
 </svg>
 <div class="page">
  <header class="mast">
@@ -198,9 +244,9 @@ footer button{min-height:32px;font-size:13px;margin-top:10px;color:var(--mute)}
    <p><svg class="ic sun" aria-hidden="true"><use href="#i-sun"/></svg><b id="today">Today</b><span id="greet">Good morning, Sam</span></p>
    <button id="refresh" type="button"><svg class="ic" aria-hidden="true"><use href="#i-refresh"/></svg>Refresh</button>
   </div>
+  <p class="sunline" id="sunline"></p>
  </header>
 
- <!-- locked -->
  <section class="card k0 lock" id="lock" hidden aria-labelledby="lockh">
   <div class="hd"><span class="tile"><svg class="ic" aria-hidden="true"><use href="#i-lock"/></svg></span><div><span class="n">Private</span><h2 id="lockh">Open your brief</h2></div></div>
   <div class="bd">
@@ -218,12 +264,10 @@ footer button{min-height:32px;font-size:13px;margin-top:10px;color:var(--mute)}
   </div>
  </section>
 
- <!-- loading / problems -->
  <section class="card k0" id="status" aria-live="polite">
   <div class="bd"><p class="lede" id="statusText">Loading your brief…</p></div>
  </section>
 
- <!-- unlocked -->
  <div id="brief" hidden>
  <nav class="toc" aria-label="Sections">
   <a class="s1" href="#tasks"><svg class="ic" aria-hidden="true"><use href="#i-list"/></svg>Today</a>
@@ -233,28 +277,30 @@ footer button{min-height:32px;font-size:13px;margin-top:10px;color:var(--mute)}
   <a class="s4" href="#news"><svg class="ic" aria-hidden="true"><use href="#i-news"/></svg>News</a>
  </nav>
 
+ <section class="card kv" id="start" aria-labelledby="starth">
+  <div class="hd"><span class="tile"><svg class="ic" aria-hidden="true"><use href="#i-book"/></svg></span><div><span class="n">Start the day</span><h2 id="starth">Verse for today</h2></div></div>
+  <div class="sd">
+   <figure class="verse" id="verse"><blockquote id="vText"></blockquote><figcaption id="vRef"></figcaption></figure>
+   <div id="thoughtBox"><h3><svg class="ic" aria-hidden="true"><use href="#i-spark"/></svg>Thought for today</h3><p class="thought" id="thought"></p></div>
+   <h3><svg class="ic" aria-hidden="true"><use href="#i-heart"/></svg>Gratitude</h3>
+   <p class="gp" id="gPrompt"></p>
+   <ol class="gr" id="gList"></ol>
+   <div class="grrow"><button type="button" id="gAdd"><svg class="ic" aria-hidden="true"><use href="#i-plus"/></svg>Add another</button><span class="saved" id="gSaved">Kept on this device only</span></div>
+   <details class="past" id="gPast" hidden><summary>Past week<svg class="ic" aria-hidden="true"><use href="#i-down"/></svg></summary><ul id="gPastList"></ul></details>
+  </div>
+ </section>
+
  <div class="card k0" aria-labelledby="glh">
   <div class="hd"><span class="tile"><svg class="ic" aria-hidden="true"><use href="#i-glance"/></svg></span><div><span class="n">Summary</span><h2 id="glh">At a glance</h2></div></div>
   <div class="bd">
    <p class="stale" id="stale" hidden></p>
    <p class="lede big" id="summary"></p>
-   <ul class="gl">
-    <li><a class="k1" href="#tasks"><span class="tile"><svg class="ic" aria-hidden="true"><use href="#i-list"/></svg></span><span><span class="k">Today</span><span class="v" id="gTasks"></span></span><svg class="ic go" aria-hidden="true"><use href="#i-down"/></svg></a></li>
-    <li><a class="k1" href="#tasks"><span class="tile"><svg class="ic" aria-hidden="true"><use href="#i-clock"/></svg></span><span><span class="k">Closing soon</span><span class="v" id="gDue"></span></span><svg class="ic go" aria-hidden="true"><use href="#i-down"/></svg></a></li>
-    <li><a class="k2" href="#week"><span class="tile"><svg class="ic" aria-hidden="true"><use href="#i-cal"/></svg></span><span><span class="k">Next up</span><span class="v" id="gNext"></span></span><svg class="ic go" aria-hidden="true"><use href="#i-down"/></svg></a></li>
-    <li><a class="k3" href="#mail"><span class="tile"><svg class="ic" aria-hidden="true"><use href="#i-mail"/></svg></span><span><span class="k">Overnight mail</span><span class="v" id="gMail"></span></span><svg class="ic go" aria-hidden="true"><use href="#i-down"/></svg></a></li>
-    <li><a class="k4" href="#news"><span class="tile"><svg class="ic" aria-hidden="true"><use href="#i-news"/></svg></span><span><span class="k">Top story</span><span class="v" id="gNews"></span></span><svg class="ic go" aria-hidden="true"><use href="#i-down"/></svg></a></li>
-   </ul>
+   <ul class="gl" id="glance"></ul>
   </div>
  </div>
 
- <div class="card kv" id="vsCard" hidden>
-  <div class="hd"><span class="tile"><svg class="ic" aria-hidden="true"><use href="#i-book"/></svg></span><div><span class="n">Start the day</span><h2>Verse for today</h2></div></div>
-  <figure class="verse"><blockquote id="vText"></blockquote><figcaption id="vRef"></figcaption></figure>
- </div>
-
  <section class="card k1" id="tasks" aria-labelledby="tasksh">
-  <div class="hd"><span class="tile"><svg class="ic" aria-hidden="true"><use href="#i-list"/></svg></span><div><span class="n">Section 1</span><h2 id="tasksh">Today</h2></div></div>
+  <div class="hd"><span class="tile"><svg class="ic" aria-hidden="true"><use href="#i-list"/></svg></span><div><span class="n" id="kTasks"></span><h2 id="tasksh">Today</h2></div></div>
   <div class="bd">
    <p class="lede">What the day asks of you, from your calendar, mail and job search. Tick things off as you go.</p>
    <div class="two">
@@ -265,15 +311,17 @@ footer button{min-height:32px;font-size:13px;margin-top:10px;color:var(--mute)}
  </section>
 
  <section class="card k2" id="week" aria-labelledby="weekh">
-  <div class="hd"><span class="tile"><svg class="ic" aria-hidden="true"><use href="#i-cal"/></svg></span><div><span class="n">Section 2</span><h2 id="weekh">Your week</h2></div></div>
+  <div class="hd"><span class="tile"><svg class="ic" aria-hidden="true"><use href="#i-cal"/></svg></span><div><span class="n" id="kWeek"></span><h2 id="weekh">Your week</h2></div></div>
   <div class="bd">
    <p class="lede" id="calLede"></p>
+   <div class="wk" id="wk" aria-hidden="true"></div>
+   <p class="key" id="wkKey"></p>
    <div id="calBody"></div>
   </div>
  </section>
 
  <section class="card k3" id="mail" aria-labelledby="mailh">
-  <div class="hd"><span class="tile"><svg class="ic" aria-hidden="true"><use href="#i-mail"/></svg></span><div><span class="n">Section 3</span><h2 id="mailh">Overnight mail</h2></div></div>
+  <div class="hd"><span class="tile"><svg class="ic" aria-hidden="true"><use href="#i-mail"/></svg></span><div><span class="n" id="kMail"></span><h2 id="mailh">Overnight mail</h2></div></div>
   <div class="bd">
    <p class="lede" id="mailLede"></p>
    <div id="mailBody"></div>
@@ -281,12 +329,12 @@ footer button{min-height:32px;font-size:13px;margin-top:10px;color:var(--mute)}
  </section>
 
  <section class="card k5" id="extra" aria-labelledby="extrah">
-  <div class="hd"><span class="tile"><svg class="ic" aria-hidden="true"><use href="#i-bulb"/></svg></span><div><span class="n">Section 4</span><h2 id="extrah">Worth knowing</h2></div></div>
+  <div class="hd"><span class="tile"><svg class="ic" aria-hidden="true"><use href="#i-bulb"/></svg></span><div><span class="n" id="kExtra"></span><h2 id="extrah">Worth knowing</h2></div></div>
   <div class="bd"><ul class="ex" id="extraBody"></ul></div>
  </section>
 
  <section class="card k4" id="news" aria-labelledby="newsh">
-  <div class="hd"><span class="tile"><svg class="ic" aria-hidden="true"><use href="#i-news"/></svg></span><div><span class="n" id="newsN">Section 5</span><h2 id="newsh">In the news</h2></div></div>
+  <div class="hd"><span class="tile"><svg class="ic" aria-hidden="true"><use href="#i-news"/></svg></span><div><span class="n" id="kNews"></span><h2 id="newsh">In the news</h2></div></div>
   <div class="bd">
    <p class="lede" id="newsLede"></p>
    <div class="ncat"><h3><svg class="ic" aria-hidden="true"><use href="#i-pin"/></svg>Australia</h3><ul class="nw" id="nAu"></ul><button type="button" class="all" data-for="nAu" hidden>Show all</button></div>
@@ -302,21 +350,60 @@ footer button{min-height:32px;font-size:13px;margin-top:10px;color:var(--mute)}
  </footer>
  </div>
 </div>
+
 <script>
 {
 const $=id=>document.getElementById(id);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const okUrl=u=>typeof u==='string'&&/^https:\/\/[a-z0-9.-]+\.[a-z]{2,}(:\d+)?(\/[^\s"'<>\\]*)?$/i.test(u);
-const link=(u,inner,cls='')=>okUrl(u)?`<a${cls?` class="${cls}"`:''} href="${esc(u)}" target="_blank" rel="noopener noreferrer">${inner}</a>`:inner;
+const link=(u,inner)=>okUrl(u)?`<a href="${esc(u)}" target="_blank" rel="noopener noreferrer">${inner}</a>`:inner;
 const ico=n=>`<svg class="ic" aria-hidden="true"><use href="#i-${n}"/></svg>`;
 const pad=n=>String(n).padStart(2,'0');
 const ymd=d=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
+const addDays=(d,n)=>{const x=new Date(d);x.setDate(x.getDate()+n);return x};
+const startOfDay=d=>new Date(d.getFullYear(),d.getMonth(),d.getDate());
+const NB='\u00a0';
+const fmtTime=d=>d.toLocaleTimeString('en-AU',{hour:'numeric',minute:'2-digit'}).replace(/\s/g,NB);
+const wkd=d=>d.toLocaleDateString('en-AU',{weekday:'short'});
+const dayMon=d=>d.toLocaleDateString('en-AU',{day:'numeric',month:'short'});
+const fmtDate=s=>new Date(s+'T12:00:00').toLocaleDateString('en-AU',{weekday:'long',day:'numeric',month:'long'});
+const plural=(n,w,ws)=>n+' '+(n===1?w:(ws||w+'s'));
 const store={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}},del(k){try{localStorage.removeItem(k)}catch(e){}}};
-const KEY_STORE='morning.key.v1';
+const KEY_STORE='morning.key.v1',GRAT_STORE='morning.grat.v1';
+
+/* ---------- where you are: time zone -> place, for sunrise, holidays and labels ---------- */
+const P=(name,lat,lng,st)=>({name,lat,lng,st});
+const PLACES={
+ 'Australia/Adelaide':P('Adelaide',-34.93,138.6,'SA'),'Australia/South':P('Adelaide',-34.93,138.6,'SA'),
+ 'Australia/Brisbane':P('Brisbane',-27.47,153.03,'QLD'),'Australia/Queensland':P('Brisbane',-27.47,153.03,'QLD'),'Australia/Lindeman':P('the Whitsundays',-20.27,148.95,'QLD'),
+ 'Australia/Sydney':P('Sydney',-33.87,151.21,'NSW'),'Australia/NSW':P('Sydney',-33.87,151.21,'NSW'),'Australia/ACT':P('Canberra',-35.28,149.13,'ACT'),'Australia/Canberra':P('Canberra',-35.28,149.13,'ACT'),
+ 'Australia/Melbourne':P('Melbourne',-37.81,144.96,'VIC'),'Australia/Victoria':P('Melbourne',-37.81,144.96,'VIC'),
+ 'Australia/Hobart':P('Hobart',-42.88,147.33,'TAS'),'Australia/Tasmania':P('Hobart',-42.88,147.33,'TAS'),
+ 'Australia/Darwin':P('Darwin',-12.46,130.84,'NT'),'Australia/North':P('Darwin',-12.46,130.84,'NT'),
+ 'Australia/Perth':P('Perth',-31.95,115.86,'WA'),'Australia/West':P('Perth',-31.95,115.86,'WA'),
+ 'Australia/Broken_Hill':P('Broken Hill',-31.95,141.45,'NSW'),'Australia/Yancowinna':P('Broken Hill',-31.95,141.45,'NSW'),
+ 'Australia/Eucla':P('Eucla',-31.68,128.88,'WA'),'Australia/Lord_Howe':P('Lord Howe Island',-31.55,159.08,'NSW'),'Australia/LHI':P('Lord Howe Island',-31.55,159.08,'NSW')
+};
+let devTz='';try{devTz=Intl.DateTimeFormat().resolvedOptions().timeZone||''}catch(e){}
+const here=PLACES[devTz]||null;
+
+function sunTimes(day,lat,lng){
+ const r=Math.PI/180,J0=2451545;
+ const n=Math.round(Date.UTC(day.getFullYear(),day.getMonth(),day.getDate(),12)/86400000+2440587.5-J0);
+ const Js=n-lng/360,M=(357.5291+0.98560028*Js)%360;
+ const C=1.9148*Math.sin(M*r)+0.02*Math.sin(2*M*r)+0.0003*Math.sin(3*M*r);
+ const L=(M+C+180+102.9372)%360;
+ const Jt=J0+Js+0.0053*Math.sin(M*r)-0.0069*Math.sin(2*L*r);
+ const dec=Math.asin(Math.sin(L*r)*Math.sin(23.4397*r));
+ const cw=(Math.sin(-0.833*r)-Math.sin(lat*r)*Math.sin(dec))/(Math.cos(lat*r)*Math.cos(dec));
+ if(cw<-1||cw>1)return null;
+ const w=Math.acos(cw)/r/360,toD=J=>new Date((J-2440587.5)*86400000);
+ return{rise:toD(Jt-w),set:toD(Jt+w)};
+}
 
 /* ---------- crypto (P-256 ECDH + HKDF-SHA256 + AES-256-GCM; key from passphrase via PBKDF2) ---------- */
 const N=BigInt('0xFFFFFFFF00000000FFFFFFFFFFFFFFFFBCE6FAADA7179E84F3B9CAC2FC632551');
-const S=crypto.subtle,enc=new TextEncoder();
+const S=window.crypto&&crypto.subtle,enc=new TextEncoder();
 const unb64=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
 const b64url=u=>btoa(String.fromCharCode(...u)).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');
 const hex=u=>[...u].map(b=>b.toString(16).padStart(2,'0')).join('');
@@ -324,9 +411,8 @@ async function jwkFromPassphrase(pass,key){
  const base=await S.importKey('raw',enc.encode(pass.normalize('NFC')),'PBKDF2',false,['deriveBits']);
  const bits=new Uint8Array(await S.deriveBits({name:'PBKDF2',hash:'SHA-256',salt:unb64(key.kdf.salt),iterations:key.kdf.iter},base,384));
  const d=(BigInt('0x'+hex(bits))%(N-1n))+1n;
- const dh=d.toString(16).padStart(64,'0');
- const db=Uint8Array.from(dh.match(/../g),h=>parseInt(h,16));
- return {kty:'EC',crv:'P-256',x:key.pub.x,y:key.pub.y,d:b64url(db),ext:true};
+ const db=Uint8Array.from(d.toString(16).padStart(64,'0').match(/../g),h=>parseInt(h,16));
+ return{kty:'EC',crv:'P-256',x:key.pub.x,y:key.pub.y,d:b64url(db),ext:true};
 }
 async function open(box,jwk){
  const priv=await S.importKey('jwk',jwk,{name:'ECDH',namedCurve:'P-256'},false,['deriveBits']);
@@ -344,81 +430,134 @@ function header(){
  $('greet').textContent=(h<12?'Good morning':h<17?'Good afternoon':'Good evening')+', Sam';
  $('today').textContent=now.toLocaleDateString('en-AU',{weekday:'long',day:'numeric',month:'long',year:'numeric'});
  const y0=new Date(now.getFullYear(),0,1);
- $('no').textContent='No. '+(Math.round((new Date(now.getFullYear(),now.getMonth(),now.getDate())-y0)/86400000)+1);
+ $('no').textContent='No. '+(Math.round((startOfDay(now)-y0)/86400000)+1);
+ const sl=$('sunline');
+ if(here){const s=sunTimes(now,here.lat,here.lng);
+  sl.innerHTML=`<span>${ico('pin')}${esc(here.name)}</span>`+(s?`<span>${ico('sunrise')}Sunrise ${esc(fmtTime(s.rise))}</span><span>${ico('sunset')}Sunset ${esc(fmtTime(s.set))}</span>`:'');
+ }else sl.textContent='';
 }
-const glance=(id,text,flag)=>{const e=$(id);e.textContent=text;e.classList.toggle('flag',!!flag)};
-const fmtDate=s=>new Date(s+'T12:00:00').toLocaleDateString('en-AU',{weekday:'long',day:'numeric',month:'long'});
+
+/* ---------- gratitude (kept on this device only) ---------- */
+function gratitude(prompt){
+ $('gPrompt').textContent=prompt||'What are you thankful for this morning?';
+ const today=ymd(new Date());
+ let all={};try{all=JSON.parse(store.get(GRAT_STORE)||'{}')||{}}catch(e){}
+ const cut=ymd(addDays(new Date(),-30));for(const k of Object.keys(all))if(k<cut)delete all[k];
+ let items=(all[today]||[]).slice(0,3);if(!items.length)items=[''];
+ const list=$('gList'),add=$('gAdd'),saved=$('gSaved');let t=null;
+ const save=()=>{const v=[...list.querySelectorAll('input')].map(i=>i.value.trim()).filter(Boolean);if(v.length)all[today]=v;else delete all[today];store.set(GRAT_STORE,JSON.stringify(all));saved.textContent='Saved on this device';};
+ const draw=()=>{list.innerHTML=items.map((v,i)=>`<li><span class="num">${i+1}</span><input type="text" maxlength="140" enterkeyhint="done" aria-label="Thankful for, ${i+1}" placeholder="${i?'And…':'I\u2019m thankful for…'}" value="${esc(v)}"></li>`).join('');
+  list.querySelectorAll('input').forEach((inp,i)=>inp.addEventListener('input',()=>{items[i]=inp.value;clearTimeout(t);t=setTimeout(save,400)}));
+  add.hidden=items.length>=3;};
+ draw();
+ add.onclick=()=>{if(items.length<3){items.push('');draw();list.querySelectorAll('input')[items.length-1].focus()}};
+ const past=Object.keys(all).filter(k=>k<today&&k>=ymd(addDays(new Date(),-7))).sort().reverse();
+ $('gPast').hidden=!past.length;
+ $('gPastList').innerHTML=past.map(k=>`<li><b>${esc(new Date(k+'T12:00:00').toLocaleDateString('en-AU',{weekday:'long',day:'numeric',month:'short'}))}</b>${esc(all[k].join(' · '))}</li>`).join('');
+}
 
 /* ---------- render ---------- */
+const glanceRow=(cls,href,icon,k,v,flag)=>`<li><a class="${cls}" href="${href}"><span class="tile">${ico(icon)}</span><span><span class="k">${esc(k)}</span><span class="v${flag?' flag':''}">${esc(v)}</span></span><svg class="ic go" aria-hidden="true"><use href="#i-down"/></svg></a></li>`;
+
 function render(b){
- $('prep').textContent='Prepared '+(b.prepared||'');
- const today=ymd(new Date());
+ const now=new Date(),t0=startOfDay(now),today=ymd(now);
+ const prep=b.prepared?new Date(b.prepared):null;
+ $('prep').textContent=prep&&!isNaN(prep)?'Prepared '+(ymd(prep)===today?'':wkd(prep)+' ')+fmtTime(prep):'Prepared each morning';
  const st=$('stale');
  if(b.date<today){st.hidden=false;st.textContent=`This is the brief for ${fmtDate(b.date)}. Today's hasn't come through yet; press Refresh in a little while.`}else st.hidden=true;
  $('summary').textContent=b.summary||'';
+ const homeState=(PLACES[b.tz]||{}).st||'SA',state=here?here.st:homeState;
 
- /* verse */
- if(b.verse&&b.verse.text){$('vsCard').hidden=false;$('vText').textContent='\u201C'+b.verse.text+'\u201D';$('vRef').textContent=b.verse.ref+(b.verse.version?' ('+b.verse.version+')':'')}else $('vsCard').hidden=true;
+ /* start the day */
+ const v=b.verse;$('verse').hidden=!(v&&v.text);
+ if(v&&v.text){$('vText').textContent='\u201C'+v.text+'\u201D';$('vRef').textContent=v.ref+(v.version?' ('+v.version+')':'')}
+ $('thoughtBox').hidden=!b.thought;$('thought').textContent=b.thought||'';
+ gratitude(b.gratitude);
 
  /* tasks */
  const tasks=b.tasks||[],doneKey='morning.done.'+b.date;
- let done={};try{done=JSON.parse(store.get(doneKey)||'{}')}catch(e){}
- const tIcon={calendar:'cal',mail:'mail',job:'clock',prep:'check',other:'dot'};
- $('taskBody').innerHTML=tasks.length?'<ul class="tk">'+tasks.map((t,i)=>{
-  const id='t'+i,k=String(i)+':'+t.text;
-  return `<li class="${done[k]?'done':''}" data-k="${esc(k)}"><label for="${id}"><input type="checkbox" id="${id}"${done[k]?' checked':''}><span><span class="t">${t.when?`<span class="w">${esc(t.when)}</span>`:''}${esc(t.text)}</span>${t.note||okUrl(t.url)?`<span class="d">${esc(t.note||'')}${okUrl(t.url)?(t.note?' ':'')+link(t.url,'Open'):''}</span>`:''}</span></label></li>`}).join('')+'</ul>'
+ let done={};try{done=JSON.parse(store.get(doneKey)||'{}')||{}}catch(e){}
+ const when=t=>{if(!t.at)return'';const d=new Date(t.at);if(isNaN(d))return'';return(ymd(d)===today?'':wkd(d)+' ')+fmtTime(d)};
+ $('taskBody').innerHTML=tasks.length?'<ul class="tk">'+tasks.map((t,i)=>{const k=i+':'+t.text,w=when(t);
+  return `<li class="${done[k]?'done':''}" data-k="${esc(k)}"><label for="t${i}"><input type="checkbox" id="t${i}"${done[k]?' checked':''}><span><span class="t">${w?`<span class="w">${esc(w)}</span>`:''}${esc(t.text)}</span>${t.note||okUrl(t.url)?`<span class="d">${esc(t.note||'')}${okUrl(t.url)?(t.note?' ':'')+link(t.url,'Open'):''}</span>`:''}</span></label></li>`}).join('')+'</ul>'
   :'<p class="none">'+ico('check')+'Nothing on the list today</p>';
- for(const li of $('taskBody').querySelectorAll('li')){const cb=li.querySelector('input');cb.addEventListener('change',()=>{li.classList.toggle('done',cb.checked);if(cb.checked)done[li.dataset.k]=1;else delete done[li.dataset.k];store.set(doneKey,JSON.stringify(done));glanceTasks()})}
- function glanceTasks(){const left=tasks.length-Object.keys(done).length;glance('gTasks',!tasks.length?'Nothing on the list':left<=0?'All done':left+' of '+tasks.length+' to do'+(tasks[0]&&tasks[0].when&&!done['0:'+tasks[0].text]?', first at '+tasks[0].when:''),left>0&&tasks.some(t=>t.kind==='mail'||t.kind==='job'))}
- glanceTasks();
+ const left=()=>tasks.length-Object.keys(done).filter(k=>tasks.some((t,i)=>k===i+':'+t.text)).length;
+ for(const li of $('taskBody').querySelectorAll('li')){const cb=li.querySelector('input');cb.addEventListener('change',()=>{li.classList.toggle('done',cb.checked);if(cb.checked)done[li.dataset.k]=1;else delete done[li.dataset.k];store.set(doneKey,JSON.stringify(done));glance()})}
 
  /* closing soon */
- const t0=new Date();t0.setHours(0,0,0,0);
- const due=(b.due||[]).map(x=>({...x,dt:new Date(x.date+'T00:00:00')})).filter(x=>!isNaN(x.dt)&&x.dt>=t0&&x.dt-t0<=31*86400000).sort((a,b)=>a.dt-b.dt);
- if(due.length){const r=due[0],n=Math.round((r.dt-t0)/86400000);glance('gDue',r.what+', '+(n===0?'today':n===1?'tomorrow':r.dt.toLocaleDateString('en-AU',{weekday:'short'})+' '+r.dt.toLocaleDateString('en-AU',{day:'numeric',month:'short'})+' ('+n+' days)'),n<=3)}else glance('gDue','Nothing in the next month');
- $('dueBody').innerHTML=due.length?due.map(x=>{const n=Math.round((x.dt-t0)/86400000),when=n===0?'Today':n===1?'Tomorrow':x.dt.toLocaleDateString('en-AU',{day:'numeric',month:'short'});
-  return `<li><span class="tm${n<=3?' soon':''}">${esc(when)}<br><span class="l">${n<=1?'':esc(n+' days')}</span></span><span><span class="s">${link(x.url,esc(x.what))}</span>${x.where?`<br><span class="l">${esc(x.where)}</span>`:''}</span></li>`}).join('')
+ const due=(b.due||[]).map(x=>({...x,dt:new Date(x.date+'T00:00:00')})).filter(x=>!isNaN(x.dt)&&x.dt>=t0&&x.dt-t0<=31*86400000).sort((a,c)=>a.dt-c.dt);
+ const daysTo=d=>Math.round((startOfDay(d)-t0)/86400000);
+ $('dueBody').innerHTML=due.length?due.map(x=>{const n=daysTo(x.dt),w=n===0?'Today':n===1?'Tomorrow':dayMon(x.dt);
+  return `<li><span class="tm${n<=3?' soon':''}">${esc(w)}<br><span class="l">${n<=1?'':esc(n+' days')}</span></span><span><span class="s">${link(x.url,esc(x.what))}</span>${x.where?`<br><span class="l">${esc(x.where)}</span>`:''}</span></li>`}).join('')
   :'<li><span class="tm">–</span><span class="l">Nothing closing in the next month</span></li>';
 
- /* calendar */
+ /* calendar, in this device's local time */
  const c=b.calendar||{};
- $('calLede').textContent='From '+(c.source||'your calendar')+', in your local time.';
+ const evs=(c.events||[]).map(e=>{const s=e.allDay?new Date(e.start+'T00:00:00'):new Date(e.start),en=e.allDay?addDays(new Date(e.start+'T00:00:00'),1):(e.end?new Date(e.end):s);return{...e,s,en}}).filter(e=>!isNaN(e.s)&&e.en>t0&&e.s<addDays(t0,7)).sort((a,c2)=>a.s-c2.s);
+ const hols=(b.holidays||[]).filter(h=>(!h.states||!h.states.length||h.states.includes(state))&&h.date>=today&&h.date<ymd(addDays(t0,7)));
+ const tzNote=here&&b.tz&&devTz!==b.tz&&PLACES[b.tz]&&here.name!==PLACES[b.tz].name?` Times are shown in ${here.name} time.`:'';
+ $('calLede').textContent='From '+(c.source||'your calendar')+'.'+tzNote;
+ let wk='';
+ for(let i=0;i<7;i++){const d=addDays(t0,i),k=ymd(d),n=evs.filter(e=>ymd(e.s)===k||(e.allDay&&e.s<=d&&e.en>d)).length,h=hols.some(x=>x.date===k);
+  wk+=`<div class="${i===0?'now ':''}${h?'hol':''}"><span class="dn">${esc(i===0?'Today':wkd(d))}</span><span class="dd">${d.getDate()}</span><span class="dots">${'<i></i>'.repeat(Math.min(n,3))}</span></div>`}
+ $('wk').innerHTML=wk;
+ $('wkKey').innerHTML=`<span><i></i>Event</span>${hols.length?`<span><s></s>Public holiday (${esc(state)})</span>`:''}`;
+ const nextEv=evs.find(e=>!e.allDay&&e.en>now);
  let ch='';
- if(c.next){glance('gNext',c.next.title+', '+c.next.when,/^today/i.test(c.next.when));
-  ch+=`<div class="first"><span class="tile">${ico('clock')}</span><div><p class="k">Next on your calendar</p><p class="w">${link(c.next.url,esc(c.next.title))}</p><p class="m">${esc(c.next.when)}${c.next.where?' · '+esc(c.next.where):''}</p></div></div>`}
- else{glance('gNext','Nothing on your calendar this week');ch+=`<div class="first"><span class="tile">${ico('check')}</span><div><p class="k">Next on your calendar</p><p class="w">Nothing in the next week</p><p class="m">Your calendar is clear.</p></div></div>`}
- for(const d of c.days||[]){
-  ch+=`<h3>${ico('cal')}${esc(d.label)}</h3>`;
-  ch+=(d.items||[]).length?'<ul class="ev">'+d.items.map(e=>`<li><span class="tm">${esc(e.time)}</span><span><span class="s">${link(e.url,esc(e.title))}</span>${e.where?`<br><span class="l">${esc(e.where)}</span>`:''}</span></li>`).join('')+'</ul>':'<p class="none">'+ico('check')+'Nothing on</p>';
- }
+ if(nextEv){const k=ymd(nextEv.s),dw=k===today?'Today':k===ymd(addDays(t0,1))?'Tomorrow':nextEv.s.toLocaleDateString('en-AU',{weekday:'long'});
+  ch+=`<div class="first"><span class="tile">${ico('clock')}</span><div><p class="k">Next on your calendar</p><p class="w">${link(nextEv.url,esc(nextEv.title))}</p><p class="m">${esc(dw+', '+fmtTime(nextEv.s))}${nextEv.where?' · '+esc(nextEv.where):''}</p></div></div>`}
+ else ch+=`<div class="first"><span class="tile">${ico('check')}</span><div><p class="k">Next on your calendar</p><p class="w">Nothing in the next week</p><p class="m">Your calendar is clear.</p></div></div>`;
+ const row=(e,withDay)=>`<li><span class="tm">${esc(e.allDay?(withDay?wkd(e.s)+' ':'')+'All day':(withDay?wkd(e.s)+' ':'')+fmtTime(e.s))}</span><span><span class="s">${link(e.url,esc(e.title))}</span>${e.where?`<br><span class="l">${esc(e.where)}</span>`:''}</span></li>`;
+ const k0=today,k1=ymd(addDays(t0,1));
+ const groups=[[`Today, ${now.toLocaleDateString('en-AU',{weekday:'long'})}`,evs.filter(e=>ymd(e.s)<=k0),false],[`Tomorrow, ${addDays(t0,1).toLocaleDateString('en-AU',{weekday:'long'})}`,evs.filter(e=>ymd(e.s)===k1),false],['Later this week',evs.filter(e=>ymd(e.s)>k1),true]];
+ for(const[label,arr,wd]of groups)ch+=`<h3>${ico('cal')}${esc(label)}</h3>`+(arr.length?'<ul class="ev">'+arr.map(e=>row(e,wd)).join('')+'</ul>':'<p class="none">'+ico('check')+'Nothing on</p>');
+ if(hols.length)ch+=`<h3 style="color:var(--c5)">${ico('gift')}Public holidays (${esc(state)})</h3><ul class="ev">`+hols.map(h=>{const d=new Date(h.date+'T12:00:00');return `<li class="hd2"><span class="tm">${esc(wkd(d)+' '+d.getDate())}</span><span class="s">${esc(h.name)}</span></li>`}).join('')+'</ul>';
  $('calBody').innerHTML=ch;
+ $('kWeek').textContent=evs.length?plural(evs.length,'event')+' in the next 7 days':'A clear week';
 
  /* mail */
  const m=b.mail||{},star=m.starred||[],look=m.look||[],rout=m.routine||[],rn=rout.reduce((a,r)=>a+(r.count||0),0);
  $('mailLede').textContent='Gmail since '+(m.since||'yesterday')+', summarised. Tap one to open it.';
- glance('gMail',(!m.total?'Nothing new':!look.length?m.total+' new, nothing that needs you':look.length===m.total?(m.total===1?'1 new, worth a look':m.total===2?'2 new, both worth a look':m.total+' new, all worth a look'):look.length+' of '+m.total+' new worth a look')+(star.length?', '+star.length+' starred':''),look.length+star.length>0);
  const ml=(arr,icon)=>'<ul class="ml">'+arr.map(x=>{const inner=`<span class="f">${esc(x.from)}</span><span class="j">${esc(x.summary)}</span>`;return `<li>${ico(icon)}${okUrl(x.url)?link(x.url,inner):`<span class="row">${inner}</span>`}</li>`}).join('')+'</ul>';
  let mh=`<p class="count"><span><b>${esc(m.total||0)}</b> new</span><span><b>${look.length}</b> worth a look</span><span><b>${rn}</b> routine</span>${star.length?`<span><b>${star.length}</b> starred</span>`:''}</p>`;
  if(star.length)mh+='<h3>'+ico('star')+'Starred to act on</h3>'+ml(star,'star');
  mh+='<h3>'+ico('eye')+'Worth a look</h3>'+(look.length?ml(look,'mail'):'<p class="none">'+ico('check')+'Nothing that needs you</p>');
  for(const r of rout){const icon=/secur|sign/i.test(r.group)?'shield':'tag';mh+=`<details class="cat"><summary><h3>${ico(icon)}${esc(r.group)} (${esc(r.count)})</h3><svg class="ic more" aria-hidden="true"><use href="#i-down"/></svg></summary><p class="quiet">From ${esc((r.from||[]).join(', '))}.</p></details>`}
  $('mailBody').innerHTML=mh;
+ $('kMail').textContent=m.total?plural(m.total,'new email','new emails'):'Nothing new';
 
  /* worth knowing */
  const ex=b.extras||[];
- $('extra').hidden=!ex.length;$('tocExtra').hidden=!ex.length;$('newsN').textContent='Section '+(ex.length?5:4);
+ $('extra').hidden=!ex.length;$('tocExtra').hidden=!ex.length;
+ $('kExtra').textContent=plural(ex.length,'note');
  $('extraBody').innerHTML=ex.map(x=>`<li>${ico('bulb')}<div><b>${link(x.url,esc(x.title))}</b><span>${esc(x.text)}</span></div></li>`).join('');
 
  /* news */
- const nw=b.news||{};
- $('newsLede').textContent=`The main stories as at ${nw.at||''}, kept calm and short. Tap a headline for the full story. From ${nw.src||'the news'}.`;
+ const nw=b.news||{},nat=nw.at?new Date(nw.at):null;
+ $('newsLede').textContent=`The main stories as at ${nat&&!isNaN(nat)?fmtTime(nat)+' '+nat.toLocaleDateString('en-AU',{weekday:'long'}):'this morning'}, kept calm and short. Tap a headline for the full story. From ${nw.src||'the news'}.`;
  const li=a=>(a||[]).map(x=>`<li><b>${link(x.u,esc(x.h))}</b><span>${esc(x.s)}</span></li>`).join('');
  $('nAu').innerHTML=li(nw.au);$('nWorld').innerHTML=li(nw.world);$('nLight').innerHTML=li(nw.light);
  for(const btn of document.querySelectorAll('button.all')){const u=$(btn.dataset.for),n=u.children.length;u.classList.remove('open');btn.hidden=n<=3;btn.textContent='Show all '+n;btn.onclick=()=>{const o=u.classList.toggle('open');btn.textContent=o?'Show fewer':'Show all '+n}}
- const top=(nw.au||[])[0]||(nw.world||[])[0];const total=['au','world','light'].reduce((a,k)=>a+(nw[k]||[]).length,0);
- glance('gNews',top?top.h+(total>1?' and '+(total-1)+' more':''):'No headlines today');
+ const total=['au','world','light'].reduce((a,k)=>a+(nw[k]||[]).length,0);
+ $('kNews').textContent=plural(total,'story','stories');
 
- $('foot').textContent=`Prepared at ${b.prepared||'dawn'} from your Gmail, Outlook calendar, job search and ${nw.src||'the news'}. Encrypted: only your passphrase opens it.`;
+ /* at a glance */
+ function glance(){
+  const l=left(),firstTimed=tasks.find((t,i)=>t.at&&!done[i+':'+t.text]);
+  $('kTasks').textContent=(tasks.length?(l?l+' to do':'All done'):'Nothing to do')+(due.length?' · '+due.length+' closing soon':'');
+  let g='';
+  g+=glanceRow('k1','#tasks','list','Today',!tasks.length?'Nothing on the list':l<=0?'All done':plural(l,'thing')+' to do'+(firstTimed?', next at '+when(firstTimed):''),l>0&&tasks.some(t=>t.kind==='mail'||t.kind==='job'));
+  g+=glanceRow('k2','#week','cal','Next up',nextEv?nextEv.title+', '+(ymd(nextEv.s)===today?'today':ymd(nextEv.s)===k1?'tomorrow':wkd(nextEv.s))+' '+fmtTime(nextEv.s):'Nothing on your calendar this week',nextEv&&ymd(nextEv.s)===today);
+  if(due.length){const r=due[0],n=daysTo(r.dt);g+=glanceRow('k1','#tasks','clock','Closing soon',r.what+', '+(n===0?'today':n===1?'tomorrow':wkd(r.dt)+' '+dayMon(r.dt)+' ('+n+' days)'),n<=3)}
+  g+=glanceRow('k3','#mail','mail','Overnight mail',(!m.total?'Nothing new':!look.length?m.total+' new, nothing that needs you':look.length===m.total?(m.total===1?'1 new, worth a look':m.total===2?'2 new, both worth a look':m.total+' new, all worth a look'):look.length+' of '+m.total+' new worth a look')+(star.length?', '+star.length+' starred':''),look.length+star.length>0);
+  if(hols.length){const h=hols[0],d=new Date(h.date+'T12:00:00');g+=glanceRow('k5','#week','gift','Public holiday',h.name+', '+(h.date===today?'today':h.date===k1?'tomorrow':wkd(d)+' '+d.getDate())+(hols.length>1?' (+'+(hols.length-1)+' more)':''),false)}
+  const top=(nw.au||[])[0]||(nw.world||[])[0];
+  g+=glanceRow('k4','#news','news','Top story',top?top.h+(total>1?' and '+(total-1)+' more':''):'No headlines today',false);
+  $('glance').innerHTML=g;
+ }
+ glance();
+
+ $('foot').textContent=`Prepared ${prep&&!isNaN(prep)?fmtTime(prep)+' '+prep.toLocaleDateString('en-AU',{weekday:'long'}):''} from your Gmail, Outlook calendar, job search and ${nw.src||'the news'}. Encrypted: only your passphrase opens it. Gratitude notes and ticks stay on this device.`;
 }
 
 /* ---------- flow ---------- */
@@ -428,10 +567,9 @@ function show(which,msg){
  if(msg!==undefined)$('statusText').textContent=msg;
 }
 async function fetchJson(u){const r=await fetch(u+'?t='+Date.now(),{cache:'no-store'});if(!r.ok)throw new Error(u+' '+r.status);return r.json()}
-
 async function load(){
  header();
- if(!window.crypto||!crypto.subtle){show('status','This browser can\u2019t open encrypted pages here. Open the page over https in Safari or Chrome.');return}
+ if(!S){show('status','This browser can\u2019t open encrypted pages here. Open the page over https in Safari or Chrome.');return}
  try{[KEY,BOX]=await Promise.all([fetchJson('key.json'),fetchJson('brief.enc.json')])}
  catch(e){show('status','The brief hasn\u2019t been published yet, or the page couldn\u2019t reach it. Press Refresh to try again.');return}
  const saved=store.get(KEY_STORE);
@@ -441,30 +579,25 @@ async function load(){
  }
  show('lock');setTimeout(()=>$('pass').focus(),50);
 }
-
 $('lockForm').addEventListener('submit',async ev=>{
  ev.preventDefault();
  const pass=$('pass').value;if(!pass)return;
  const btn=$('goBtn');btn.disabled=true;btn.textContent='Opening…';$('lockErr').textContent='';
- try{
-  const jwk=await jwkFromPassphrase(pass.trim(),KEY);
-  const b=await open(BOX,jwk);
+ try{const jwk=await jwkFromPassphrase(pass.trim(),KEY);const b=await open(BOX,jwk);
   if($('remember').checked)store.set(KEY_STORE,JSON.stringify(jwk));
   $('pass').value='';render(b);show('brief');window.scrollTo(0,0);
  }catch(e){$('lockErr').textContent='That passphrase didn\u2019t open it. Check it and try again.'}
  finally{btn.disabled=false;btn.textContent='Open brief'}
 });
-
 $('refresh').addEventListener('click',async()=>{
- const i=$('refresh').querySelector('svg');i.classList.add('spin');
- const keep=window.scrollY;
+ const i=$('refresh').querySelector('svg');i.classList.add('spin');const keep=window.scrollY;
+ header();
  if($('brief').hidden)await load();
  else{try{BOX=await fetchJson('brief.enc.json');const saved=store.get(KEY_STORE);if(saved)render(await open(BOX,JSON.parse(saved)));else await load()}catch(e){await load()}}
  window.scrollTo(0,keep);i.classList.remove('spin');
 });
 $('forget').addEventListener('click',()=>{store.del(KEY_STORE);$('lockMsg').textContent='This device has forgotten the passphrase. Enter it to open the brief again.';show('lock')});
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&BOX&&!$('brief').hidden&&BOX.date<ymd(new Date()))$('refresh').click()});
-
 load();
 }
 </script>

@@ -1,28 +1,36 @@
-# brief.json format
+# brief.json format (v2)
 
 `brief.json` is written fresh each morning, sealed into `brief.enc.json` with
 `node tools/seal.mjs`, and never committed itself. `seal.mjs` refuses a file that
 breaks these rules. This file describes the data only.
 
 All text is plain (no HTML or Markdown), Australian spelling, no em-dashes, in the
-writer's own words. Times are Australia/Adelaide wall-clock, written like `5:30 pm`.
-Every `url` is either `""` or a full `https://` address copied exactly from its source.
-No codes, account numbers, card numbers, passwords or amounts owed anywhere
-(any run of 6 or more digits outside a URL is rejected).
+writer's own words. Every `url` is either `""` or a full `https://` address copied
+exactly from its source. No codes, account numbers, card numbers, passwords or
+amounts owed anywhere (any run of 6 or more digits outside a URL is rejected).
+
+Times are ISO 8601 with their UTC offset (`2026-12-21T17:30:00+10:30`). The page
+shows them in whatever time zone the reader's device is in, works out "today",
+"tomorrow" and "next up" itself, shows sunrise and sunset for that time zone, and
+picks the holidays for that state.
 
 ```jsonc
 {
-  "v": 1,
-  "date": "2026-12-20",                      // the brief's day (Adelaide)
-  "prepared": "4:42 am Sunday 20 December",  // when it was gathered
+  "v": 2,
+  "date": "2026-12-20",                      // the brief's day
+  "tz": "Australia/Adelaide",                // time zone the brief was gathered in
+  "prepared": "2026-12-20T04:12:00+10:30",   // when it was gathered
   "summary": "One calm sentence on the shape of the day.",          // <= 200 chars
+
   "verse": { "text": "…", "ref": "Psalm 118:24", "version": "NET" }, // or null
+  "thought": "One short, warm, motivating line for the day.",        // <= 200 chars
+  "gratitude": "Today's gratitude prompt, as a question.",           // <= 120 chars
 
   "tasks": [                                  // what the day asks for, in order; may be []
     { "text": "Check the fire ban for the trip",   // <= 90 chars, own words
-      "when": "5:30 pm",                              // "" if untimed
+      "at": "2026-12-21T17:30:00+10:30",              // "" if untimed
       "note": "Before Tuesday's camping trip.",       // <= 200 chars, may be ""
-      "kind": "calendar",                             // calendar | mail | job | prep | other
+      "kind": "prep",                                 // calendar | mail | job | prep | other
       "url": "" }
   ],
 
@@ -30,11 +38,16 @@ No codes, account numbers, card numbers, passwords or amounts owed anywhere
     { "date": "2027-01-06", "what": "Applications close", "where": "Role (Employer, place)", "url": "" }
   ],
 
+  "holidays": [                               // public holidays in the next 7 days, per state
+    { "date": "2026-12-25", "name": "Christmas Day", "states": ["SA", "QLD"] }
+  ],
+
   "calendar": {
     "source": "your personal Outlook calendar",
-    "next": { "title": "…", "when": "Tomorrow, 5:30 pm", "where": "", "url": "" },  // or null
-    "days": [                                  // today, tomorrow, then "Later this week"
-      { "label": "Today, Sunday", "items": [ { "time": "9:00 am", "title": "…", "where": "", "url": "" } ] }
+    "events": [                               // today to 7 days ahead, oldest first
+      { "start": "2026-12-21T17:30:00+10:30", "end": "2026-12-21T17:45:00+10:30", "allDay": false,
+        "title": "…", "where": "", "url": "" },
+      { "start": "2026-12-25", "allDay": true, "title": "…", "where": "", "url": "" }
     ]
   },
 
@@ -47,7 +60,7 @@ No codes, account numbers, card numbers, passwords or amounts owed anywhere
   },
 
   "news": {
-    "src": "ABC News", "at": "4:45 am Sunday 20 December",
+    "src": "ABC News", "at": "2026-12-20T04:15:00+10:30",
     "au":    [ { "h": "Headline, own words", "s": "One-line summary", "u": "https://…" } ],
     "world": [ … ],
     "light": [ … ]

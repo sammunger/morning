@@ -39,12 +39,20 @@ let b;
 try { b = JSON.parse(fs.readFileSync(inFile, 'utf8')); }
 catch (e) { console.error(`Can't read ${inFile}: ${e.message}`); process.exit(1); }
 
+const ISO = /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}(:\d{2}(\.\d+)?)?([+-]\d{2}:\d{2}|Z)$/;
+const DATE = /^\d{4}-\d{2}-\d{2}$/;
+const iso = (v, where, { optional = false } = {}) => { if (optional && (v === undefined || v === '')) return; if (typeof v !== 'string' || !ISO.test(v) || isNaN(new Date(v))) bad(where, 'must be an ISO time with offset, like 2026-12-21T17:30:00+10:30'); };
+const STATES = ['SA', 'QLD', 'NSW', 'ACT', 'VIC', 'TAS', 'NT', 'WA'];
+
 if (!isObj(b)) bad('brief', 'must be an object');
 else {
-  if (b.v !== 1) bad('v', 'must be 1');
-  if (!/^\d{4}-\d{2}-\d{2}$/.test(b.date || '')) bad('date', 'must be YYYY-MM-DD');
-  text(b.prepared, 'prepared', 60);
+  if (b.v !== 2) bad('v', 'must be 2');
+  if (!DATE.test(b.date || '')) bad('date', 'must be YYYY-MM-DD');
+  if (typeof b.tz !== 'string' || !/^[A-Za-z_]+\/[A-Za-z_]+$/.test(b.tz)) bad('tz', 'must be an IANA time zone like Australia/Adelaide');
+  iso(b.prepared, 'prepared');
   text(b.summary, 'summary', 200);
+  text(b.thought, 'thought', 200);
+  text(b.gratitude, 'gratitude', 120);
 
   if (b.verse !== null) {
     if (!isObj(b.verse)) bad('verse', 'must be an object or null');
@@ -52,27 +60,31 @@ else {
   }
 
   list(b.tasks, 'tasks', 10, (t, w) => {
-    text(t.text, w + '.text', 90); text(t.when, w + '.when', 30, { optional: true });
+    text(t.text, w + '.text', 90); iso(t.at, w + '.at', { optional: true });
     text(t.note, w + '.note', 200, { optional: true }); url(t.url, w + '.url');
     if (!['calendar', 'mail', 'job', 'prep', 'other'].includes(t.kind)) bad(w + '.kind', 'must be calendar, mail, job, prep or other');
   });
 
   list(b.due, 'due', 12, (d, w) => {
-    if (!/^\d{4}-\d{2}-\d{2}$/.test(d.date || '')) bad(w + '.date', 'must be YYYY-MM-DD');
+    if (!DATE.test(d.date || '')) bad(w + '.date', 'must be YYYY-MM-DD');
     text(d.what, w + '.what', 90); text(d.where, w + '.where', 160, { optional: true }); url(d.url, w + '.url');
+  });
+
+  list(b.holidays, 'holidays', 16, (h, w) => {
+    if (!DATE.test(h.date || '')) bad(w + '.date', 'must be YYYY-MM-DD');
+    text(h.name, w + '.name', 60);
+    if (!Array.isArray(h.states) || !h.states.length || h.states.some(s => !STATES.includes(s))) bad(w + '.states', 'must list states like ["SA"]');
   });
 
   const c = b.calendar;
   if (!isObj(c)) bad('calendar', 'must be an object');
   else {
     text(c.source, 'calendar.source', 80);
-    if (c.next !== null) {
-      if (!isObj(c.next)) bad('calendar.next', 'must be an object or null');
-      else { text(c.next.title, 'calendar.next.title', 90); text(c.next.when, 'calendar.next.when', 50); text(c.next.where, 'calendar.next.where', 90, { optional: true }); url(c.next.url, 'calendar.next.url'); }
-    }
-    list(c.days, 'calendar.days', 3, (d, w) => {
-      text(d.label, w + '.label', 40);
-      list(d.items, w + '.items', 15, (e, w2) => { text(e.time, w2 + '.time', 30); text(e.title, w2 + '.title', 90); text(e.where, w2 + '.where', 90, { optional: true }); url(e.url, w2 + '.url'); });
+    list(c.events, 'calendar.events', 40, (e, w) => {
+      if (typeof e.allDay !== 'boolean') bad(w + '.allDay', 'must be true or false');
+      if (e.allDay) { if (!DATE.test(e.start || '')) bad(w + '.start', 'all-day events use YYYY-MM-DD'); }
+      else { iso(e.start, w + '.start'); iso(e.end, w + '.end', { optional: true }); }
+      text(e.title, w + '.title', 90); text(e.where, w + '.where', 90, { optional: true }); url(e.url, w + '.url');
     });
   }
 
@@ -94,7 +106,7 @@ else {
   const n = b.news;
   if (!isObj(n)) bad('news', 'must be an object');
   else {
-    text(n.src, 'news.src', 40); text(n.at, 'news.at', 60);
+    text(n.src, 'news.src', 40); iso(n.at, 'news.at');
     for (const k of ['au', 'world', 'light']) list(n[k], 'news.' + k, 8, (x, w) => { text(x.h, w + '.h', 90); text(x.s, w + '.s', 200); url(x.u, w + '.u'); });
   }
 
