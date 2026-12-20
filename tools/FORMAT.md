@@ -60,8 +60,19 @@ picks the holidays for that state.
   },
 
   "news": {
-    "src": "ABC News", "at": "2026-12-20T04:15:00+10:30",
-    "au":    [ { "h": "Headline, own words", "s": "One-line summary", "u": "https://…" } ],
+    "src": "ABC News, SBS News, Reuters", "at": "2026-12-20T04:15:00+10:30",   // outlets used, <= 120 chars
+    "au": [
+      { "h": "Neutral headline, own words",   // <= 90 chars
+        "s": "One-line factual summary",      // <= 200 chars
+        "u": "https://…",                     // the story itself, free to read where possible
+        "src": "ABC News",                    // optional: the outlet that "u" points to
+        "angles": [                           // optional, for political or contested stories: up to 3
+          { "who": "Government", "s": "Its position, fairly and in comparable terms" }   // who <= 40, s <= 160
+        ],
+        "more": [                             // optional: up to 3 other outlets' coverage of the same story
+          { "src": "The Australian", "u": "https://…" }
+        ] }
+    ],
     "world": [ … ],
     "light": [ … ]
   },

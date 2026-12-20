@@ -106,8 +106,12 @@ else {
   const n = b.news;
   if (!isObj(n)) bad('news', 'must be an object');
   else {
-    text(n.src, 'news.src', 40); iso(n.at, 'news.at');
-    for (const k of ['au', 'world', 'light']) list(n[k], 'news.' + k, 8, (x, w) => { text(x.h, w + '.h', 90); text(x.s, w + '.s', 200); url(x.u, w + '.u'); });
+    text(n.src, 'news.src', 120); iso(n.at, 'news.at');
+    for (const k of ['au', 'world', 'light']) list(n[k], 'news.' + k, 8, (x, w) => {
+      text(x.h, w + '.h', 90); text(x.s, w + '.s', 200); url(x.u, w + '.u'); text(x.src, w + '.src', 40, { optional: true });
+      if (x.angles !== undefined) list(x.angles, w + '.angles', 3, (g, w2) => { text(g.who, w2 + '.who', 40); text(g.s, w2 + '.s', 160); });
+      if (x.more !== undefined) list(x.more, w + '.more', 3, (m, w2) => { text(m.src, w2 + '.src', 40); if (!m.u) bad(w2 + '.u', 'missing'); url(m.u, w2 + '.u'); });
+    });
   }
 
   list(b.extras, 'extras', 4, (x, w) => { text(x.title, w + '.title', 80); text(x.text, w + '.text', 240); url(x.url, w + '.url'); });

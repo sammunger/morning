@@ -234,15 +234,15 @@ details.rt p{margin:0 0 12px;color:var(--mute);font-size:15px}
 .seg button{border:0;background:none;min-height:40px;border-radius:11px;font-size:15px;font-weight:600;color:var(--mute)}
 .seg button[aria-pressed=true]{background:var(--surface);color:var(--news);box-shadow:0 1px 2px rgb(0 0 0/.08)}
 .story{margin:22px 0 4px;padding:16px 0 18px;border-top:3px solid var(--news);border-bottom:1px solid var(--line)}
-.story a{font-family:var(--serif);font-weight:700;font-size:clamp(25px,6.6vw,32px);line-height:1.18;letter-spacing:-.01em;text-decoration:none;text-wrap:balance}
-.story a:hover{text-decoration:underline;text-underline-offset:4px}
-.story p{margin:10px 0 0;color:var(--mute);font-size:17px;line-height:1.5}
+.story>a{font-family:var(--serif);font-weight:700;font-size:clamp(25px,6.6vw,32px);line-height:1.18;letter-spacing:-.01em;text-decoration:none;text-wrap:balance}
+.story>a:hover{text-decoration:underline;text-underline-offset:4px}
+.story>p{margin:10px 0 0;color:var(--mute);font-size:17px;line-height:1.5}
 ul.nw{list-style:none;margin:0;padding:0}
-ul.nw li{padding:14px 0;border-top:1px solid var(--line)}
-ul.nw li:first-child{border-top:0}
-ul.nw a{font-family:var(--serif);font-weight:600;font-size:19px;line-height:1.3;text-decoration:none}
-ul.nw a:hover{text-decoration:underline;text-underline-offset:3px}
-ul.nw p{margin:4px 0 0;color:var(--mute);font-size:15px;line-height:1.45}
+ul.nw>li{padding:14px 0;border-top:1px solid var(--line)}
+ul.nw>li:first-child{border-top:0}
+ul.nw>li>a{font-family:var(--serif);font-weight:600;font-size:19px;line-height:1.3;text-decoration:none}
+ul.nw>li>a:hover{text-decoration:underline;text-underline-offset:3px}
+ul.nw>li>p{margin:4px 0 0;color:var(--mute);font-size:15px;line-height:1.45}
 
 /* ---------- lock and status ---------- */
 .lock{background:var(--surface);border-radius:20px;padding:22px;margin-top:22px}
@@ -261,6 +261,15 @@ ul.nw p{margin:4px 0 0;color:var(--mute);font-size:15px;line-height:1.45}
 .status{color:var(--mute);margin-top:24px}
 .spin{animation:spin 1s linear infinite}@keyframes spin{to{transform:rotate(360deg)}}
 @media (prefers-reduced-motion:reduce){.spin{animation:none}.progress i b{transition:none}}
+
+/* news: where each side stands, and who else covered it */
+ul.angles{list-style:none;margin:12px 0 0;padding:0;display:grid;gap:6px}
+ul.angles li{padding:8px 12px;border-radius:12px;background:var(--surface);font-size:15px;line-height:1.45;color:var(--ink)}
+ul.angles b{display:block;font-size:13px;font-weight:700;color:var(--news)}
+.story ul.angles li{background:var(--band)}
+.story>p.src,ul.nw>li>p.src{margin:8px 0 0;font-size:13px;line-height:1.5;color:var(--mute)}
+p.src:empty{display:none}
+p.src>a{color:var(--news);font-weight:600;text-underline-offset:3px}
 </style>
 </head>
 <body>
@@ -392,6 +401,7 @@ ul.nw p{margin:4px 0 0;color:var(--mute);font-size:15px;line-height:1.45}
    <section class="view" id="v-mail" tabindex="-1" aria-labelledby="h-mail" hidden>
     <h2 id="h-mail">Overnight mail</h2>
     <p class="counts" id="mailCounts"></p>
+    <p class="sub" id="mailHint"></p>
     <div id="mailBody"></div>
    </section>
 
@@ -415,7 +425,11 @@ ul.nw p{margin:4px 0 0;color:var(--mute);font-size:15px;line-height:1.45}
 const $=id=>document.getElementById(id);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const okUrl=u=>typeof u==='string'&&/^https:\/\/[a-z0-9.-]+\.[a-z]{2,}(:\d+)?(\/[^\s"'<>\\]*)?$/i.test(u);
-const link=(u,inner)=>okUrl(u)?`<a href="${esc(u)}" target="_blank" rel="noopener noreferrer">${inner}</a>`:inner;
+const PHONE=/iPhone|iPad|iPod|Android/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+const MAILCAL=/^https:\/\/(mail\.google\.com|outlook\.live\.com|outlook\.office\.com|outlook\.office365\.com)\//i;
+// On a phone, mail and calendar links open the Outlook app (it opens to the app's last view; it can't be sent to one email)
+const appHref=u=>PHONE&&MAILCAL.test(u||'')?'ms-outlook://':u;
+const link=(u,inner)=>{const h=appHref(u);if(h==='ms-outlook://')return `<a href="ms-outlook://">${inner}</a>`;return okUrl(h)?`<a href="${esc(h)}" target="_blank" rel="noopener noreferrer">${inner}</a>`:inner};
 const ico=n=>`<svg class="ic" aria-hidden="true"><use href="#i-${n}"/></svg>`;
 const pad=n=>String(n).padStart(2,'0');
 const ymd=d=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
@@ -636,7 +650,7 @@ function render(b){
 
  /* top stories */
  const pick=[['Australia',(nw.au||[])[0]],['World',(nw.world||[])[0]],['Something lighter',(nw.light||[])[0]]].filter(p=>p[1]);
- $('heads').innerHTML=pick.map(([k,x])=>`<li><small>${esc(k)}</small>${link(x.u,esc(x.h))}</li>`).join('');
+ $('heads').innerHTML=pick.map(([k,x])=>`<li><small>${esc(k)}${x.src?', '+esc(x.src):''}</small>${link(x.u,esc(x.h))}</li>`).join('');
 
  $('foot').textContent=`Prepared ${prep&&!isNaN(prep)?fmtTime(prep)+' '+wkdLong(prep):'this morning'} from your Gmail, Outlook calendar, job search and ${nw.src||'the news'}. Encrypted, so only your passphrase opens it. Gratitude notes and ticks stay on this device.`;
 
@@ -671,6 +685,7 @@ function render(b){
  const AV=['#2563a8','#2f7d5b','#6b4fa8','#a3521b','#8f6410','#0f766e','#9d3d6b'];
  const av=s=>AV[[...String(s)].reduce((a,c)=>(a*31+c.charCodeAt(0))>>>0,7)%AV.length];
  const card=(x,starred)=>{const inner=`<span class="av" style="--avc:${av(x.from)}">${esc((x.from||'?').trim().charAt(0).toUpperCase())}</span><span><span class="f">${esc(x.from)}${starred?`<small class="star">${ico('star')} Starred</small>`:''}</span><span class="j">${esc(x.summary)}</span></span>`;return `<li>${okUrl(x.url)?link(x.url,inner):`<span class="row">${inner}</span>`}</li>`};
+ $('mailHint').textContent=PHONE?'Tap an email to open Outlook. It opens to your inbox, because Outlook can\u2019t be sent straight to one email.':'Tap an email to open it in Gmail.';
  let mh='';
  if(star.length)mh+='<h3>Starred to act on</h3><ul class="ml">'+star.map(x=>card(x,true)).join('')+'</ul>';
  if(look.length)mh+=(star.length?'<h3>Worth a look</h3>':'')+'<ul class="ml">'+look.map(x=>card(x)).join('')+'</ul>';
@@ -678,10 +693,15 @@ function render(b){
  $('mailBody').innerHTML=mh;
 
  /* ---- news ---- */
+ const extraNews=x=>{let h='';
+  if(Array.isArray(x.angles)&&x.angles.length)h+=`<ul class="angles" aria-label="Where each side stands">`+x.angles.map(g=>`<li><b>${esc(g.who)}</b>${esc(g.s)}</li>`).join('')+'</ul>';
+  const more=(x.more||[]).filter(m=>okUrl(m.u));
+  h+=`<p class="src">${x.src?esc(x.src):''}${more.length?(x.src?'. ':'')+'Also covered by '+more.map(m=>link(m.u,esc(m.src))).join(', '):''}</p>`;
+  return h};
  const nat=nw.at?new Date(nw.at):null;
- $('newsSub').textContent=`Calm stories from ${nw.src||'the news'}${nat&&!isNaN(nat)?', as at '+fmtTime(nat)+' '+wkdLong(nat):''}. Tap a headline for the full story.`;
+ $('newsSub').textContent=`Calm stories from ${nw.src||'the news'}${nat&&!isNaN(nat)?', as at '+fmtTime(nat)+' '+wkdLong(nat):''}. Political stories are written neutrally, with where each side stands.`;
  const showNews=k=>{const a=nw[k]||[];for(const btn of $('seg').querySelectorAll('button'))btn.setAttribute('aria-pressed',btn.dataset.k===k);
-  $('newsBody').innerHTML=a.length?`<div class="story">${link(a[0].u,esc(a[0].h))}<p>${esc(a[0].s)}</p></div><ul class="nw">`+a.slice(1).map(x=>`<li>${link(x.u,esc(x.h))}<p>${esc(x.s)}</p></li>`).join('')+'</ul>':'<p class="empty">No stories here today.</p>'};
+  $('newsBody').innerHTML=a.length?`<div class="story">${link(a[0].u,esc(a[0].h))}<p>${esc(a[0].s)}</p>${extraNews(a[0])}</div><ul class="nw">`+a.slice(1).map(x=>`<li>${link(x.u,esc(x.h))}<p>${esc(x.s)}</p>${extraNews(x)}</li>`).join('')+'</ul>':'<p class="empty">No stories here today.</p>'};
  for(const btn of $('seg').querySelectorAll('button')){const n=(nw[btn.dataset.k]||[]).length;btn.textContent=btn.textContent.replace(/ \(\d+\)$/,'');btn.onclick=()=>showNews(btn.dataset.k)}
  showNews('au');
 }
