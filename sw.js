@@ -1,6 +1,6 @@
 // Keeps the last brief on the phone so it opens offline (for example while camping).
 // Page and data: network first, saved copy when offline. Fonts and icons: saved copy first.
-const CACHE = 'morning-v6';
+const CACHE = 'morning-v7';
 const CORE = ['./', 'index.html', 'manifest.webmanifest', 'key.json', 'brief.enc.json', 'icon-180.png', 'icon-192.png', 'icon-512.png', 'icon-maskable-512.png',
   'fonts/figtree-latin-400-normal.woff2', 'fonts/figtree-latin-500-normal.woff2', 'fonts/figtree-latin-600-normal.woff2', 'fonts/figtree-latin-700-normal.woff2',
   'fonts/cormorant-garamond-latin-500-normal.woff2', 'fonts/cormorant-garamond-latin-600-normal.woff2', 'fonts/cormorant-garamond-latin-500-italic.woff2'];
