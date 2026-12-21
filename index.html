@@ -666,6 +666,19 @@ body.reading .toast{bottom:calc(152px + env(safe-area-inset-bottom,0px))}
  body.sheet-open #page{transform:none;filter:none}
  *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
 }
+
+/* bug fixes, 21 Dec */
+html{scrollbar-gutter:stable;overscroll-behavior-y:none}
+body{overscroll-behavior-y:none}
+#arc{--py:0px;-webkit-clip-path:inset(-40px -40px -14px -40px);clip-path:inset(-40px -40px -14px -40px)}
+#arc .skyg{transform:translate3d(0,var(--py),0)}
+.head .arc,.head .suns{will-change:auto}
+.hello{will-change:auto}
+.sheet{max-height:88dvh;overflow-wrap:anywhere}
+@media (min-width:900px){.sheet{max-height:82dvh}}
+li.swiping,li.swiping:active{transform:none!important}
+.panel,.plain{scroll-margin-top:70px}
+@media (min-width:900px){.panel,.plain{scroll-margin-top:calc(var(--navh,60px) + 12px)}}
 </style>
 </head>
 <body>
@@ -1014,7 +1027,7 @@ function sky(){
   else if(t<=r){const rx=X(r).toFixed(1);svg+=`<path class="sun" d="M${(+rx-7).toFixed(1)} ${Y}a7 7 0 0 1 14 0Z"/>`}
   else svg+=`<path class="moon" d="M${W-34} 12a9 9 0 1 0 9 13 7 7 0 1 1-9-13Z"/>`;
  }
- $('arc').setAttribute('viewBox',`0 0 ${W} 92`);$('arc').innerHTML=svg;
+ $('arc').setAttribute('viewBox',`0 0 ${W} 92`);$('arc').innerHTML=`<g class="skyg">${svg}</g>`;
  $('arc').setAttribute('aria-label',s?`The sun's path today in ${pl.name}, from ${fmtTime(s.rise)} to ${fmtTime(s.set)}`:'The sun\u2019s path today');
  $('suns').innerHTML=s?`<span>Sunrise ${esc(fmtTime(s.rise))}</span><span>${esc(pl.name)}</span><span>Sunset ${esc(fmtTime(s.set))}</span>`:'';
 }
@@ -1044,7 +1057,7 @@ async function open(box,jwk){
 
 /* ---------- gratitude (kept on this device only) ---------- */
 function gratitude(prompt){
- $('gPrompt').textContent=prompt||'What are you thankful for this morning?';
+ $('gPrompt').textContent=prompt||'What are you thankful for today?';
  const today=ymd(new Date());
  let all={};try{all=JSON.parse(store.get(GRAT_STORE)||'{}')||{}}catch(e){}
  const cut=ymd(addDays(new Date(),-30));for(const k of Object.keys(all))if(k<cut)delete all[k];
@@ -1206,7 +1219,7 @@ function render(b){
 
  /* ---- evening: tomorrow, tonight, wind down ---- */
  const drawEvening=()=>{
-  $('tmwDate').textContent=longDate(tmw);
+  $('tmwDate').textContent=wkd(tmw)+' '+dayMon(tmw);
   $('eveSum').hidden=true;
   const rows=[];
   for(const h of (b.holidays||[]).filter(h=>stateOk(h)&&h.date===tk))rows.push(`<li class="h"><span class="tm">Holiday</span><span class="s">${esc(h.name)}</span></li>`);
@@ -1297,19 +1310,23 @@ function render(b){
 
  /* top stories */
  const pick=[['Australia',(nw.au||[])[0],'au'],['World',(nw.world||[])[0],'world'],['Something lighter',(nw.light||[])[0],'light']].filter(p=>p[1]);
+  $('headsPanel').hidden=!pick.length;
  $('heads').innerHTML=pick.map(([k,x,s])=>`<li data-sheet="news:${s}:0"><small>${esc(k)}${x.src?', '+esc(x.src):''}</small>${linkM(x.u,esc(x.h))}</li>`).join('');
 
  $('foot').textContent=`From your Gmail, Outlook calendar, job search and ${nw.src||'the news'}. Encrypted, so only your passphrase opens it. Ticks, to-dos and gratitude notes stay on this device, and answers leave it only when you send them to Ezra.`;
 
  /* header row: what's next */
- const nx=$('next');nx.hidden=false;
+ const nx=$('next');nx.hidden=false;nx.removeAttribute('data-sheet');nx.removeAttribute('data-main');nx.onclick=null;
  const nxRow=(icon,small,big)=>`${ico(icon).replace('class="ic"','class="ic nxi"')}<span><small>${esc(small)}</small><b>${esc(big)}</b></span>${ico('right').replace('class="ic"','class="ic go"')}`;
  if(EVE){const te=evs.filter(e=>onDay(e,tk)),th=(b.holidays||[]).find(h=>stateOk(h)&&h.date===tk),first=te.find(e=>!e.allDay)||te[0];
   nx.setAttribute('href','#today');
   const tt=trips.find(t=>t.date===tk);
-  nx.innerHTML=first?nxRow('moon',`First tomorrow${first.allDay?'':', at '+fmtTime(first.s)}`,first.title):tt?nxRow('tent','Tomorrow'+(tt.what?', '+tt.what.toLowerCase():''),tt.place):th?nxRow('gift','Tomorrow',th.name):nxRow('moon','Tomorrow','Nothing on your calendar')}
+  nx.innerHTML=first?nxRow('moon',`First tomorrow${first.allDay?'':', at '+fmtTime(first.s)}`,first.title):tt?nxRow('tent','Tomorrow'+(tt.what?', '+tt.what.toLowerCase():''),tt.place):th?nxRow('gift','Tomorrow',th.name):nxRow('moon','Tomorrow','Nothing on your calendar');
+  if(first){nx.dataset.sheet='event:'+evs.indexOf(first);nx.setAttribute('data-main','')}
+  else nx.onclick=e=>{e.preventDefault();const to=tt&&!$('tripWrap').hidden?$('tripWrap'):$('tmwPanel');to.scrollIntoView({behavior:RM.matches?'auto':'smooth',block:'start'})}}
  else{nx.setAttribute('href','#week');
-  nx.innerHTML=nextEv?nxRow('clock',`Next on your calendar, ${rel(nextEv.s)} at ${fmtTime(nextEv.s)}`,nextEv.title):nxRow('check','Your calendar','Nothing on in the next seven days')}
+  nx.innerHTML=nextEv?nxRow('clock',`Next on your calendar, ${rel(nextEv.s)} at ${fmtTime(nextEv.s)}`,nextEv.title):nxRow('check','Your calendar','Nothing on in the next seven days');
+  if(nextEv){nx.dataset.sheet='event:'+evs.indexOf(nextEv);nx.setAttribute('data-main','')}}
 
  /* ---- week ---- */
  const tzNote=here&&b.tz&&devTz!==b.tz&&PLACES[b.tz]&&here.name!==PLACES[b.tz].name?` Times are in ${here.name} time.`:'';
@@ -1368,7 +1385,7 @@ function render(b){
   $('mailFiled').innerHTML=`${ico('tag')}<span>Ezra filed ${esc(filedN===1?'one email':lc(filedN)+' emails')} into your folders${ls.length?': '+ls.map(l=>`<b>${esc(l.name)}</b> ${esc(l.count)}`).join(', '):''}.${star.some(x=>x.flagged)?` He flagged ${esc(lc(star.filter(x=>x.flagged).length))} that ${star.filter(x=>x.flagged).length===1?'needs':'need'} you, and left ${star.filter(x=>x.flagged).length===1?'it':'them'} in your inbox.`:''}</span>`}
  const mailList=star.map(x=>({...x,starred:true})).concat(look);
  const card=(x,starred)=>{const mi=mailList.indexOf(starred?mailList.find(y=>y.starred&&y.summary===x.summary&&y.from===x.from):x);const inner=`<span class="av">${esc((x.from||'?').trim().charAt(0).toUpperCase())}</span><span><span class="f">${esc(x.from)}${starred?`<small class="star">${ico('star')} ${x.flagged?'Flagged by Ezra':'Starred'}</small>`:''}</span><span class="j">${esc(x.summary)}</span></span>`;return `<li data-sheet="mail:${mi}">${okUrl(x.url)?linkM(x.url,inner):`<button type="button" class="row lk" data-main>${inner}</button>`}</li>`};
- $('mailHint').textContent=PHONE?'Tap an email to open Outlook. It opens to your inbox, because Outlook can\u2019t be sent straight to one email.':'Tap an email to open it in Gmail.';
+ $('mailHint').textContent=PHONE?'Tap an email for its summary and a button to open Outlook, which opens to your inbox.':'Tap an email for its summary and a link to open it in Gmail.';
  let mh='';
  const secH=(icon,title)=>`<div class="sec-h"><span class="sec-i">${ico(icon)}</span><h3>${esc(title)}</h3></div>`;
  if(star.length)mh+=`<section class="panel p-brass">${secH('star','Needs your attention')}<ul class="ml">`+star.map(x=>card(x,true)).join('')+'</ul></section>';
@@ -1437,7 +1454,7 @@ function sendRows(){
  else if(p.length&&!to)html=`<p class="hint">Saved on this device.</p>`;
  else if(p.length){const what=p.some(x=>x.kind==='job')?'update':'answer';html=`<button type="button" class="send">${ico('send')}Send ${p.length===1?'your '+what:lc(p.length)+' '+what+'s'} to Ezra</button>${PHONE?`<a class="alt" href="#">Use Mail instead</a>`:''}<p class="hint">Opens an email to yourself${PHONE?' in Outlook':''}, ready to send. Ezra reads it before your next brief.</p>`}
  for(const id of ['askSend','jobSend']){const el=$(id);el.innerHTML=html;el.hidden=!html;
-  const go=plain=>e=>{e.preventDefault();const h=mailHref(p,plain);markSent(p);justSent=true;sendRows();location.href=h};
+  const go=plain=>e=>{if(e.currentTarget.tagName==='A')e.preventDefault();tap();const h=mailHref(p,plain);markSent(p);justSent=true;sendRows();location.href=h};
   const s=el.querySelector('.send');if(s)s.onclick=go(false);
   const a=el.querySelector('.alt');if(a)a.onclick=go(true)}
  if(justSent)$('askWrap').hidden=false;
@@ -1551,9 +1568,18 @@ $('lockForm').addEventListener('submit',async ev=>{
  }catch(e){$('lockErr').textContent='That passphrase didn\u2019t open it. Check it and try again.';const lk=$('lock');lk.classList.remove('shake');void lk.offsetWidth;lk.classList.add('shake');tap('double')}
  finally{btn.disabled=false;btn.textContent='Open brief'}
 });
-async function doRefresh(){
- if($('brief').hidden){await load();return}
- try{OFFLINE=false;BOX=await fetchJson('brief.enc.json');const saved=store.get(KEY_STORE);if(saved){render(await open(BOX,JSON.parse(saved)));route()}else await load()}catch(e){await load()}
+let REFRESHING=null;
+function doRefresh(){
+ if(REFRESHING)return REFRESHING;
+ REFRESHING=(async()=>{
+  if($('brief').hidden){await load();return'load'}
+  const was=B&&B.date;
+  try{OFFLINE=false;BOX=await fetchJson('brief.enc.json');const saved=store.get(KEY_STORE);
+   if(!saved){await load();return'load'}
+   render(await open(BOX,JSON.parse(saved)));route();return OFFLINE?'offline':B.date!==was?'new':'same'}
+  catch(e){await load();return'failed'}
+ })().finally(()=>{REFRESHING=null});
+ return REFRESHING;
 }
 $('refresh').addEventListener('click',async()=>{
  const i=$('refresh').querySelector('svg');i.classList.add('spin');
@@ -1565,6 +1591,7 @@ document.addEventListener('visibilitychange',()=>{if(document.visibilityState!==
 setInterval(()=>{if(document.visibilityState!=='visible')return;sky();if(B&&!$('brief').hidden&&naturalMode(B)!==lastNatural&&!document.activeElement.matches('input'))render(B)},60000);
 let rz=0;window.addEventListener('resize',()=>{clearTimeout(rz);rz=setTimeout(sky,150)});
 if('serviceWorker' in navigator&&location.protocol==='https:'||location.hostname==='127.0.0.1')navigator.serviceWorker&&navigator.serviceWorker.register('sw.js').catch(()=>{});
+if(history.state&&history.state.sheet)history.replaceState(null,'');
 /* ---------- feel: taps, toasts and small reactions ---------- */
 const RM=matchMedia('(prefers-reduced-motion: reduce)');
 const DESK=matchMedia('(min-width:900px)');
@@ -1572,7 +1599,7 @@ const DESK=matchMedia('(min-width:900px)');
    buttons that tap carry an invisible switch under the finger (.hapsw), and the ticks are switches too.
    If a press doesn't ask for a tap, the switch is held back and stays quiet (the same approach as Frend). */
 const IOSHAP=!navigator.vibrate&&IOS;
-const HAPSEL='.chip,.send,.jact button,.addrow button,#gAdd,.seg button,.sh-act,.toast .undo,.sh-nav button,#speak,#refresh,.tb-btn';
+const HAPSEL='.chip,.send,.jact button,.addrow button,#gAdd,.seg button,button.sh-act,.toast .undo,.sh-nav button,#speak,#refresh,.tb-btn';
 let hapNow=null,hapEl=null;
 function hapMark(root){if(!IOSHAP)return;(root||document).querySelectorAll(HAPSEL).forEach(b=>{if(b.querySelector(':scope>.hapsw'))return;
  const l=document.createElement('label');l.className='hapsw';l.setAttribute('aria-hidden','true');l.innerHTML='<input type="checkbox" switch tabindex="-1">';
@@ -1592,14 +1619,17 @@ function tap(kind){
   hapEl.click();
  }catch(e){}
 }
-let toastT=0;
+let toastT=0,toastT2=0;
 function toast(text,undo){
- const el=$('toast');clearTimeout(toastT);
+ const el=$('toast');clearTimeout(toastT);clearTimeout(toastT2);
  el.innerHTML=`<span>${esc(text)}</span>${undo?'<button type="button" class="undo">Undo</button>':''}`;
- el.hidden=false;el.classList.remove('in');void el.offsetWidth;el.classList.add('in');
- const b=el.querySelector('.undo');if(b){hapMark(el);b.onclick=()=>{tap();el.hidden=true;undo()}}
- toastT=setTimeout(()=>{el.classList.add('out');setTimeout(()=>{el.hidden=true;el.classList.remove('out')},220)},undo?4200:2400);
+ el.hidden=false;el.classList.remove('in','out');void el.offsetWidth;el.classList.add('in');
+ const b=el.querySelector('.undo');if(b){hapMark(el);b.onclick=()=>{tap();clearTimeout(toastT);clearTimeout(toastT2);el.hidden=true;el.classList.remove('in','out');undo()}}
+ toastT=setTimeout(()=>{el.classList.add('out');toastT2=setTimeout(()=>{el.hidden=true;el.classList.remove('in','out')},220)},undo?4200:2400);
 }
+// the + button submits the form itself, so the iPhone tap switch inside it doesn't swallow the press
+{const f=$('todoForm'),btn=f.querySelector('button');btn.onclick=e=>{if(!e.target.closest('.hapsw'))e.preventDefault();tap();if(f.requestSubmit)f.requestSubmit();else f.dispatchEvent(new Event('submit',{cancelable:true}))}}
+$('gAdd').addEventListener('click',()=>tap());
 // a row folds away before the list redraws
 function foldAway(el,then){
  if(RM.matches||!el||!el.isConnected){then();return}
@@ -1629,9 +1659,9 @@ function topTitle(){if($('tabs').offsetHeight)document.documentElement.style.set
 let scrollQ=false;
 function onScroll(){scrollQ=false;
  const y=window.scrollY,hh=$('sky').offsetHeight;
- const on=!DESK.matches&&!$('brief').hidden&&y>hh+24;$('topbar').classList.toggle('on',on);$('topbar').inert=!on;
+ const on=!DESK.matches&&!$('brief').hidden&&y>hh+24;$('topbar').classList.toggle('on',on);if(!SHEET)$('topbar').inert=!on;
  if(RM.matches)return;
- if(y<hh+40){const k=Math.max(0,y);$('arc').style.transform=`translate3d(0,${(k*.32).toFixed(1)}px,0)`;$('arc').style.opacity=Math.max(0,1-k/320).toFixed(3);$('suns').style.opacity=Math.max(0,1-k/260).toFixed(3);$('hello').style.transform=`translate3d(0,${(k*.1).toFixed(1)}px,0)`}
+ if(y<hh+40){const k=Math.max(0,y),a=$('arc');a.style.setProperty('--py',(k*.3).toFixed(1)+'px');a.style.opacity=Math.max(0,1-k/300).toFixed(3);$('suns').style.opacity=Math.max(0,1-k/240).toFixed(3);$('hello').style.opacity=Math.max(.2,1-k/260).toFixed(3)}
 }
 window.addEventListener('scroll',()=>{if(!scrollQ){scrollQ=true;requestAnimationFrame(onScroll)}},{passive:true});
 $('tbSpeak').onclick=()=>$('speak').click();$('tbRefresh').onclick=()=>$('refresh').click();
@@ -1653,7 +1683,7 @@ function introAway(){const el=$('intro');if(el.hidden)return;el.classList.add('a
 // the sun travels to where it is now
 function drawArc(){
  if(RM.matches)return;const arc=$('arc'),done=arc.querySelector('.done'),sun=arc.querySelector('circle.sun'),halo=arc.querySelector('.halo');
- arc.classList.remove('drawn');void arc.getBoundingClientRect();arc.classList.add('drawn');
+ arc.classList.remove('drawn');void arc.getBoundingClientRect();arc.classList.add('drawn');setTimeout(()=>arc.classList.remove('drawn'),1400);
  if(!done||!done.getTotalLength)return;
  const L=done.getTotalLength();done.style.strokeDasharray=L;done.style.strokeDashoffset=L;done.getBoundingClientRect();
  done.style.transition='stroke-dashoffset 1.5s cubic-bezier(.33,1,.68,1)';done.style.strokeDashoffset='0';
@@ -1704,6 +1734,7 @@ function renderSheet(dir){
 }
 function openSheet(kind,a,b){
  const c=sheetConf(kind,a,b);if(!c.items||!c.items[c.i])return;
+ const sh=$('sheet');sh.style.animation=sh.style.transform=sh.style.transition='';
  $('page').style.transformOrigin=`50% ${Math.round(window.scrollY+window.innerHeight*.45)}px`;
  SHEET={kind,sec:a,items:c.items,i:c.i,label:c.label};renderSheet(0);
  const v=$('veil');v.hidden=false;v.classList.remove('leaving');document.body.classList.add('sheet-open');
@@ -1713,10 +1744,12 @@ function openSheet(kind,a,b){
 }
 function pageSheet(d){if(!SHEET)return;const j=SHEET.i+d;if(j<0||j>=SHEET.items.length)return false;SHEET.i=j;tap();renderSheet(d);return true}
 function closeSheet(fromPop){
- if(!SHEET)return;SHEET=null;const v=$('veil'),sh=$('sheet');
+ if(!SHEET)return;SHEET=null;const v=$('veil'),sh=$('sheet'),pg=$('page');
+ const manual=sh.style.animation==='none'||!!sh.style.transform;
  document.body.classList.remove('sheet-open');for(const id of ['page','tabs'])$(id).inert=false;$('topbar').inert=!$('topbar').classList.contains('on');
- const fin=()=>{v.hidden=true;v.classList.remove('leaving');sh.style.transform=sh.style.transition='';v.style.background='';const pg=$('page');pg.style.transform=pg.style.filter=pg.style.transition=''};
- if(RM.matches)fin();else{v.classList.add('leaving');setTimeout(fin,300)}
+ pg.style.transition=pg.style.transform=pg.style.filter='';
+ const fin=()=>{v.hidden=true;v.classList.remove('leaving');sh.style.transform=sh.style.transition=sh.style.animation='';v.style.background=''};
+ if(RM.matches)fin();else{v.classList.add('leaving');if(manual){sh.style.animation='none';sh.style.transition='transform .28s cubic-bezier(.4,0,.6,1)';sh.style.transform='translate3d(0,110%,0)'}setTimeout(fin,300)}
  if(!fromPop&&history.state&&history.state.sheet)history.back();
  if(OPENER&&OPENER.isConnected)try{OPENER.focus({preventScroll:true})}catch(e){}
 }
@@ -1726,7 +1759,7 @@ $('shX').onclick=()=>closeSheet();$('shPrev').onclick=()=>pageSheet(-1);$('shNex
 $('shBody').addEventListener('click',e=>{const b=e.target.closest('[data-act]');if(!b||!SHEET)return;const x=SHEET.items[SHEET.i];
  if(b.dataset.act==='todo'){tap();SHD.addTodo(`Follow up: ${x.from}`);toast('Added to today\u2019s list')}
  else if(b.dataset.act==='applied'||b.dataset.act==='no'){tap();const k=jkey(x),s=b.dataset.act;closeSheet();setTimeout(()=>SHD.markJob(k,s,null),RM.matches?0:180)}});
-document.addEventListener('keydown',e=>{if(!SHEET)return;if(e.key==='Escape'){e.preventDefault();closeSheet()}else if(e.key==='ArrowRight'&&!e.target.matches('input,textarea'))pageSheet(1);else if(e.key==='ArrowLeft'&&!e.target.matches('input,textarea'))pageSheet(-1)});
+document.addEventListener('keydown',e=>{if(!SHEET)return;if(e.key==='Escape'){e.preventDefault();closeSheet()}else if(e.key==='ArrowRight'&&!e.target.matches('input,textarea,select'))pageSheet(1);else if(e.key==='ArrowLeft'&&!e.target.matches('input,textarea,select'))pageSheet(-1)});
 document.addEventListener('click',e=>{
  if(e.defaultPrevented)return;const el=e.target.closest('[data-sheet]');if(!el||el.closest('.sheet'))return;
  const main=e.target.closest('[data-main]');
@@ -1738,23 +1771,23 @@ document.addEventListener('click',e=>{
 /* ---------- touch: one handler for every gesture ---------- */
 // tabs follow your finger; News pages through its sections first; rows swipe to act; the sheet flicks down; the top pulls to refresh
 const G={z:null};
-const SKIPX='.rail,.strip,.seg,.chips,.addrow,input,textarea,select,.player,.angles';
+const SKIPX='.rail,.strip,.seg,.chips,.addrow,input,textarea,select,.player';
 const rowTH=w=>Math.min(110,w*.3);
 document.addEventListener('touchstart',e=>{
  G.z=null;if(e.touches.length!==1)return;
  const t=e.touches[0],tg=e.target;
  Object.assign(G,{x:t.clientX,y:t.clientY,s:[[t.clientX,t.clientY,performance.now()]],lock:null,tg,d:0,armed:false});
- if(SHEET){if(tg.closest('#sheet'))G.z='sheet';return}
+ if(SHEET){G.z=tg.closest('#sheet')?'sheet':'veil';return}
  if($('brief').hidden||tg.closest('#tabs,#topbar,.player,#toast'))return;
  const row=tg.closest('li[data-swr],li[data-swl]');
  if(row&&!tg.closest('input[type=text],textarea,select'))G.row=row;else G.row=null;
  G.top=window.scrollY<=0;G.z='page';
 },{passive:true});
 document.addEventListener('touchmove',e=>{
- if(!G.z)return;const t=e.touches[0],dx=t.clientX-G.x,dy=t.clientY-G.y;
+ if(!G.z)return;if(G.z==='veil'){e.preventDefault();return}const t=e.touches[0],dx=t.clientX-G.x,dy=t.clientY-G.y;
  G.s.push([t.clientX,t.clientY,performance.now()]);if(G.s.length>6)G.s.shift();
  if(!G.lock){
-  if(Math.abs(dx)<9&&Math.abs(dy)<9)return;
+  if(Math.abs(dx)<7&&Math.abs(dy)<7)return;
   const hor=Math.abs(dx)>Math.abs(dy)*1.2;
   if(G.z==='sheet'){const sh=$('sheet');
    if(hor&&SHEET.items.length>1&&!G.tg.closest('.angles,a'))G.lock='sx';
@@ -1766,7 +1799,7 @@ document.addEventListener('touchmove',e=>{
     const order=['au','world','light'],ni=order.indexOf(NEWSK)+(dx<0?1:-1);
     G.lock=current==='news'&&ni>=0&&ni<3?'news':'tab';
    }
-   else if(!hor&&dy>0&&G.top&&window.scrollY<=0)G.lock='ptr';
+   else if(!hor&&dy>0&&G.top&&window.scrollY<=0&&!REFRESHING&&$('ptr').hidden)G.lock='ptr';
    else{G.z=null;return}
   }
  }
@@ -1815,13 +1848,13 @@ function gestureEnd(){
   else{c.style.transition='transform .4s var(--spring)';c.style.transform='';setTimeout(()=>{c.style.transition='';settle()},400)}}
  else if(lock==='sy'){const sh=$('sheet');
   if(G.d>Math.min(170,sh.offsetHeight*.28)||(vy>.5&&G.d>34))closeSheet();
-  else{sh.style.transition='transform .42s var(--spring)';sh.style.transform='';$('veil').style.background='';const pg=$('page');pg.style.transition='transform .42s var(--spring)';pg.style.transform='';setTimeout(()=>{sh.style.transition=sh.style.animation='';pg.style.transition=''},440)}}
+  else{sh.style.transition='transform .42s var(--spring)';sh.style.transform='';$('veil').style.background='';const pg=$('page');pg.style.transition='transform .42s var(--spring)';pg.style.transform='';setTimeout(()=>{sh.style.transition='';pg.style.transition=''},440)}}
  else if(lock==='sx'){const b=$('shBody'),dir=G.d<0?1:-1;b.style.transition=b.style.transform=b.style.opacity='';
   if(!((Math.abs(G.d)>W*.2||(Math.abs(vx)>.45&&Math.abs(G.d)>30))&&pageSheet(dir)))springBack(b)}
  else if(lock==='ptr'){const pg=$('page'),p=$('ptr');
   const back=()=>{pg.style.transition='transform .45s var(--spring)';pg.style.transform='';p.style.transition='opacity .25s';p.style.opacity='0';setTimeout(()=>{pg.style.transition='';p.hidden=true;p.style.transition='';p.classList.remove('ready','busy')},450)};
   if(G.armed){pg.style.transition='transform .3s var(--spring)';pg.style.transform='translate3d(0,64px,0)';p.classList.add('busy');
-   const t0=performance.now();doRefresh().finally(()=>setTimeout(()=>{back();toast('Your brief is up to date')},Math.max(0,800-(performance.now()-t0))))}
+   const t0=performance.now();doRefresh().then(r=>setTimeout(()=>{back();const m={same:'Your brief is up to date',new:'Here\u2019s your latest brief',offline:'You\u2019re offline, so this is the brief saved on this phone'}[r];if(m)toast(m)},Math.max(0,800-(performance.now()-t0))))}
   else back()}
 }
 document.addEventListener('touchend',gestureEnd,{passive:true});
