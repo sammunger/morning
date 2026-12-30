@@ -23,7 +23,7 @@ picks the holidays for that state.
   "summary": "One calm sentence on the shape of the day.",          // <= 200 chars
 
   "verse": { "text": "…", "ref": "Psalm 118:24", "version": "NET" }, // or null
-  "thought": "One short, warm, motivating line for the day.",        // <= 200 chars
+  "thought": "One to three short, bold sentences to carry into the day.", // <= 200 chars
   "gratitude": "Today's gratitude prompt, as a question.",           // <= 120 chars
 
   "tasks": [                                  // what the day asks for, in order; may be []
