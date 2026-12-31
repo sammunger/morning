@@ -677,8 +677,64 @@ li.swiping,li.swiping:active{transform:none!important}
 .panel,.plain{scroll-margin-top:70px}
 @media (min-width:900px){.panel,.plain{scroll-margin-top:calc(var(--navh,60px) + 12px)}}
 
-/* header on Today only, 1 Jan */
-body.nohead main{padding-top:env(safe-area-inset-top,0px)}
+
+/* ---------- one scrolling brief: each chapter has its own palette, and the page fades into it (1 Jan 2027) ---------- */
+@property --paper{syntax:'<color>';inherits:true;initial-value:#f7f4ee}
+@property --surface{syntax:'<color>';inherits:true;initial-value:#fdfbf7}
+@property --ink{syntax:'<color>';inherits:true;initial-value:#1f2e3d}
+@property --mute{syntax:'<color>';inherits:true;initial-value:#4d5b68}
+@property --line{syntax:'<color>';inherits:true;initial-value:#ddd7cc}
+@property --hair{syntax:'<color>';inherits:true;initial-value:#e8e3d9}
+@property --brass{syntax:'<color>';inherits:true;initial-value:#b8893f}
+@property --brass-ink{syntax:'<color>';inherits:true;initial-value:#7a5c22}
+@property --brass-tint{syntax:'<color>';inherits:true;initial-value:#f1e6d1}
+@property --blue{syntax:'<color>';inherits:true;initial-value:#d6e5ef}
+@property --blue-ink{syntax:'<color>';inherits:true;initial-value:#2f5573}
+@property --sage{syntax:'<color>';inherits:true;initial-value:#dde8e1}
+@property --sage-ink{syntax:'<color>';inherits:true;initial-value:#3e6b55}
+@property --on{syntax:'<color>';inherits:true;initial-value:#fdfbf7}
+@property --night{syntax:'<color>';inherits:true;initial-value:#e4e3ef}
+@property --night-ink{syntax:'<color>';inherits:true;initial-value:#43477a}
+:root{--paper:#f7f4ee;--surface:#fdfbf7;--ink:#1f2e3d;--mute:#4d5b68;--line:#ddd7cc;--hair:#e8e3d9;--brass:#b8893f;--brass-ink:#7a5c22;--brass-tint:#f1e6d1;--blue:#d6e5ef;--blue-ink:#2f5573;--sage:#dde8e1;--sage-ink:#3e6b55;--on:#fdfbf7;--night:#e4e3ef;--night-ink:#43477a}
+@media (prefers-color-scheme:dark){:root{--paper:#141c26;--surface:#1b2531;--ink:#ede8df;--mute:#a9b1ba;--line:#2b3644;--hair:#232e3b;--brass:#d3a75e;--brass-ink:#dcbb80;--brass-tint:#2a2418;--blue:#1e2c3b;--blue-ink:#9dc0dc;--sage:#1d2b25;--sage-ink:#9cc7b0;--on:#141c26;--night:#1c2033;--night-ink:#b8bce6}}
+:root[data-ch=week]{--paper:#e8eef3;--surface:#f8fafc;--ink:#1b2b3a;--mute:#475868;--line:#ccd8e2;--hair:#dde5ec;--brass:#3f739a;--brass-ink:#2c5675;--brass-tint:#d9e6f0;--blue:#d3e1ec;--blue-ink:#2c5675;--sage:#dbe7df;--sage-ink:#3c6a54;--on:#f8fafc;--night:#e1e2ee;--night-ink:#43477a}
+@media (prefers-color-scheme:dark){:root[data-ch=week]{--paper:#0f1c28;--surface:#172836;--ink:#e6edf3;--mute:#9fb0bf;--line:#263a4b;--hair:#1d2f3e;--brass:#8bbadb;--brass-ink:#a8cde6;--brass-tint:#18293a;--blue:#1a2d3e;--blue-ink:#a8cde6;--sage:#1d2b25;--sage-ink:#9cc7b0;--on:#0f1c28;--night:#1c2033;--night-ink:#b8bce6}}
+:root[data-ch=mail]{--paper:#e9f0ea;--surface:#f9fbf9;--ink:#1c3026;--mute:#4a5e52;--line:#cfdcd3;--hair:#dfe8e2;--brass:#4f8066;--brass-ink:#35614b;--brass-tint:#dbe9df;--blue:#d8e4ec;--blue-ink:#2f5573;--sage:#d6e6db;--sage-ink:#35614b;--on:#f9fbf9;--night:#e2e3ee;--night-ink:#43477a}
+@media (prefers-color-scheme:dark){:root[data-ch=mail]{--paper:#0f1e18;--surface:#172b22;--ink:#e5efe8;--mute:#9db5a7;--line:#23392e;--hair:#1b3026;--brass:#8fc3a6;--brass-ink:#a9d3bb;--brass-tint:#182c22;--blue:#1e2c3b;--blue-ink:#9dc0dc;--sage:#1a2e25;--sage-ink:#a9d3bb;--on:#0f1e18;--night:#1c2033;--night-ink:#b8bce6}}
+:root[data-ch=news]{--paper:#121921;--surface:#1b2530;--ink:#f0ebe2;--mute:#a9b2bb;--line:#2b3644;--hair:#222d3a;--brass:#d6aa62;--brass-ink:#e0bf86;--brass-tint:#2b2519;--blue:#1e2c3b;--blue-ink:#9dc0dc;--sage:#1d2b25;--sage-ink:#9cc7b0;--on:#121921;--night:#1c2033;--night-ink:#b8bce6;color-scheme:dark}
+@media (prefers-color-scheme:dark){:root[data-ch=news]{--paper:#0a0d12;--surface:#141a22;--ink:#efeae1;--mute:#a3acb6;--line:#232c37;--hair:#1a212b;--brass:#d6aa62;--brass-ink:#e0bf86;--brass-tint:#241f15;--blue:#18222e;--blue-ink:#9dc0dc;--sage:#17221d;--sage-ink:#9cc7b0;--on:#0a0d12;--night:#161a2a;--night-ink:#b8bce6}}
+@media (prefers-reduced-motion:no-preference){:root{transition:--paper .7s ease-in-out,--surface .7s ease-in-out,--ink .7s ease-in-out,--mute .7s ease-in-out,--line .7s ease-in-out,--hair .7s ease-in-out,--brass .7s ease-in-out,--brass-ink .7s ease-in-out,--brass-tint .7s ease-in-out,--blue .7s ease-in-out,--blue-ink .7s ease-in-out,--sage .7s ease-in-out,--sage-ink .7s ease-in-out,--on .7s ease-in-out,--night .7s ease-in-out,--night-ink .7s ease-in-out}}
+
+/* the section bar: slides in at the top once the greeting has gone, and marks the chapter you are in */
+.tabs{position:fixed;top:0;bottom:auto;left:0;right:0;z-index:6;display:flex;justify-content:center;gap:2px;padding:env(safe-area-inset-top,0px) max(10px,env(safe-area-inset-right,0px)) 0 max(10px,env(safe-area-inset-left,0px));background:color-mix(in srgb,var(--paper) 84%,transparent);-webkit-backdrop-filter:blur(18px) saturate(1.2);backdrop-filter:blur(18px) saturate(1.2);border:0;border-bottom:1px solid color-mix(in srgb,var(--line) 70%,transparent);box-shadow:none;transform:translate3d(0,-105%,0);transition:transform .45s var(--spring,cubic-bezier(.2,.8,.2,1))}
+.tabs.on{transform:none}
+.tabs a{display:flex;flex-direction:row;align-items:center;gap:6px;padding:14px 14px 15px;font-size:15px;font-weight:500;letter-spacing:.01em;color:var(--mute);text-decoration:none}
+.tabs a svg,.tabs a::after{display:none}
+.tabs a[aria-current]{color:var(--ink);font-weight:600}
+.tabs .badge{position:static;min-width:17px;height:17px;padding:0 5px;font-size:11px;line-height:17px}
+.ink{bottom:7px;height:2px;border-radius:2px}
+#topbar{display:none!important}
+main{padding-bottom:calc(40px + env(safe-area-inset-bottom,0px))}
+body.reading main{padding-bottom:calc(140px + env(safe-area-inset-bottom,0px))}
+.strip{top:var(--navh,52px)}
+@media (min-width:900px){.tabs a{padding:15px 18px 16px}.strip{top:var(--navh,52px)}}
+
+/* chapters: every one after Today opens like a new page of the brief */
+.view{scroll-margin-top:calc(var(--navh,52px) - 1px)}
+#v-week,#v-mail,#v-news{padding-top:clamp(84px,16vh,160px)}
+.view>h2{font-size:clamp(44px,12vw,64px);line-height:1;letter-spacing:-.012em}
+.view>h2::after{width:56px;margin-top:16px;transition:background-color .9s ease}
+.view>h2+.sub,.view>h2+.counts{margin-top:14px}
+#v-today{padding-bottom:8px}
+.endnote{margin-top:clamp(64px,12vh,120px)}
+
+/* sections ease in as they reach you */
+@media (prefers-reduced-motion:no-preference){
+ .rv{opacity:0;transform:translate3d(0,26px,0);transition:opacity .8s ease,transform 1s cubic-bezier(.2,.8,.2,1)}
+ .rv.seen{opacity:1;transform:none}
+ .view>h2.rv:not(.seen){transform:translate3d(0,34px,0)}
+}
+
 </style>
 </head>
 <body>
@@ -776,7 +832,7 @@ body.nohead main{padding-top:env(safe-area-inset-top,0px)}
   <div id="brief" hidden>
 
    <!-- TODAY (sections are put in order for morning or evening by app.js) -->
-   <section class="view" id="v-today" tabindex="-1" aria-labelledby="h-today">
+   <section class="view" id="v-today" data-ch="today" tabindex="-1" aria-labelledby="h-today">
     <h2 id="h-today" hidden>Today</h2>
     <p class="note" id="stale" hidden></p>
     <p class="note" id="offline" hidden></p>
@@ -824,17 +880,11 @@ body.nohead main{padding-top:env(safe-area-inset-top,0px)}
      <div class="dots" id="railDots" aria-hidden="true"></div>
     </section>
 
-    <section class="plain editorial" id="headsPanel" aria-labelledby="h-heads">
-     <div class="sec-h"><span class="sec-i"><svg class="ic" aria-hidden="true"><use href="#i-news"/></svg></span><h3 id="h-heads">Top stories</h3></div>
-     <ul class="heads" id="heads"></ul>
-     <a class="more" href="#news">All the news<svg class="ic" aria-hidden="true"><use href="#i-right"/></svg></a>
-    </section>
 
-    <footer id="todayFoot"><span class="sig"><span id="signoff"></span><span class="name">Ezra</span></span><span id="foot"></span><br><button type="button" id="forget">Forget this device</button></footer>
    </section>
 
    <!-- WEEK -->
-   <section class="view" id="v-week" tabindex="-1" aria-labelledby="h-week" hidden>
+   <section class="view" id="v-week" data-ch="week" tabindex="-1" aria-labelledby="h-week">
     <h2 id="h-week">Your week</h2>
     <p class="sub" id="weekSub"></p>
     <section class="panel p-blue ahead" id="aheadPanel" aria-labelledby="h-ahead" hidden>
@@ -848,7 +898,7 @@ body.nohead main{padding-top:env(safe-area-inset-top,0px)}
    </section>
 
    <!-- MAIL -->
-   <section class="view" id="v-mail" tabindex="-1" aria-labelledby="h-mail" hidden>
+   <section class="view" id="v-mail" data-ch="mail" tabindex="-1" aria-labelledby="h-mail">
     <h2 id="h-mail">Overnight mail</h2>
     <p class="counts" id="mailCounts"></p>
     <p class="filed" id="mailFiled" hidden></p>
@@ -857,7 +907,7 @@ body.nohead main{padding-top:env(safe-area-inset-top,0px)}
    </section>
 
    <!-- NEWS -->
-   <section class="view" id="v-news" tabindex="-1" aria-labelledby="h-news" hidden>
+   <section class="view" id="v-news" data-ch="news" tabindex="-1" aria-labelledby="h-news">
     <h2 id="h-news">In the news</h2>
     <p class="sub" id="newsSub"></p>
     <div class="seg" role="group" aria-label="News section" id="seg">
@@ -867,6 +917,9 @@ body.nohead main{padding-top:env(safe-area-inset-top,0px)}
     </div>
     <div id="newsBody"></div>
    </section>
+
+   <!-- END -->
+    <footer id="todayFoot" class="endnote"><span class="sig"><span id="signoff"></span><span class="name">Ezra</span></span><span id="foot"></span><br><button type="button" id="forget">Forget this device</button></footer>
 
   </div>
  </div>
@@ -1007,18 +1060,26 @@ async function open(box,jwk){
 const VIEWS=['today','week','mail','news'];
 let current='today';
 let swipeIn=null;
+// One continuous brief: Today, Week, Mail and News are chapters on a single page.
+// A link to #week, #mail or #news glides to that chapter; the page opens at one if the address names it.
+let routed=false;
 function route(){
- const v=VIEWS.includes(location.hash.slice(1))?location.hash.slice(1):'today';
- const prev=current;current=v;
- for(const k of VIEWS)$('v-'+k).hidden=k!==v;
- for(const a of document.querySelectorAll('.tabs a'))a.dataset.v===v?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current');
- const el=$('v-'+v),head=v==='today';$('sky').hidden=!head;document.body.classList.toggle('nohead',!head);
- if(prev!==v){const fwd=VIEWS.indexOf(v)>VIEWS.indexOf(prev);
-  el.style.setProperty('--dx',(swipeIn!=null?swipeIn:(fwd?40:-40))+'px');swipeIn=null;enterView(el);
-  window.scrollTo(0,0);}
- moveInk(VIEWS.indexOf(v));topTitle();
+ for(const k of VIEWS)$('v-'+k).hidden=false;
+ if(routed)return;routed=true;
+ const v=location.hash.slice(1);
+ if(VIEWS.includes(v)&&v!=='today'){
+  // land on the chapter, and land again once fonts and late sections settle, unless you've started scrolling
+  let moved=false;const stop=()=>{moved=true};for(const ev of ['touchstart','wheel','keydown'])window.addEventListener(ev,stop,{once:true,passive:true});
+  const land=()=>{if(!moved)goChapter(v,false)};requestAnimationFrame(land);
+  if(document.fonts&&document.fonts.ready)document.fonts.ready.then(()=>requestAnimationFrame(land));setTimeout(land,450)}
 }
-window.addEventListener('hashchange',()=>route());
+function goChapter(v,smooth){
+ const beh=smooth&&!matchMedia('(prefers-reduced-motion: reduce)').matches?'smooth':'auto';
+ if(v==='today')window.scrollTo({top:0,behavior:beh});else $('v-'+v).scrollIntoView({behavior:beh,block:'start'});
+}
+window.addEventListener('hashchange',()=>{const v=location.hash.slice(1);if(VIEWS.includes(v))goChapter(v,true)});
+document.addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]');if(!a||a.closest('.sheet'))return;const v=a.getAttribute('href').slice(1);
+ if(!VIEWS.includes(v))return;e.preventDefault();tap();goChapter(v,true)});
 
 /* ---------- morning or evening ---------- */
 // From 5 pm (and until 4 am) Today turns to tomorrow: what's on, what to do tonight, and a quiet close to the day.
@@ -1133,8 +1194,8 @@ function render(b){
    writeJ(ASK_STORE,answers);if(v)for(const c2 of li.querySelectorAll('.chip'))c2.setAttribute('aria-pressed','false');li.classList.toggle('answered',!!answers[q.id]);justSent=false;sendRows()},350)};
 
  /* ---- the order of Today ---- */
- const ORDER=EVE?['modeSeg','tmwPanel','tripWrap','askWrap','morningDiv','upPanel','extraWrap','headsPanel','todayFoot']
-  :['modeSeg','tripWrap','askWrap','upPanel','extraWrap','headsPanel','todayFoot'];
+ const ORDER=EVE?['modeSeg','tmwPanel','tripWrap','askWrap','morningDiv','upPanel','extraWrap']
+  :['modeSeg','tripWrap','askWrap','upPanel','extraWrap'];
  const view=$('v-today');
  for(const id of ['tmwPanel','morningDiv'])$(id).hidden=!ORDER.includes(id);
  for(const id of ORDER)view.appendChild($(id));
@@ -1158,11 +1219,6 @@ function render(b){
  const ex=b.extras||[];$('extraWrap').hidden=!ex.length;
  $('rail').innerHTML=ex.map((x,i)=>`<article data-sheet="extra:${i}"><div>${ico('bulb')}<h4>${linkM(x.url,esc(x.title))}</h4><p>${esc(x.text)}</p></div></article>`).join('');
  $('railDots').innerHTML=ex.length>1?ex.map((x,i)=>`<i${i?'':' class="on"'}></i>`).join(''):'';
-
- /* top stories */
- const pick=[['Australia',(nw.au||[])[0],'au'],['World',(nw.world||[])[0],'world'],['Something lighter',(nw.light||[])[0],'light']].filter(p=>p[1]);
-  $('headsPanel').hidden=!pick.length;
- $('heads').innerHTML=pick.map(([k,x,s])=>`<li data-sheet="news:${s}:0"><small>${esc(k)}${x.src?', '+esc(x.src):''}</small>${linkM(x.u,esc(x.h))}</li>`).join('');
 
  $('foot').textContent=`From your Gmail, Outlook calendar and ${nw.src||'the news'}. Encrypted, so only your passphrase opens it. Your answers leave this device only when you send them to Ezra.`;
 
@@ -1346,7 +1402,7 @@ $('pVoice').addEventListener('change',()=>{vPick=voices.find(v=>v.voiceURI===$('
 /* ---------- flow ---------- */
 let KEY=null,BOX=null;
 function show(which,msg){
- $('status').hidden=which!=='status';$('lock').hidden=which!=='lock';$('brief').hidden=which!=='brief';$('tabs').hidden=which!=='brief';
+ $('status').hidden=which!=='status';$('lock').hidden=which!=='lock';$('brief').hidden=which!=='brief';$('tabs').hidden=which!=='brief';if(which==='brief')requestAnimationFrame(()=>{topTitle();scrollQ=false;onScroll()});
  if(msg!==undefined)$('status').textContent=msg;
  if(which==='brief'){route();introReveal()}else{stopReading();if(which==='lock')introAway()}
 }
@@ -1456,19 +1512,42 @@ function inkAt(p){
 }
 function moveInk(i,instant){const ink=$('ink');if(!ink)return;ink.classList.toggle('glide',!instant&&!RM.matches);inkAt(i)}
 window.addEventListener('resize',()=>moveInk(VIEWS.indexOf(current),true));
+$('tabs').addEventListener('click',e=>{const a=e.target.closest('a');if(a)a.blur()});
 
 /* ---------- top bar: appears once the greeting scrolls away; the sky drifts a little slower than the page ---------- */
-function topTitle(){if($('tabs').offsetHeight)document.documentElement.style.setProperty('--navh',$('tabs').offsetHeight+'px');$('tbTitle').textContent={today:MODE==='evening'?'Tonight':'Today',week:'Your week',mail:'Overnight mail',news:'In the news'}[current]||'Today';$('tbDate').textContent=new Date().toLocaleDateString('en-AU',{weekday:'short',day:'numeric',month:'short'})}
+function topTitle(){const t=$('tabs');if(t.offsetHeight)document.documentElement.style.setProperty('--navh',t.offsetHeight+'px')}
+// each chapter has its own palette; the page fades into it as the chapter reaches the reading line
+const PAPER={today:['#f7f4ee','#141c26'],week:['#e8eef3','#0f1c28'],mail:['#e9f0ea','#0f1e18'],news:['#121921','#0a0d12']};
+function setChapter(ch){current=ch;document.documentElement.dataset.ch=ch;
+ for(const a of document.querySelectorAll('.tabs a'))a.dataset.v===ch?a.setAttribute('aria-current','true'):a.removeAttribute('aria-current');
+ moveInk(VIEWS.indexOf(ch));
+ const ms=document.querySelectorAll('meta[name="theme-color"]');if(ms[0])ms[0].content=PAPER[ch][0];if(ms[1])ms[1].content=PAPER[ch][1];
+}
 let scrollQ=false;
 function onScroll(){scrollQ=false;
- const y=window.scrollY,hh=$('sky').offsetHeight;
- const on=!DESK.matches&&!$('brief').hidden&&y>hh+24;$('topbar').classList.toggle('on',on);if(!SHEET)$('topbar').inert=!on;
+ const y=window.scrollY,hh=$('sky').offsetHeight,vh=window.innerHeight;
+ const on=!$('brief').hidden&&(DESK.matches||y>hh*.6);const t=$('tabs');t.classList.toggle('on',on);if(!SHEET)t.inert=!on;
+ if(!$('brief').hidden){let ch='today';const line=vh*.42;
+  for(const k of ['week','mail','news'])if($('v-'+k).getBoundingClientRect().top<=line)ch=k;
+  if(y+vh>=document.documentElement.scrollHeight-4&&y>0)ch='news';
+  if(ch!==current||!document.documentElement.dataset.ch)setChapter(ch)}
  if(RM.matches)return;
  if(y<hh+40)$('hello').style.opacity=Math.max(.2,1-Math.max(0,y)/260).toFixed(3);
 }
 window.addEventListener('scroll',()=>{if(!scrollQ){scrollQ=true;requestAnimationFrame(onScroll)}},{passive:true});
-$('tbSpeak').onclick=()=>$('speak').click();$('tbRefresh').onclick=()=>$('refresh').click();
-$('topbar').querySelector('.tb-t').onclick=()=>window.scrollTo({top:0,behavior:RM.matches?'auto':'smooth'});
+window.addEventListener('resize',()=>{scrollQ=false;onScroll()});
+
+/* ---------- sections ease in as they reach you ---------- */
+let revObs=null;
+function reveals(){
+ if(RM.matches||!('IntersectionObserver' in window))return;
+ if(!revObs)revObs=new IntersectionObserver(es=>{for(const e of es)if(e.isIntersecting){e.target.classList.add('seen');revObs.unobserve(e.target)}},{rootMargin:'0px 0px -6% 0px'});
+ const vh=window.innerHeight;
+ for(const el of document.querySelectorAll('.view>h2,.view>.sub,.view>.counts,.view>.panel,.view>.plain,#strip,#agenda,#mailBody,#seg,#newsBody,.endnote')){
+  if(el.dataset.rv||el.hidden||!el.offsetParent)continue;el.dataset.rv='1';
+  if(el.getBoundingClientRect().top<vh)continue;
+  el.classList.add('rv');revObs.observe(el)}
+}
 
 /* ---------- the served dome: Ezra lifts the lid when your brief is ready ---------- */
 const INTRO={done:false,again:false};
@@ -1546,7 +1625,7 @@ function pageSheet(d){if(!SHEET)return;const j=SHEET.i+d;if(j<0||j>=SHEET.items.
 function closeSheet(fromPop){
  if(!SHEET)return;SHEET=null;const v=$('veil'),sh=$('sheet'),pg=$('page');
  const manual=sh.style.animation==='none'||!!sh.style.transform;
- document.body.classList.remove('sheet-open');for(const id of ['page','tabs'])$(id).inert=false;$('topbar').inert=!$('topbar').classList.contains('on');
+ document.body.classList.remove('sheet-open');$('page').inert=false;$('tabs').inert=!$('tabs').classList.contains('on');
  pg.style.transition=pg.style.transform=pg.style.filter='';
  const fin=()=>{v.hidden=true;v.classList.remove('leaving');sh.style.transform=sh.style.transition=sh.style.animation='';v.style.background=''};
  if(RM.matches)fin();else{v.classList.add('leaving');if(manual){sh.style.animation='none';sh.style.transition='transform .28s cubic-bezier(.4,0,.6,1)';sh.style.transform='translate3d(0,110%,0)'}setTimeout(fin,300)}
@@ -1594,7 +1673,7 @@ document.addEventListener('touchmove',e=>{
    if(hor&&G.row){G.lock='row';G.row.classList.add('swiping')}
    else if(hor&&!G.tg.closest(SKIPX)){
     const order=['au','world','light'],ni=order.indexOf(NEWSK)+(dx<0?1:-1);
-    G.lock=current==='news'&&ni>=0&&ni<3?'news':'tab';
+    if(G.tg.closest('#v-news')&&ni>=0&&ni<3)G.lock='news';else{G.z=null;return}
    }
    else if(!hor&&dy>0&&G.top&&window.scrollY<=0&&!REFRESHING&&$('ptr').hidden)G.lock='ptr';
    else{G.z=null;return}
@@ -1602,10 +1681,7 @@ document.addEventListener('touchmove',e=>{
  }
  e.preventDefault();
  const W=window.innerWidth;
- if(G.lock==='tab'){const i=VIEWS.indexOf(current),can=dx<0?i<VIEWS.length-1:i>0;
-  G.d=can?dx:dx*.28;const v=$('v-'+current);v.style.transition='none';v.style.transform=`translate3d(${G.d}px,0,0)`;v.style.opacity=(1-Math.min(.45,Math.abs(G.d)/W*.6)).toFixed(3);
-  $('ink').classList.remove('glide');inkAt(i-(can?G.d/W:0))}
- else if(G.lock==='news'){G.d=dx;const nb=$('newsBody');nb.style.transition='none';nb.style.transform=`translate3d(${dx}px,0,0)`;nb.style.opacity=(1-Math.min(.45,Math.abs(dx)/W*.6)).toFixed(3)}
+ if(G.lock==='news'){G.d=dx;const nb=$('newsBody');nb.style.transition='none';nb.style.transform=`translate3d(${dx}px,0,0)`;nb.style.opacity=(1-Math.min(.45,Math.abs(dx)/W*.6)).toFixed(3)}
  else if(G.lock==='row'){const r=G.row,w=r.offsetWidth,ok=dx>0?!!r.dataset.swr:!!r.dataset.swl;
   G.d=ok?(Math.abs(dx)>w*.6?Math.sign(dx)*(w*.6+(Math.abs(dx)-w*.6)*.3):dx):Math.sign(dx)*Math.min(26,Math.abs(dx)*.2);
   r.dataset.dir=dx>0?'r':'l';r.querySelector('.swc').style.transform=`translate3d(${G.d}px,0,0)`;
@@ -1623,12 +1699,7 @@ const springBack=(el,props)=>{el.style.transition=`transform .42s var(--spring),
 function gestureEnd(){
  if(!G.z||!G.lock){G.z=null;return}
  const lock=G.lock,{vx,vy}=flick(),W=window.innerWidth;G.z=null;G.lock=null;
- if(lock==='tab'){const v=$('v-'+current),i=VIEWS.indexOf(current),dir=G.d<0?1:-1,j=i+dir;
-  if(j>=0&&j<VIEWS.length&&(Math.abs(G.d)>W*.24||(Math.abs(vx)>.45&&Math.abs(G.d)>30&&Math.sign(vx)===-dir))){
-   tap();v.style.transition='transform .16s ease-in,opacity .16s ease-in';v.style.transform=`translate3d(${-dir*W*.35}px,0,0)`;v.style.opacity='0';
-   moveInk(j);setTimeout(()=>{v.style.transition=v.style.transform=v.style.opacity='';swipeIn=dir*Math.round(W*.3);location.hash=VIEWS[j]},150)}
-  else{springBack(v);moveInk(i)}}
- else if(lock==='news'){const nb=$('newsBody'),order=['au','world','light'],dir=G.d<0?1:-1,j=order.indexOf(NEWSK)+dir;
+ if(lock==='news'){const nb=$('newsBody'),order=['au','world','light'],dir=G.d<0?1:-1,j=order.indexOf(NEWSK)+dir;
   if(j>=0&&j<3&&(Math.abs(G.d)>W*.22||(Math.abs(vx)>.45&&Math.abs(G.d)>30))){tap();nb.style.transition=nb.style.transform=nb.style.opacity='';showNews(order[j],dir)}
   else springBack(nb)}
  else if(lock==='row'){const r=G.row,c=r.querySelector('.swc'),dir=G.d>0?'r':'l',act=dir==='r'?r.dataset.swr:r.dataset.swl;r.classList.remove('armed');
@@ -1673,8 +1744,8 @@ function stripWatch(){
  for(const d of $('agenda').querySelectorAll('.day'))dayObs.observe(d);
 }
 function afterRender(){
- document.documentElement.style.setProperty('--navh',$('tabs').offsetHeight+'px');$('tbSpeak').hidden=$('speak').hidden;segThumb($('modeSeg'));segThumb($('seg'));shelf();if($('rail')._upd)$('rail')._upd();stripWatch();hapMark();
- moveInk(VIEWS.indexOf(current),true);topTitle();
+ $('tbSpeak').hidden=$('speak').hidden;segThumb($('modeSeg'));segThumb($('seg'));shelf();if($('rail')._upd)$('rail')._upd();stripWatch();hapMark();
+ topTitle();onScroll();moveInk(VIEWS.indexOf(current),true);requestAnimationFrame(reveals);
 }
 // list all done: a small brass flourish
 function flourish(el){if(RM.matches||!el)return;const r=el.getBoundingClientRect(),f=document.createElement('span');f.className='flourish';f.style.left=(r.right-8)+'px';f.style.top=(r.top+r.height/2+window.scrollY)+'px';
