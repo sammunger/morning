@@ -51,15 +51,16 @@ else {
   if (typeof b.tz !== 'string' || !/^[A-Za-z_]+\/[A-Za-z_]+$/.test(b.tz)) bad('tz', 'must be an IANA time zone like Australia/Adelaide');
   iso(b.prepared, 'prepared');
   text(b.summary, 'summary', 200);
-  text(b.thought, 'thought', 200);
-  text(b.gratitude, 'gratitude', 120);
+  // verse, thought, gratitude and tasks are retired (Jan 2027); older briefs may still carry them
+  text(b.thought, 'thought', 200, { optional: true });
+  text(b.gratitude, 'gratitude', 120, { optional: true });
 
-  if (b.verse !== null) {
+  if (b.verse !== null && b.verse !== undefined) {
     if (!isObj(b.verse)) bad('verse', 'must be an object or null');
     else { text(b.verse.text, 'verse.text', 240); text(b.verse.ref, 'verse.ref', 40); text(b.verse.version, 'verse.version', 10); }
   }
 
-  list(b.tasks, 'tasks', 10, (t, w) => {
+  if (b.tasks !== undefined) list(b.tasks, 'tasks', 10, (t, w) => {
     text(t.text, w + '.text', 90); iso(t.at, w + '.at', { optional: true });
     text(t.note, w + '.note', 200, { optional: true }); url(t.url, w + '.url');
     if (!['calendar', 'mail', 'job', 'prep', 'other'].includes(t.kind)) bad(w + '.kind', 'must be calendar, mail, job, prep or other');

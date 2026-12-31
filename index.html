@@ -676,6 +676,9 @@ body{overscroll-behavior-y:none}
 li.swiping,li.swiping:active{transform:none!important}
 .panel,.plain{scroll-margin-top:70px}
 @media (min-width:900px){.panel,.plain{scroll-margin-top:calc(var(--navh,60px) + 12px)}}
+
+/* header on Today only, 1 Jan */
+body.nohead main{padding-top:env(safe-area-inset-top,0px)}
 </style>
 </head>
 <body>
@@ -792,40 +795,8 @@ li.swiping,li.swiping:active{transform:none!important}
      <p class="tmw-sun" id="tmwSun"></p>
     </section>
 
-    <section class="panel p-paper" id="tonightPanel" aria-labelledby="h-tonight" hidden>
-     <div class="sec-h"><span class="sec-i"><svg class="ic" aria-hidden="true"><use href="#i-list"/></svg></span><h3 id="h-tonight">Tonight</h3></div>
-     <div id="tonightBody"></div>
-     <div id="looseWrap"><span class="lbl">Still open from today</span><ul class="tk" id="looseList"></ul></div>
-    </section>
 
-    <!-- morning -->
-    <section class="panel p-blue" id="beginPanel" aria-labelledby="h-begin">
-     <div class="sec-h"><span class="sec-i"><svg class="ic" aria-hidden="true"><use href="#i-sunrise"/></svg></span><h3 id="h-begin">Start the day</h3></div>
-     <div class="begin" id="beginBody">
-      <span class="lbl" id="verseLbl">A verse to begin</span>
-      <figure class="verse" id="verse"><blockquote id="vText"></blockquote><figcaption id="vRef"></figcaption></figure>
-      <div class="thought" id="thought"><span class="lbl">Thought for today</span><p id="thoughtText"></p></div>
-      <div class="grat" id="grat">
-       <label class="q" for="g0"><svg class="ic" aria-hidden="true"><use href="#i-heart"/></svg><span id="gPrompt"></span></label>
-       <ol id="gList"></ol>
-       <div class="row"><button type="button" id="gAdd"><svg class="ic" aria-hidden="true"><use href="#i-plus"/></svg>Add another</button><span id="gSaved">Kept on this phone only</span></div>
-       <details id="gPast" hidden><summary>Your past week</summary><ul id="gPastList"></ul></details>
-      </div>
-     </div>
-    </section>
 
-    <section class="panel p-paper" id="listPanel" aria-labelledby="h-list">
-     <div class="sec-h"><span class="sec-i"><svg class="ic" aria-hidden="true"><use href="#i-list"/></svg></span><h3 id="h-list">Today's list</h3></div>
-     <div class="progress" id="progress"><i><b></b></i><span></span></div>
-     <div id="taskBody"></div>
-     <ul class="tk own" id="todoList"></ul>
-     <form class="addrow" id="todoForm">
-      <label class="vh" for="todoIn">Add a to-do</label>
-      <input id="todoIn" type="text" maxlength="90" enterkeyhint="done" placeholder="Add a to-do" autocomplete="off">
-      <button type="submit" aria-label="Add to-do"><svg class="ic" aria-hidden="true"><use href="#i-plus"/></svg></button>
-     </form>
-     <p class="hint" id="todoHint"></p>
-    </section>
 
     <section class="panel p-trip" id="tripWrap" aria-labelledby="h-trip" hidden>
      <div class="sec-h"><span class="sec-i"><svg class="ic" aria-hidden="true"><use href="#i-tent"/></svg></span><h3 id="h-trip">Trip check</h3></div>
@@ -839,14 +810,6 @@ li.swiping,li.swiping:active{transform:none!important}
      <div class="sendrow" id="askSend"></div>
     </section>
 
-    <section class="panel p-sage" id="windPanel" aria-labelledby="h-wind" hidden>
-     <div class="sec-h"><span class="sec-i"><svg class="ic" aria-hidden="true"><use href="#i-sunset"/></svg></span><h3 id="h-wind">Wind down</h3></div>
-     <div class="begin" id="windBody">
-      <figure class="verse" id="eVerse"><blockquote id="eText"></blockquote><figcaption id="eRef"></figcaption></figure>
-      <p class="rest" id="eRest"></p>
-      <p class="review" id="eReview"></p>
-     </div>
-    </section>
 
     <p class="divider" id="morningDiv" hidden><span>From this morning</span></p>
 
@@ -889,11 +852,6 @@ li.swiping,li.swiping:active{transform:none!important}
      <ul class="jobs" id="jobs"></ul>
      <details class="marked" id="marked" hidden><summary></summary><ul class="jobs" id="markedList"></ul></details>
      <div class="sendrow" id="jobSend"></div>
-    </section>
-    <section class="panel p-sage" id="backPanel" aria-labelledby="h-back" hidden>
-     <div class="sec-h"><span class="sec-i"><svg class="ic" aria-hidden="true"><use href="#i-heart"/></svg></span><h3 id="h-back">Looking back</h3></div>
-     <p class="review" id="backDone"></p>
-     <ul class="back-l" id="backList"></ul>
     </section>
    </section>
 
@@ -1052,24 +1010,6 @@ async function open(box,jwk){
  return JSON.parse(new TextDecoder().decode(pt));
 }
 
-/* ---------- gratitude (kept on this device only) ---------- */
-function gratitude(prompt){
- $('gPrompt').textContent=prompt||'What are you thankful for today?';
- const today=ymd(new Date());
- let all={};try{all=JSON.parse(store.get(GRAT_STORE)||'{}')||{}}catch(e){}
- const cut=ymd(addDays(new Date(),-30));for(const k of Object.keys(all))if(k<cut)delete all[k];
- let items=(all[today]||[]).slice(0,3);if(!items.length)items=[''];
- const list=$('gList'),add=$('gAdd'),saved=$('gSaved');let t=null;
- const save=()=>{const v=[...list.querySelectorAll('input')].map(i=>i.value.trim()).filter(Boolean);if(v.length)all[today]=v;else delete all[today];store.set(GRAT_STORE,JSON.stringify(all));saved.textContent='Saved on this phone only'};
- const draw=()=>{list.innerHTML=items.map((v,i)=>`<li><input id="g${i}" type="text" maxlength="140" enterkeyhint="done" aria-label="Thankful for, ${i+1}" placeholder="${i?'And…':'I\u2019m thankful for…'}" value="${esc(v)}"></li>`).join('');
-  list.querySelectorAll('input').forEach((inp,i)=>inp.addEventListener('input',()=>{items[i]=inp.value;clearTimeout(t);t=setTimeout(save,400)}));
-  add.hidden=items.length>=3};
- draw();
- add.onclick=()=>{if(items.length<3){items.push('');draw();list.querySelectorAll('input')[items.length-1].focus()}};
- const past=Object.keys(all).filter(k=>k<today&&k>=ymd(addDays(new Date(),-7))).sort().reverse();
- $('gPast').hidden=!past.length;
- $('gPastList').innerHTML=past.map(k=>`<li><b>${esc(new Date(k+'T12:00:00').toLocaleDateString('en-AU',{weekday:'long',day:'numeric',month:'short'}))}</b>${esc(all[k].join('; '))}</li>`).join('');
-}
 
 /* ---------- views ---------- */
 const VIEWS=['today','week','mail','news'];
@@ -1080,10 +1020,10 @@ function route(){
  const prev=current;current=v;
  for(const k of VIEWS)$('v-'+k).hidden=k!==v;
  for(const a of document.querySelectorAll('.tabs a'))a.dataset.v===v?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current');
- const el=$('v-'+v);
+ const el=$('v-'+v),head=v==='today';$('sky').hidden=!head;document.body.classList.toggle('nohead',!head);
  if(prev!==v){const fwd=VIEWS.indexOf(v)>VIEWS.indexOf(prev);
   el.style.setProperty('--dx',(swipeIn!=null?swipeIn:(fwd?40:-40))+'px');swipeIn=null;enterView(el);
-  const top=$('main').getBoundingClientRect().top+window.scrollY;if(window.scrollY>top)window.scrollTo(0,top);}
+  window.scrollTo(0,0);}
  moveInk(VIEWS.indexOf(v));topTitle();
 }
 window.addEventListener('hashchange',()=>route());
@@ -1142,12 +1082,6 @@ function render(b){
  const seg=$('modeSeg');seg.hidden=lastNatural!=='evening'&&!forceMode;
  for(const btn of seg.querySelectorAll('button')){btn.setAttribute('aria-pressed',btn.dataset.m===MODE);btn.onclick=()=>{const m=btn.dataset.m;if(m===MODE)return;tap();forceMode=m===lastNatural?null:m;render(B);window.scrollTo(0,0);$('v-today').style.setProperty('--dx','0px');enterView($('v-today'))}}
 
- /* start the day */
- const v=b.verse;$('verse').hidden=!(v&&v.text);$('verseLbl').hidden=!(v&&v.text);
- if(v&&v.text){$('vText').textContent='\u201C'+v.text+'\u201D';$('vRef').textContent=v.ref+(v.version?' ('+v.version+')':'')}
- $('thought').hidden=!b.thought;$('thoughtText').textContent=b.thought||'';
- (EVE?$('windBody'):$('beginBody')).appendChild($('grat'));
- gratitude(b.gratitude);
 
  /* calendar, in this device's local time */
  const c=b.calendar||{};
@@ -1168,53 +1102,8 @@ function render(b){
  /* trips */
  const trips=(b.trips||[]).filter(t=>t&&t.date>=today).sort((a,z)=>a.date<z.date?-1:1);
 
- /* ---- today's list: Ezra's items and your own ---- */
- const tasks=b.tasks||[],doneKey='morning.done.'+b.date;
- let done=readJ(doneKey,{});
- let todos=loadTodos(today);writeJ(TODO_STORE,todos);
- const saveTodos=()=>writeJ(TODO_STORE,todos);
- const when=t=>{if(!t.at)return'';const d=new Date(t.at);if(isNaN(d))return'';return(ymd(d)===today?'':wkd(d)+' ')+fmtTime(d)};
- const key=(t,i)=>i+':'+t.text;
- const laterTask=t=>{if(!t.at)return false;const d=new Date(t.at);return!isNaN(d)&&ymd(d)>b.date};
- const shownTodos=()=>todos.filter(t=>(!t.day||t.day<=today)&&(!t.done||t.doneOn===today));
- const taskRow=(t,i,acts)=>{const k=key(t,i),w=when(t),dn=!!done[k];
-  return `<li class="${dn?'done':''}" data-k="${esc(k)}" data-swr="done"${!dn&&!laterTask(t)?' data-swl="carry"':''}>${swbg(dn?'Undo':'Done',!dn&&!laterTask(t)?'Tomorrow':'','forward')}<div class="swc"><label for="t${acts?'l':''}${i}"><input type="checkbox" switch id="t${acts?'l':''}${i}"${dn?' checked':''}>${CHK}<span><span class="t">${w?`<span class="w">${esc(w)}</span>`:''}${esc(t.text)}</span>${t.note||okUrl(t.url)?`<span class="d">${esc(t.note||'')}${okUrl(t.url)?(t.note?' ':'')+link(t.url,'Open'):''}</span>`:''}</span></label>${acts?`<span class="acts"><button type="button" class="act fwd" aria-label="Carry over to tomorrow: ${esc(t.text)}" title="Carry over to tomorrow">${ico('forward')}</button>${remBtn(t.text)}</span>`:''}</div></li>`};
- const todoRow=t=>`<li class="${t.done?'done':''}" data-id="${esc(t.id)}" data-swr="done" data-swl="remove">${swbg(t.done?'Undo':'Done','Remove','x')}<div class="swc"><label><input type="checkbox" switch${t.done?' checked':''}>${CHK}<span><span class="t">${esc(t.text)}</span>${t.from==='brief'?'<span class="d">Carried over</span>':''}</span></label><span class="acts">${t.done?'':remBtn(t.text)}<button type="button" class="act del" aria-label="Remove ${esc(t.text)}" title="Remove">${ico('x')}</button></span></div></li>`;
- const carry=k=>{const i=+k.split(':')[0],t=tasks[i];if(!t)return;const id=uid();todos.push({id,text:t.text.slice(0,90),day:tk,done:false,from:'brief'});saveTodos();done[k]='moved';writeJ(doneKey,done);drawList();drawEvening();
-  toast('Moved to tomorrow',()=>{todos=todos.filter(x=>x.id!==id);saveTodos();delete done[k];writeJ(doneKey,done);drawList();drawEvening()})};
- ROWACT={carry:li=>carry(li.dataset.k)};
 
- const drawList=()=>{
-  $('taskBody').innerHTML=tasks.length?'<ul class="tk">'+tasks.map((t,i)=>taskRow(t,i,false)).join('')+'</ul>':'';
-  const own=shownTodos();
-  $('todoList').innerHTML=own.map(todoRow).join('');
-  if(!tasks.length&&!own.length)$('taskBody').innerHTML='<p class="empty">Nothing on the list today.</p>';
-  progress()};
- const progress=()=>{const own=shownTodos(),n=tasks.filter((t,i)=>done[key(t,i)]).length+own.filter(t=>t.done).length,tot=tasks.length+own.length,p=$('progress');p.hidden=!tot;
-  p.querySelector('b').style.setProperty('--p',(tot?n/tot*100:0)+'%');p.querySelector('span').textContent=n===tot?'All done':`${n} of ${tot} done`;
-  const st=n+'/'+tot,was=p.dataset.st;p.dataset.st=st;p.classList.toggle('all',!!tot&&n===tot);if(tot&&n===tot&&was&&was!==st&&+was.split('/')[0]<tot)flourish(p.querySelector('i'));
-  badges()};
- $('todoHint').innerHTML=IOS?`Your own to-dos stay on this phone and carry over until they're done. The bell sends one to Reminders through your Ezra to Reminders shortcut. <a href="x-apple-reminderkit://">Open Reminders</a>`:'Your own to-dos stay on this device and carry over until they\u2019re done.';
- $('todoForm').onsubmit=e=>{e.preventDefault();const v=$('todoIn').value.trim();if(!v)return;todos.push({id:uid(),text:v.slice(0,90),day:today,done:false});saveTodos();$('todoIn').value='';drawList();if(EVE)drawEvening()};
-
- // one set of handlers for every list on Today
- const onListClick=e=>{
-  const li=e.target.closest('li');if(!li)return;
-  if(e.target.closest('.rem')){const id=li.dataset.id;if(id){const t=todos.find(x=>x.id===id);if(t){t.rem=true;saveTodos()}}return}
-  if(e.target.closest('.del')){const idx=todos.findIndex(x=>x.id===li.dataset.id);if(idx<0)return;const gone=todos[idx];todos.splice(idx,1);saveTodos();drawList();if(EVE)drawEvening();
-   toast('To-do removed',()=>{todos.splice(Math.min(idx,todos.length),0,gone);saveTodos();drawList();if(EVE)drawEvening()});return}
-  if(e.target.closest('.fwd')){carry(li.dataset.k);return}
- };
- const onListChange=e=>{
-  const cb=e.target;if(cb.type!=='checkbox')return;const li=cb.closest('li');
-  if(li.dataset.k!==undefined){if(cb.checked)done[li.dataset.k]=1;else delete done[li.dataset.k];writeJ(doneKey,done)}
-  else if(li.dataset.id){const t=todos.find(x=>x.id===li.dataset.id);if(t){t.done=cb.checked;t.doneOn=cb.checked?today:undefined;saveTodos()}}
-  else if(li.dataset.n!==undefined){const tn=readJ('morning.tonight.'+b.date,{});if(cb.checked)tn[li.dataset.n]=1;else delete tn[li.dataset.n];writeJ('morning.tonight.'+b.date,tn)}
-  li.classList.toggle('done',cb.checked);tap();if(cb.checked)li.classList.add('just');
-  if(li.closest('#looseList'))setTimeout(()=>{drawList();drawEvening()},350);else if(li.closest('#tonightBody'))badges();else{progress();if(EVE)drawEvening()}};
- for(const id of ['taskBody','todoList','looseList','tonightBody']){$(id).onclick=onListClick;$(id).onchange=onListChange}
-
- /* ---- evening: tomorrow, tonight, wind down ---- */
+ /* ---- evening: tomorrow ---- */
  const drawEvening=()=>{
   $('tmwDate').textContent=wkd(tmw)+' '+dayMon(tmw);
   $('eveSum').hidden=true;
@@ -1223,28 +1112,10 @@ function render(b){
   for(const e of evs.filter(e=>onDay(e,tk)))rows.push(`<li data-sheet="event:${evs.indexOf(e)}"><span class="tm">${esc(e.allDay?'All day':fmtTime(e.s))}</span><span><span class="s">${linkM(e.url,esc(e.title))}</span>${e.where?`<span class="l">${esc(e.where)}</span>`:''}</span></li>`);
   for(const t of trips.filter(t=>t.date===tk))rows.push(`<li class="trip"><span class="tm">Trip</span><span><span class="s">${esc(t.place)}</span><span class="l">${esc(ratingText(t))}</span></span></li>`);
   for(const x of dueOpen.filter(x=>x.date===tk))rows.push(`<li><span class="tm">Closes</span><span><span class="s">${link(x.url,esc(x.where||x.what))}</span><span class="l">${esc(x.what)}</span></span></li>`);
-  for(const t of todos.filter(t=>!t.done&&t.day===tk))rows.push(`<li><span class="tm">List</span><span class="s">${esc(t.text)}</span></li>`);
   if(!rows.length)rows.push(`<li><span class="tm"></span><span class="s quiet">Nothing on ${esc(c.source||'your calendar')}.</span></li>`);
   $('tmwList').innerHTML=rows.join('');
   const pl=skyPlace(),s2=sunTimes(tmw,pl.lat,pl.lng);
   $('tmwSun').innerHTML=s2?`${ico('sunrise')}Sunrise ${esc(fmtTime(s2.rise))} in ${esc(pl.name)}`:'';
-  // tonight
-  const tn=readJ('morning.tonight.'+b.date,{});
-  const prepItems=(ev.tonight||[]);
-  $('tonightBody').innerHTML=prepItems.length?'<ul class="tk">'+prepItems.map((t,i)=>`<li class="${tn[i]?'done':''}" data-n="${i}" data-swr="done">${swbg(tn[i]?'Undo':'Done','')}<div class="swc"><label for="tn${i}"><input type="checkbox" switch id="tn${i}"${tn[i]?' checked':''}>${CHK}<span><span class="t">${esc(t.text)}</span>${t.note?`<span class="d">${esc(t.note)}</span>`:''}</span></label></div></li>`).join('')+'</ul>':'';
-  const loose=tasks.map((t,i)=>[t,i]).filter(([t,i])=>!done[key(t,i)]&&!laterTask(t));
-  const looseOwn=todos.filter(t=>!t.done&&(!t.day||t.day<=b.date));
-  $('looseList').innerHTML=loose.map(([t,i])=>taskRow(t,i,true)).join('')+looseOwn.map(todoRow).join('');
-  $('looseWrap').hidden=!(loose.length+looseOwn.length);
-  if(!prepItems.length&&!(loose.length+looseOwn.length))$('tonightBody').innerHTML='<p class="empty">Nothing left for tonight. Everything from today is done.</p>';
-  // wind down
-  const ev2=ev.verse;$('eVerse').hidden=!(ev2&&ev2.text);
-  if(ev2&&ev2.text){$('eText').textContent='\u201C'+ev2.text+'\u201D';$('eRef').textContent=ev2.ref+(ev2.version?' ('+ev2.version+')':'')}
-  $('eRest').textContent=ev.rest||'';$('eRest').hidden=!ev.rest;
-  const nDone=Object.values(done).filter(x=>x&&x!=='moved').length+todos.filter(t=>t.done&&t.doneOn===b.date).length;
-  const g=(readJ(GRAT_STORE,{})[b.date]||[]).length;
-  const parts=[];if(nDone)parts.push(`${say(nDone,'thing')} ticked off today`);if(g)parts.push(`${lc(g)} ${g===1?'thing':'things'} you were thankful for`);
-  $('eReview').textContent=parts.length?endDot(parts.join(', and ')):'';$('eReview').hidden=!parts.length;
   badges()};
 
  /* ---- trip check ---- */
@@ -1278,10 +1149,10 @@ function render(b){
    writeJ(ASK_STORE,answers);if(v)for(const c2 of li.querySelectorAll('.chip'))c2.setAttribute('aria-pressed','false');li.classList.toggle('answered',!!answers[q.id]);justSent=false;sendRows()},350)};
 
  /* ---- the order of Today ---- */
- const ORDER=EVE?['modeSeg','tmwPanel','tripWrap','tonightPanel','askWrap','windPanel','morningDiv','upPanel','extraWrap','headsPanel','todayFoot']
-  :['modeSeg','beginPanel','listPanel','tripWrap','askWrap','upPanel','extraWrap','headsPanel','todayFoot'];
+ const ORDER=EVE?['modeSeg','tmwPanel','tripWrap','askWrap','morningDiv','upPanel','extraWrap','headsPanel','todayFoot']
+  :['modeSeg','tripWrap','askWrap','upPanel','extraWrap','headsPanel','todayFoot'];
  const view=$('v-today');
- for(const id of ['tmwPanel','tonightPanel','windPanel','morningDiv','beginPanel','listPanel'])$(id).hidden=!ORDER.includes(id);
+ for(const id of ['tmwPanel','morningDiv'])$(id).hidden=!ORDER.includes(id);
  for(const id of ORDER)view.appendChild($(id));
   for(const el of view.querySelectorAll('.lead'))el.classList.remove('lead');
  const first=ORDER.map($).find(el=>!el.hidden&&el.id!=='modeSeg');if(first)first.classList.add('lead');
@@ -1310,7 +1181,7 @@ function render(b){
   $('headsPanel').hidden=!pick.length;
  $('heads').innerHTML=pick.map(([k,x,s])=>`<li data-sheet="news:${s}:0"><small>${esc(k)}${x.src?', '+esc(x.src):''}</small>${linkM(x.u,esc(x.h))}</li>`).join('');
 
- $('foot').textContent=`From your Gmail, Outlook calendar, job search and ${nw.src||'the news'}. Encrypted, so only your passphrase opens it. Ticks, to-dos and gratitude notes stay on this device, and answers leave it only when you send them to Ezra.`;
+ $('foot').textContent=`From your Gmail, Outlook calendar, job search and ${nw.src||'the news'}. Encrypted, so only your passphrase opens it. Your answers leave this device only when you send them to Ezra.`;
 
  /* header row: what's next */
  const nx=$('next');nx.hidden=false;nx.removeAttribute('data-sheet');nx.removeAttribute('data-main');nx.onclick=null;
@@ -1365,16 +1236,6 @@ function render(b){
   if(btn.dataset.s&&x){tap();markJob(k,btn.dataset.s,li)}
   else if(btn.classList.contains('undo')){delete jobsMarked[k];writeJ(JOB_STORE,jobsMarked);render(B)}};
 
- // Sundays: looking back over the week (from this device)
- const isSun=now.getDay()===0;
- $('backPanel').hidden=!isSun;
- if(isSun){let nDone=0;const wkAgo=ymd(addDays(t0,-6));
-  for(let i=0;i<7;i++){const dm=readJ('morning.done.'+ymd(addDays(t0,-i)),{});nDone+=Object.values(dm).filter(x=>x&&x!=='moved').length}
-  nDone+=todos.filter(t=>t.done&&(t.doneOn||'')>=wkAgo).length;
-  const g=readJ(GRAT_STORE,{}),gd=Object.keys(g).filter(k=>k>=wkAgo&&k<=today).sort().reverse();
-  $('backDone').textContent=nDone?`${say(nDone,'thing')} ticked off this past week${gd.length?`, and ${lc(gd.reduce((a,k)=>a+g[k].length,0))} things you were thankful for`:''}.`:gd.length?'What you were thankful for this past week:':'Gratitude notes and ticks from the week gather here on Sundays.';
-  $('backList').innerHTML=gd.map(k=>`<li><b>${esc(dayOf(k).toLocaleDateString('en-AU',{weekday:'long',day:'numeric',month:'short'}))}</b>${esc(g[k].join('; '))}</li>`).join('')}
-
  /* ---- mail ---- */
  $('mailCounts').textContent=!m.total?`Nothing new since ${m.since||'yesterday'}.`:`${say(m.total,'new email')} since ${m.since||'yesterday'}. `+(look.length?(look.length===m.total?(m.total===1?'It\u2019s worth a look.':m.total===2?'Both are worth a look.':'All are worth a look.'):`${look.length} of them ${look.length===1?'is':'are'} worth a look.`):'Nothing needs you.');
  $('mailFiled').hidden=!filed;
@@ -1406,22 +1267,14 @@ function render(b){
  showNews(NEWSK&&nw[NEWSK]?NEWSK:'au');
 
  /* badges */
- const badges=()=>{const own=shownTodos();
-  const left=EVE?((ev.tonight||[]).filter((t,i)=>!readJ('morning.tonight.'+b.date,{})[i]).length+tasks.filter((t,i)=>!done[key(t,i)]&&!laterTask(t)).length+todos.filter(t=>!t.done&&(!t.day||t.day<=b.date)).length)
-   :tasks.filter((t,i)=>!done[key(t,i)]).length+own.filter(t=>!t.done).length;
-  setBadge('bToday',left);setBadge('bMail',look.length+star.length);setBadge('bWeek',evs.filter(e=>ymd(e.s)===today).length)};
+ const badges=()=>{setBadge('bToday',askLeft());setBadge('bMail',look.length+star.length);setBadge('bWeek',evs.filter(e=>ymd(e.s)===today).length)};
 
- drawList();drawEvening();drawAsks();
- SHD={news:nw,mail:mailList,events:evs,jobs:dueOpen,extras:ex,markJob,addTodo:(text)=>{todos.push({id:uid(),text:text.slice(0,90),day:today,done:false});saveTodos();drawList();if(EVE)drawEvening()}};
+ drawEvening();drawAsks();
+ SHD={news:nw,mail:mailList,events:evs,jobs:dueOpen,extras:ex,markJob};
  afterRender();
 
  // what the read-aloud needs
  CTX={EVE,today,tk,tmw,evs,nextEv,rel,onDay,trips,dueOpen,stateOk,
-  openItems:()=>tasks.map((t,i)=>[t,i]).filter(([t,i])=>!done[key(t,i)]).map(([t])=>({text:t.text,at:t.at?new Date(t.at):null})).concat(shownTodos().filter(t=>!t.done).map(t=>({text:t.text,at:null}))),
-  total:()=>tasks.length+shownTodos().length,
-  tonight:()=>(ev.tonight||[]).filter((t,i)=>!readJ('morning.tonight.'+b.date,{})[i]),
-  loose:()=>tasks.filter((t,i)=>!done[key(t,i)]&&!laterTask(t)).map(t=>t.text).concat(todos.filter(t=>!t.done&&(!t.day||t.day<=b.date)).map(t=>t.text)),
-  tmwTodos:()=>todos.filter(t=>!t.done&&t.day===tk).map(t=>t.text),
   asks:()=>(b.ask||[]).filter(q=>{const a=answers[q.id];return!(a&&(a.skip||a.sent||a.a))})};
 }
 
@@ -1444,7 +1297,9 @@ function mailHref(p,plain){
 function markSent(p){for(const x of p){if(x.kind==='ask'&&answers[x.id])answers[x.id].sent=true;if(x.kind==='job'&&jobsMarked[x.id])jobsMarked[x.id].sent=true}
  writeJ(ASK_STORE,answers);writeJ(JOB_STORE,jobsMarked)}
 const EMAIL=/^[^\s@<>"']+@[^\s@<>"']+\.[a-z]{2,}$/i;
+const askLeft=()=>B?(B.ask||[]).filter(q=>{const a=answers[q.id];return!(a&&(a.skip||a.sent||a.a))}).length:0;
 function sendRows(){
+ if(B&&!$('brief').hidden)setBadge('bToday',askLeft());
  const p=pending(),to=B&&B.answersTo&&EMAIL.test(B.answersTo)?B.answersTo:'';
  let html='';
  if(justSent)html=`<p class="hint sent">${ico('check')}<span>Your answers are in a new email${PHONE?' in Outlook':''}. Once it's sent, Ezra reads it before your next brief.</span></p>`;
@@ -1479,9 +1334,6 @@ function speechLines(){
   L.push(`${$('hello').textContent} It's ${longDate(new Date())}.`);
   if(b.summary)L.push(b.summary);
   if(c.nextEv)L.push(`Next on your calendar: ${c.nextEv.title}, ${c.rel(c.nextEv.s)} at ${tm(c.nextEv.s)}.`);
-  const open=c.openItems();
-  if(open.length){L.push(open.length===1?'There is one thing on today\u2019s list.':`There are ${lc(open.length)} things on today's list.`);open.forEach(o=>{let w='';if(o.at&&!isNaN(o.at)){const r=c.rel(o.at);w=(r==='today'?'At ':r==='tomorrow'?'Tomorrow at ':'On '+r+' at ')+tm(o.at)+', '}L.push(w+endDot(o.text))})}
-  else if(c.total())L.push('Everything on today\u2019s list is done.');
   c.trips.slice(0,2).forEach(tripLine);
   if(m.total){L.push(`${say(m.total,'new email')} overnight${look.length?`, ${look.length===m.total?(m.total===2?'both':'all'):lc(look.length)} worth a look`:''}.`);star.concat(look).forEach(x=>L.push(`${x.from}. ${endDot(x.summary)}`))}
   else L.push('No new email overnight.');
@@ -1490,8 +1342,6 @@ function speechLines(){
   if(soon.length)soon.forEach(x=>L.push(`${x.where||x.what} closes ${c.rel(x.dt)}.`));
   else if(c.dueOpen.length){const x=c.dueOpen[0];L.push(`The next job application closes on ${longDate(x.dt)}: ${x.where||x.what}.`)}
   askLines();
-  if(b.verse&&b.verse.text)L.push(`Your verse this morning is from ${b.verse.ref}.`,b.verse.text);
-  if(b.thought)L.push(b.thought);
   const nw=b.news||{},hs=[(nw.au||[])[0],(nw.world||[])[0],(nw.light||[])[0]].filter(Boolean);
   if(hs.length){L.push('In the news.');hs.forEach(x=>L.push(endDot(x.h)))}
   L.push(b.signoff||'Have a good day, Sam.');
@@ -1502,14 +1352,9 @@ function speechLines(){
   const hol=(b.holidays||[]).filter(h=>c.stateOk(h)&&h.date===c.tk);hol.forEach(h=>L.push(`Tomorrow is ${endDot(h.name)}`));
   const te=c.evs.filter(e=>c.onDay(e,c.tk));
   if(te.length)te.forEach(e=>L.push(e.allDay?`All day: ${endDot(e.title)}`:`At ${tm(e.s)}: ${endDot(e.title)}`));else L.push('Nothing is on your calendar tomorrow.');
-  const tt=c.tmwTodos();if(tt.length)L.push('On your list for tomorrow: '+endDot(tt.join('; ')));
   c.trips.filter(t=>t.date===c.tk).forEach(tripLine);
   c.dueOpen.filter(x=>x.date===c.tk).forEach(x=>L.push(`${x.where||x.what} closes tomorrow.`));
-  const tn=c.tonight();if(tn.length){L.push(tn.length===1?'One thing for tonight.':`${say(tn.length,'thing')} for tonight.`);tn.forEach(t=>L.push(endDot(t.text)))}
-  const lo=c.loose();if(lo.length){L.push(lo.length===1?'One thing from today is still open.':`${say(lo.length,'thing')} from today are still open.`);lo.forEach(t=>L.push(endDot(t)))}
   askLines();
-  if(ev.verse&&ev.verse.text)L.push(`To close the day, from ${ev.verse.ref}.`,ev.verse.text);
-  if(ev.rest)L.push(ev.rest);
   L.push('Good night, Sam.');
  }
  // speak in short pieces so long passages don't stall
@@ -1596,7 +1441,7 @@ const DESK=matchMedia('(min-width:900px)');
    buttons that tap carry an invisible switch under the finger (.hapsw), and the ticks are switches too.
    If a press doesn't ask for a tap, the switch is held back and stays quiet (the same approach as Frend). */
 const IOSHAP=!navigator.vibrate&&IOS;
-const HAPSEL='.chip,.send,.jact button,.addrow button,#gAdd,.seg button,button.sh-act,.toast .undo,.sh-nav button,#speak,#refresh,.tb-btn';
+const HAPSEL='.chip,.send,.jact button,.seg button,button.sh-act,.toast .undo,.sh-nav button,#speak,#refresh,.tb-btn';
 let hapNow=null,hapEl=null;
 function hapMark(root){if(!IOSHAP)return;(root||document).querySelectorAll(HAPSEL).forEach(b=>{if(b.querySelector(':scope>.hapsw'))return;
  const l=document.createElement('label');l.className='hapsw';l.setAttribute('aria-hidden','true');l.innerHTML='<input type="checkbox" switch tabindex="-1">';
@@ -1625,8 +1470,6 @@ function toast(text,undo){
  toastT=setTimeout(()=>{el.classList.add('out');toastT2=setTimeout(()=>{el.hidden=true;el.classList.remove('in','out')},220)},undo?4200:2400);
 }
 // the + button submits the form itself, so the iPhone tap switch inside it doesn't swallow the press
-{const f=$('todoForm'),btn=f.querySelector('button');btn.onclick=e=>{if(!e.target.closest('.hapsw'))e.preventDefault();tap();if(f.requestSubmit)f.requestSubmit();else f.dispatchEvent(new Event('submit',{cancelable:true}))}}
-$('gAdd').addEventListener('click',()=>tap());
 // a row folds away before the list redraws
 function foldAway(el,then){
  if(RM.matches||!el||!el.isConnected){then();return}
@@ -1707,7 +1550,7 @@ function sheetHTML(kind,x,label){
    +(more.length?`<p class="sh-more">Also covered by ${more.map(m=>link(m.u,esc(m.src))).join(', ')}.</p>`:'')
    +`<div class="sh-acts">${sheetA(x.u,`Read the full story${ico('right')}`,true)}</div>`}
  if(kind==='mail')return `<div class="sh-who"><span class="av">${esc((x.from||'?').trim().charAt(0).toUpperCase())}</span><div><p class="sh-k">${x.flagged?'Flagged by Ezra':x.starred?'Starred':'Worth a look'}</p><h2 class="sh-h" id="shT">${esc(x.from)}</h2></div></div><p class="sh-lead">${esc(x.summary)}</p>`
-  +`<div class="sh-acts">${sheetA(x.url,`Open in ${PHONE?'Outlook':'Gmail'}${ico('right')}`,true)}<button type="button" class="sh-act" data-act="todo">${ico('plus')}Add to today's list</button></div>`
+  +`<div class="sh-acts">${sheetA(x.url,`Open in ${PHONE?'Outlook':'Gmail'}${ico('right')}`,true)}</div>`
   +(PHONE?`<p class="hint">Outlook opens to your inbox, as it can't go straight to one email.</p>`:'');
  if(kind==='event'){const now=new Date(),mins=Math.round((x.s-now)/60000);
   const soon=!x.allDay&&mins>0&&mins<36*60?`<p class="sh-soon">${ico('clock')}${mins<60?`Starts in ${mins} ${mins===1?'minute':'minutes'}`:mins<24*60?`Starts in about ${Math.round(mins/60)} ${Math.round(mins/60)===1?'hour':'hours'}`:'Starts tomorrow'}</p>`:x.s<=now&&x.en>now&&!x.allDay?`<p class="sh-soon now">${ico('clock')}Happening now</p>`:'';
@@ -1754,8 +1597,7 @@ window.addEventListener('popstate',()=>{if(SHEET)closeSheet(true)});
 $('veil').addEventListener('click',e=>{if(e.target===$('veil'))closeSheet()});
 $('shX').onclick=()=>closeSheet();$('shPrev').onclick=()=>pageSheet(-1);$('shNext').onclick=()=>pageSheet(1);
 $('shBody').addEventListener('click',e=>{const b=e.target.closest('[data-act]');if(!b||!SHEET)return;const x=SHEET.items[SHEET.i];
- if(b.dataset.act==='todo'){tap();SHD.addTodo(`Follow up: ${x.from}`);toast('Added to today\u2019s list')}
- else if(b.dataset.act==='applied'||b.dataset.act==='no'){tap();const k=jkey(x),s=b.dataset.act;closeSheet();setTimeout(()=>SHD.markJob(k,s,null),RM.matches?0:180)}});
+ if(b.dataset.act==='applied'||b.dataset.act==='no'){tap();const k=jkey(x),s=b.dataset.act;closeSheet();setTimeout(()=>SHD.markJob(k,s,null),RM.matches?0:180)}});
 document.addEventListener('keydown',e=>{if(!SHEET)return;if(e.key==='Escape'){e.preventDefault();closeSheet()}else if(e.key==='ArrowRight'&&!e.target.matches('input,textarea,select'))pageSheet(1);else if(e.key==='ArrowLeft'&&!e.target.matches('input,textarea,select'))pageSheet(-1)});
 document.addEventListener('click',e=>{
  if(e.defaultPrevented)return;const el=e.target.closest('[data-sheet]');if(!el||el.closest('.sheet'))return;

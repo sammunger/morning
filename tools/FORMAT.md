@@ -22,19 +22,7 @@ picks the holidays for that state.
   "prepared": "2026-12-20T04:12:00+10:30",   // when it was gathered
   "summary": "One calm sentence on the shape of the day.",          // <= 200 chars
 
-  "verse": { "text": "…", "ref": "Psalm 118:24", "version": "NET" }, // or null
-  "thought": "One to three short, bold sentences to carry into the day.", // <= 200 chars
-  "gratitude": "Today's gratitude prompt, as a question.",           // <= 120 chars
-
-  "tasks": [                                  // what the day asks for, in order; may be []
-    { "text": "Check the fire ban for the trip",   // <= 90 chars, own words
-      "at": "2026-12-21T17:30:00+10:30",              // "" if untimed
-      "note": "Before Saturday's camping trip.",       // <= 200 chars, may be ""
-      "kind": "prep",                                 // calendar | mail | job | prep | other
-      "url": "" }
-  ],
-
-  "due": [                                    // job closing dates in the next 31 days
+  "due": [                                    // job closing dates in the next 31 days, minus roles applied for or passed on
     { "date": "2027-01-06", "what": "Applications close", "where": "Role (Employer, place)", "url": "" }
   ],
 
@@ -101,10 +89,7 @@ The page works without any of these; add them when there is something true to sa
   ],
 
   "evening": {                                // what Today shows from 5 pm: tomorrow at a glance
-    "summary": "One calm sentence about tomorrow.",            // <= 200
-    "tonight": [ { "text": "Check the campsite booking", "note": "Why, in a line." } ],  // 0 to 4 things worth doing tonight for tomorrow
-    "verse": { "text": "…", "ref": "Psalm 4:8", "version": "NET" },   // a short evening verse, or null
-    "rest": "One quiet line to close the day."                 // <= 200, optional
+    "summary": "One calm sentence about tomorrow."             // <= 200
   },
 
   "week": {                                   // Sundays only: the week ahead
@@ -128,11 +113,11 @@ Job closing dates: one `due` item per role, so each can be marked Applied or Not
 ## Answers for Ezra
 
 When the reader answers Ezra's questions or marks a role, the page opens an email to themselves
-with the subject "Answers for Ezra". Each run reads those emails (from the reader's own address,
-last 30 days) and uses them: it doesn't ask an answered question again, drops roles marked
-Applied or Not for me from `due`, and lets the answers shape tasks, prep and trip checks.
+with the subject "Answers for Ezra". Each run reads those emails and records what they say in
+Ezra's notebook, a private Claude Doc that is his lasting memory (applications, roles passed on,
+plans, questions asked). It never asks an answered question again and drops roles marked
+Applied or Not for me from `due`.
 
-## Verse log
-
-`tools/verses-used.txt` lists past verse references (date and reference only).
-Each run picks a verse not used in the last 90 days and appends `YYYY-MM-DD Book c:v`.
+Retired in January 2027: `verse`, `thought`, `gratitude`, `tasks`, and `evening.tonight`,
+`evening.verse` and `evening.rest`. The page no longer shows them; `seal.mjs` still accepts
+them so older briefs open.
