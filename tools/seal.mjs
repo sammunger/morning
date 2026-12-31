@@ -66,7 +66,7 @@ else {
     if (!['calendar', 'mail', 'job', 'prep', 'other'].includes(t.kind)) bad(w + '.kind', 'must be calendar, mail, job, prep or other');
   });
 
-  list(b.due, 'due', 12, (d, w) => {
+  if (b.due !== undefined) list(b.due, 'due', 12, (d, w) => {   // retired Jan 2027
     if (!DATE.test(d.date || '')) bad(w + '.date', 'must be YYYY-MM-DD');
     text(d.what, w + '.what', 90); text(d.where, w + '.where', 160, { optional: true }); url(d.url, w + '.url');
   });

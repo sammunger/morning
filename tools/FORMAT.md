@@ -22,10 +22,6 @@ picks the holidays for that state.
   "prepared": "2026-12-20T04:12:00+10:30",   // when it was gathered
   "summary": "One calm sentence on the shape of the day.",          // <= 200 chars
 
-  "due": [                                    // job closing dates in the next 31 days, minus roles applied for or passed on
-    { "date": "2027-01-06", "what": "Applications close", "where": "Role (Employer, place)", "url": "" }
-  ],
-
   "holidays": [                               // public holidays in the next 7 days, per state
     { "date": "2026-12-25", "name": "Christmas Day", "states": ["SA", "QLD"] }
   ],
@@ -108,16 +104,13 @@ The page works without any of these; add them when there is something true to sa
 }
 ```
 
-Job closing dates: one `due` item per role, so each can be marked Applied or Not for me on the page.
-
 ## Answers for Ezra
 
-When the reader answers Ezra's questions or marks a role, the page opens an email to themselves
-with the subject "Answers for Ezra". Each run reads those emails and records what they say in
-Ezra's notebook, a private Claude Doc that is his lasting memory (applications, roles passed on,
-plans, questions asked). It never asks an answered question again and drops roles marked
-Applied or Not for me from `due`.
+When the reader answers Ezra's questions, the page opens an email to themselves with the
+subject "Answers for Ezra". Each run reads those emails and records what they say in Ezra's
+notebook, a private Claude Doc that is his lasting memory (plans and questions asked). It never
+asks an answered question again.
 
-Retired in January 2027: `verse`, `thought`, `gratitude`, `tasks`, and `evening.tonight`,
+Retired in January 2027: `due` (job closing dates), `verse`, `thought`, `gratitude`, `tasks`, and `evening.tonight`,
 `evening.verse` and `evening.rest`. The page no longer shows them; `seal.mjs` still accepts
 them so older briefs open.

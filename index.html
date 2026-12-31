@@ -845,14 +845,6 @@ body.nohead main{padding-top:env(safe-area-inset-top,0px)}
     <div class="strip" id="strip"></div>
     <p class="legend" id="legend"></p>
     <div id="agenda"></div>
-    <section class="panel p-blue" id="jobsPanel" aria-labelledby="h-jobs">
-     <div class="sec-h"><span class="sec-i"><svg class="ic" aria-hidden="true"><use href="#i-clock"/></svg></span><h3 id="h-jobs">Job applications closing</h3></div>
-     <p class="sub">The next 31 days, from your weekly job search. Mark a role once you've applied or passed on it.</p>
-     <div class="runway" id="runway" aria-hidden="true"></div>
-     <ul class="jobs" id="jobs"></ul>
-     <details class="marked" id="marked" hidden><summary></summary><ul class="jobs" id="markedList"></ul></details>
-     <div class="sendrow" id="jobSend"></div>
-    </section>
    </section>
 
    <!-- MAIL -->
@@ -1044,8 +1036,7 @@ function loadTodos(today){
  const cut=ymd(addDays(dayOf(today),-8));
  t=t.filter(x=>x&&typeof x.text==='string'&&(!x.done||(x.doneOn||'')>=cut)).slice(-60);
  return t}
-let answers={},jobsMarked={},justSent=false;
-const jkey=x=>x.date+'|'+(x.where||x.what);
+let answers={},justSent=false;
 
 /* ---------- render ---------- */
 let B=null,OFFLINE=false,CTX={},SHD={},ROWACT={},NEWSK='au',showNews=()=>{};
@@ -1091,12 +1082,6 @@ function render(b){
  const onDay=(e,k)=>ymd(e.s)===k||(e.allDay&&e.s<=dayOf(k)&&e.en>dayOf(k));
  const nextEv=evs.find(e=>!e.allDay&&e.en>now);
 
- /* job closing dates, minus the ones you've marked */
- jobsMarked=readJ(JOB_STORE,{});
- for(const k of Object.keys(jobsMarked))if(k.slice(0,10)<ymd(addDays(t0,-14)))delete jobsMarked[k];
- writeJ(JOB_STORE,jobsMarked);
- const dueAll=(b.due||[]).map(x=>({...x,dt:dayOf(x.date)})).filter(x=>!isNaN(x.dt)&&x.dt>=t0&&x.dt-t0<=31*86400000).sort((a,z)=>a.dt-z.dt);
- const dueOpen=dueAll.filter(x=>!jobsMarked[jkey(x)]),dueMarked=dueAll.filter(x=>jobsMarked[jkey(x)]);
  const daysTo=d=>Math.round((startOfDay(d)-t0)/86400000);
 
  /* trips */
@@ -1111,7 +1096,6 @@ function render(b){
   for(const h of (b.holidays||[]).filter(h=>stateOk(h)&&h.date===tk))rows.push(`<li class="h"><span class="tm">Holiday</span><span class="s">${esc(h.name)}</span></li>`);
   for(const e of evs.filter(e=>onDay(e,tk)))rows.push(`<li data-sheet="event:${evs.indexOf(e)}"><span class="tm">${esc(e.allDay?'All day':fmtTime(e.s))}</span><span><span class="s">${linkM(e.url,esc(e.title))}</span>${e.where?`<span class="l">${esc(e.where)}</span>`:''}</span></li>`);
   for(const t of trips.filter(t=>t.date===tk))rows.push(`<li class="trip"><span class="tm">Trip</span><span><span class="s">${esc(t.place)}</span><span class="l">${esc(ratingText(t))}</span></span></li>`);
-  for(const x of dueOpen.filter(x=>x.date===tk))rows.push(`<li><span class="tm">Closes</span><span><span class="s">${link(x.url,esc(x.where||x.what))}</span><span class="l">${esc(x.what)}</span></span></li>`);
   if(!rows.length)rows.push(`<li><span class="tm"></span><span class="s quiet">Nothing on ${esc(c.source||'your calendar')}.</span></li>`);
   $('tmwList').innerHTML=rows.join('');
   const pl=skyPlace(),s2=sunTimes(tmw,pl.lat,pl.lng);
@@ -1129,7 +1113,7 @@ function render(b){
    ${t.src?`<p class="src">${esc(t.src)}</p>`:''}</article>`}).join('');
 
  /* ---- Ezra asks ---- */
- answers=readJ(ASK_STORE,{});
+ answers=readJ(ASK_STORE,{});try{localStorage.removeItem(JOB_STORE)}catch(e){}
  for(const k of Object.keys(answers))if((answers[k].on||'')<ymd(addDays(t0,-60)))delete answers[k];
  writeJ(ASK_STORE,answers);
  const drawAsks=()=>{
@@ -1167,7 +1151,6 @@ function render(b){
  if(wk.ahead&&wk.ahead.length&&dayOf(b.date).getDay()===0)up+=row('c-week','#week','glance','The week ahead',wk.focus||'Ezra has set out the week');
  if(nextEv)up+=row('c-week','#week','cal','Next event',`${nextEv.title}, ${rel(nextEv.s)} ${fmtTime(nextEv.s)}`);
  if(hols.length){const h=hols[0],d=new Date(h.date+'T12:00:00');up+=row('c-hol','#week','gift','Public holiday',`${h.name}, ${h.date===today?'today':h.date===k1?'tomorrow':wkdLong(d)}`+(hols.length>1?`, then ${hols.length-1} more this week`:''))}
- if(dueOpen.length){const r=dueOpen[0],n=daysTo(r.dt);up+=row('c-job','#week','clock','Next job closing',`${n===0?'Today':n===1?'Tomorrow':'In '+n+' days'}: ${r.where||r.what}`)}
  up+=row('c-mail','#mail','mail','Mail',!m.total?'Nothing new overnight':`${say(m.total,'new email')}`+(look.length?`, ${look.length===m.total?(m.total===2?'both':'all'):look.length} worth a look`:', nothing that needs you')+(star.length?`, ${star.length} flagged`:'')+(filedN?`, ${filedN} filed`:''));
  $('up').innerHTML=up;
 
@@ -1181,7 +1164,7 @@ function render(b){
   $('headsPanel').hidden=!pick.length;
  $('heads').innerHTML=pick.map(([k,x,s])=>`<li data-sheet="news:${s}:0"><small>${esc(k)}${x.src?', '+esc(x.src):''}</small>${linkM(x.u,esc(x.h))}</li>`).join('');
 
- $('foot').textContent=`From your Gmail, Outlook calendar, job search and ${nw.src||'the news'}. Encrypted, so only your passphrase opens it. Your answers leave this device only when you send them to Ezra.`;
+ $('foot').textContent=`From your Gmail, Outlook calendar and ${nw.src||'the news'}. Encrypted, so only your passphrase opens it. Your answers leave this device only when you send them to Ezra.`;
 
  /* header row: what's next */
  const nx=$('next');nx.hidden=false;nx.removeAttribute('data-sheet');nx.removeAttribute('data-main');nx.onclick=null;
@@ -1220,21 +1203,6 @@ function render(b){
  $('agenda').innerHTML=ag;
  for(const btn of $('strip').querySelectorAll('button'))btn.onclick=()=>{const el=$('d-'+btn.dataset.day);if(el)el.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'start'});else{const c=$('agenda').lastElementChild;if(c)c.scrollIntoView({block:'center'})}};
 
- // jobs: runway, the open roles with Applied and Not for me, and the ones you've marked
- const byDay={};for(const x of dueOpen){const n=daysTo(x.dt);(byDay[n]=byDay[n]||[]).push(x)}
- $('runway').innerHTML=`<span style="left:0">Today</span>`+Object.entries(byDay).map(([n,arr])=>`<i class="${arr.length>1?'many':''}" style="left:${(n/31*100).toFixed(2)}%"></i>`).join('')+`<span style="left:50%">${esc(dayMon(addDays(t0,15)))}</span><span style="left:100%">${esc(dayMon(addDays(t0,31)))}</span>`;
- $('runway').hidden=!dueOpen.length;
- $('jobs').innerHTML=dueOpen.length?dueOpen.map((x,ji)=>{const n=daysTo(x.dt);return `<li data-k="${esc(jkey(x))}" data-sheet="job:${ji}" data-swr="applied" data-swl="no">${swbg('Applied','Not for me','x')}<div class="swc"><span><span class="s">${linkM(x.url,esc(x.where||x.what))}</span><span class="l">${esc(x.what)}, ${esc(longDate(x.dt))}</span><span class="jact"><button type="button" data-s="applied">${ico('check')}Applied</button><button type="button" data-s="no">Not for me</button></span></span><span class="pill${n<=3?' soon':''}">${n===0?'Today':n===1?'Tomorrow':n+' days'}</span></div></li>`}).join(''):'<li><span class="l">Nothing closing in the next month.</span></li>';
- $('marked').hidden=!dueMarked.length;
- $('marked').querySelector('summary').textContent=`Marked (${dueMarked.length})`;
- $('markedList').innerHTML=dueMarked.map(x=>{const s=jobsMarked[jkey(x)];return `<li data-k="${esc(jkey(x))}"><span><span class="s">${esc(x.where||x.what)}</span><span class="l">${s.s==='applied'?'Applied':'Not for me'}, closes ${esc(dayMon(x.dt))}${s.sent?'. Ezra knows':''}</span></span><button type="button" class="undo">${ico('undo')}Undo</button></li>`}).join('');
- const markJob=(k,s,li)=>{const x=dueAll.find(y=>jkey(y)===k);if(!x)return;jobsMarked[k]={s,on:today,label:`${x.where||x.what}, closing ${longDate(x.dt)}`,sent:false};writeJ(JOB_STORE,jobsMarked);justSent=false;
-  const after=()=>{render(B);toast(s==='applied'?'Marked as applied':'Marked as not for me',()=>{delete jobsMarked[k];writeJ(JOB_STORE,jobsMarked);render(B)})};
-  if(li&&li.isConnected)foldAway(li,after);else after()};
- ROWACT.job=markJob;
- $('jobsPanel').onclick=e=>{const btn=e.target.closest('button');if(!btn)return;const li=btn.closest('li');if(!li||!li.dataset.k)return;const k=li.dataset.k,x=dueAll.find(y=>jkey(y)===k);
-  if(btn.dataset.s&&x){tap();markJob(k,btn.dataset.s,li)}
-  else if(btn.classList.contains('undo')){delete jobsMarked[k];writeJ(JOB_STORE,jobsMarked);render(B)}};
 
  /* ---- mail ---- */
  $('mailCounts').textContent=!m.total?`Nothing new since ${m.since||'yesterday'}.`:`${say(m.total,'new email')} since ${m.since||'yesterday'}. `+(look.length?(look.length===m.total?(m.total===1?'It\u2019s worth a look.':m.total===2?'Both are worth a look.':'All are worth a look.'):`${look.length} of them ${look.length===1?'is':'are'} worth a look.`):'Nothing needs you.');
@@ -1270,11 +1238,11 @@ function render(b){
  const badges=()=>{setBadge('bToday',askLeft());setBadge('bMail',look.length+star.length);setBadge('bWeek',evs.filter(e=>ymd(e.s)===today).length)};
 
  drawEvening();drawAsks();
- SHD={news:nw,mail:mailList,events:evs,jobs:dueOpen,extras:ex,markJob};
+ SHD={news:nw,mail:mailList,events:evs,extras:ex};
  afterRender();
 
  // what the read-aloud needs
- CTX={EVE,today,tk,tmw,evs,nextEv,rel,onDay,trips,dueOpen,stateOk,
+ CTX={EVE,today,tk,tmw,evs,nextEv,rel,onDay,trips,stateOk,
   asks:()=>(b.ask||[]).filter(q=>{const a=answers[q.id];return!(a&&(a.skip||a.sent||a.a))})};
 }
 
@@ -1286,16 +1254,15 @@ function banText(t){return t.ban===true?'Total fire ban declared':t.ban===false?
 /* ---------- answers back to Ezra (an email to yourself he reads next run) ---------- */
 function pending(){const out=[];
  for(const [id,a] of Object.entries(answers))if(a&&a.a&&!a.skip&&!a.sent)out.push({kind:'ask',id,q:a.q||'',a:a.a});
- for(const [k,j] of Object.entries(jobsMarked))if(j&&!j.sent)out.push({kind:'job',id:k,q:j.label||k.slice(11),a:j.s==='applied'?'Applied':'Not for me'});
  return out}
 function mailHref(p,plain){
  const lines=['Answers for Ezra, '+longDate(new Date()),''];
- for(const x of p)lines.push(x.kind==='ask'?'Ezra asked: '+x.q:'Job: '+x.q,'Sam: '+x.a,'');
+ for(const x of p)lines.push('Ezra asked: '+x.q,'Sam: '+x.a,'');
  lines.push('Sent from the morning brief.');
  const to=B.answersTo,sub=encodeURIComponent('Answers for Ezra'),body=encodeURIComponent(lines.join('\n'));
  return PHONE&&!plain?`ms-outlook://compose?to=${encodeURIComponent(to)}&subject=${sub}&body=${body}`:`mailto:${to}?subject=${sub}&body=${body}`}
-function markSent(p){for(const x of p){if(x.kind==='ask'&&answers[x.id])answers[x.id].sent=true;if(x.kind==='job'&&jobsMarked[x.id])jobsMarked[x.id].sent=true}
- writeJ(ASK_STORE,answers);writeJ(JOB_STORE,jobsMarked)}
+function markSent(p){for(const x of p)if(answers[x.id])answers[x.id].sent=true;
+ writeJ(ASK_STORE,answers)}
 const EMAIL=/^[^\s@<>"']+@[^\s@<>"']+\.[a-z]{2,}$/i;
 const askLeft=()=>B?(B.ask||[]).filter(q=>{const a=answers[q.id];return!(a&&(a.skip||a.sent||a.a))}).length:0;
 function sendRows(){
@@ -1304,8 +1271,8 @@ function sendRows(){
  let html='';
  if(justSent)html=`<p class="hint sent">${ico('check')}<span>Your answers are in a new email${PHONE?' in Outlook':''}. Once it's sent, Ezra reads it before your next brief.</span></p>`;
  else if(p.length&&!to)html=`<p class="hint">Saved on this device.</p>`;
- else if(p.length){const what=p.some(x=>x.kind==='job')?'update':'answer';html=`<button type="button" class="send">${ico('send')}Send ${p.length===1?'your '+what:lc(p.length)+' '+what+'s'} to Ezra</button>${PHONE?`<a class="alt" href="#">Use Mail instead</a>`:''}<p class="hint">Opens an email to yourself${PHONE?' in Outlook':''}, ready to send. Ezra reads it before your next brief.</p>`}
- for(const id of ['askSend','jobSend']){const el=$(id);el.innerHTML=html;el.hidden=!html;
+ else if(p.length){const what='answer';html=`<button type="button" class="send">${ico('send')}Send ${p.length===1?'your '+what:lc(p.length)+' '+what+'s'} to Ezra</button>${PHONE?`<a class="alt" href="#">Use Mail instead</a>`:''}<p class="hint">Opens an email to yourself${PHONE?' in Outlook':''}, ready to send. Ezra reads it before your next brief.</p>`}
+ for(const id of ['askSend']){const el=$(id);el.innerHTML=html;el.hidden=!html;
   const go=plain=>e=>{if(e.currentTarget.tagName==='A')e.preventDefault();tap();const h=mailHref(p,plain);markSent(p);justSent=true;sendRows();location.href=h};
   const s=el.querySelector('.send');if(s)s.onclick=go(false);
   const a=el.querySelector('.alt');if(a)a.onclick=go(true)}
@@ -1338,9 +1305,6 @@ function speechLines(){
   if(m.total){L.push(`${say(m.total,'new email')} overnight${look.length?`, ${look.length===m.total?(m.total===2?'both':'all'):lc(look.length)} worth a look`:''}.`);star.concat(look).forEach(x=>L.push(`${x.from}. ${endDot(x.summary)}`))}
   else L.push('No new email overnight.');
   if(m.filed&&m.filed.count>0){const fl=star.filter(x=>x.flagged).length;L.push(`I filed ${m.filed.count===1?'one email':lc(m.filed.count)+' emails'} into your folders${fl?` and flagged ${lc(fl)} that ${fl===1?'needs':'need'} you`:''}.`)}
-  const soon=c.dueOpen.filter(x=>x.dt-startOfDay(new Date())<=7*86400000);
-  if(soon.length)soon.forEach(x=>L.push(`${x.where||x.what} closes ${c.rel(x.dt)}.`));
-  else if(c.dueOpen.length){const x=c.dueOpen[0];L.push(`The next job application closes on ${longDate(x.dt)}: ${x.where||x.what}.`)}
   askLines();
   const nw=b.news||{},hs=[(nw.au||[])[0],(nw.world||[])[0],(nw.light||[])[0]].filter(Boolean);
   if(hs.length){L.push('In the news.');hs.forEach(x=>L.push(endDot(x.h)))}
@@ -1353,7 +1317,6 @@ function speechLines(){
   const te=c.evs.filter(e=>c.onDay(e,c.tk));
   if(te.length)te.forEach(e=>L.push(e.allDay?`All day: ${endDot(e.title)}`:`At ${tm(e.s)}: ${endDot(e.title)}`));else L.push('Nothing is on your calendar tomorrow.');
   c.trips.filter(t=>t.date===c.tk).forEach(tripLine);
-  c.dueOpen.filter(x=>x.date===c.tk).forEach(x=>L.push(`${x.where||x.what} closes tomorrow.`));
   askLines();
   L.push('Good night, Sam.');
  }
@@ -1539,8 +1502,8 @@ let SHEET=null,OPENER=null;
 const SECL={au:'Australia',world:'World',light:'Something lighter'};
 function sheetConf(kind,a,b){
  if(kind==='news')return{items:(SHD.news&&SHD.news[a])||[],i:+b||0,label:SECL[a]||'News'};
- const items={mail:SHD.mail,event:SHD.events,job:SHD.jobs,extra:SHD.extras}[kind]||[];
- return{items,i:+a||0,label:{mail:'Mail',event:'Your week',job:'Job applications',extra:'Worth knowing'}[kind]}
+ const items={mail:SHD.mail,event:SHD.events,extra:SHD.extras}[kind]||[];
+ return{items,i:+a||0,label:{mail:'Mail',event:'Your week',extra:'Worth knowing'}[kind]}
 }
 const sheetA=(u,inner,pri)=>{const h=appHref(u);if(!h||(!okUrl(h)&&h!=='ms-outlook://'))return'';return `<a class="sh-act${pri?' pri':''}" href="${esc(h)}"${h.startsWith('https:')?' target="_blank" rel="noopener noreferrer"':''}>${inner}</a>`};
 function sheetHTML(kind,x,label){
@@ -1557,9 +1520,6 @@ function sheetHTML(kind,x,label){
   return `<p class="sh-k">${esc(ymd(x.s)===ymd(now)?'Today':ymd(x.s)===ymd(addDays(startOfDay(now),1))?'Tomorrow':wkdLong(x.s))}</p><h2 class="sh-h" id="shT">${esc(x.title)}</h2>${soon}`
    +`<div class="sh-facts"><p>${ico('cal')}<span>${esc(longDate(x.s))}<b>${esc(x.allDay?'All day':fmtTime(x.s)+' to '+fmtTime(x.en))}</b></span></p>${x.where?`<p>${ico('pin')}<span>${esc(x.where)}</span></p>`:''}</div>`
    +`<div class="sh-acts">${sheetA(x.url,`Open in Outlook${ico('right')}`,true)}</div>`}
- if(kind==='job'){const n=Math.max(0,Math.round((startOfDay(x.dt)-startOfDay(new Date()))/86400000)),f=Math.max(.04,1-n/31);
-  return `<p class="sh-k">Job application closing</p><div class="sh-job"><span class="ring"><svg viewBox="0 0 72 72" aria-hidden="true"><circle class="rt" cx="36" cy="36" r="30"/><circle class="rf" cx="36" cy="36" r="30" style="--f:${f.toFixed(3)}"/></svg><span><b>${n}</b><small>${n===1?'day':'days'}</small></span></span><div><h2 class="sh-h" id="shT">${esc(x.where||x.what)}</h2><p class="sh-lead">${n===0?'Closes today':n===1?'Closes tomorrow':'Closes '+esc(longDate(x.dt))}${x.what&&!/^applications? close/i.test(x.what)?'. '+esc(x.what):''}.</p></div></div>`
-   +`<div class="sh-acts"><button type="button" class="sh-act pri" data-act="applied">${ico('check')}Applied</button><button type="button" class="sh-act" data-act="no">Not for me</button>${sheetA(x.url,`See the listing${ico('right')}`)}</div>`}
  if(kind==='extra')return `<p class="sh-k">Worth knowing</p><h2 class="sh-h" id="shT">${esc(x.title)}</h2><p class="sh-lead">${esc(x.text)}</p><div class="sh-acts">${sheetA(x.url,`Read more${ico('right')}`,true)}</div>`;
  return'';
 }
@@ -1596,8 +1556,6 @@ function closeSheet(fromPop){
 window.addEventListener('popstate',()=>{if(SHEET)closeSheet(true)});
 $('veil').addEventListener('click',e=>{if(e.target===$('veil'))closeSheet()});
 $('shX').onclick=()=>closeSheet();$('shPrev').onclick=()=>pageSheet(-1);$('shNext').onclick=()=>pageSheet(1);
-$('shBody').addEventListener('click',e=>{const b=e.target.closest('[data-act]');if(!b||!SHEET)return;const x=SHEET.items[SHEET.i];
- if(b.dataset.act==='applied'||b.dataset.act==='no'){tap();const k=jkey(x),s=b.dataset.act;closeSheet();setTimeout(()=>SHD.markJob(k,s,null),RM.matches?0:180)}});
 document.addEventListener('keydown',e=>{if(!SHEET)return;if(e.key==='Escape'){e.preventDefault();closeSheet()}else if(e.key==='ArrowRight'&&!e.target.matches('input,textarea,select'))pageSheet(1);else if(e.key==='ArrowLeft'&&!e.target.matches('input,textarea,select'))pageSheet(-1)});
 document.addEventListener('click',e=>{
  if(e.defaultPrevented)return;const el=e.target.closest('[data-sheet]');if(!el||el.closest('.sheet'))return;
@@ -1682,7 +1640,6 @@ function gestureEnd(){
      if(act==='remove'){const b=r.querySelector('.del');if(b)b.click()}
      else if(act==='carry')ROWACT.carry&&ROWACT.carry(r);
      else if(act==='skip'){const b=r.querySelector('.skip');if(b)b.click()}
-     else if(act==='applied'||act==='no')ROWACT.job&&ROWACT.job(r.dataset.k,act,r);
     },200)}}
   else{c.style.transition='transform .4s var(--spring)';c.style.transform='';setTimeout(()=>{c.style.transition='';settle()},400)}}
  else if(lock==='sy'){const sh=$('sheet');
