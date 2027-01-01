@@ -39,9 +39,7 @@ picks the holidays for that state.
     "since": "6 pm yesterday",
     "total": 2,                                // new threads since then
     "starred": [ { "from": "Name", "summary": "What they need, own words", "url": "https://mail.google.com/…", "flagged": true } ],  // starred threads in the inbox; flagged = starred by this run
-    "look":    [ { "from": "Name", "summary": "What it says, own words",    "url": "https://mail.google.com/…" } ],
-    "routine": [ { "group": "Newsletters and offers", "count": 3, "from": ["Sender", "Sender"] } ],
-    "filed": { "count": 12, "labels": [ { "name": "Shopping", "count": 4 } ] }   // optional: threads this run filed into labels and archived (up to 8 labels)
+    "look":    [ { "from": "Name", "summary": "What it says, own words",    "url": "https://mail.google.com/…" } ]
   },
 
   "news": {
@@ -74,7 +72,6 @@ The page works without any of these; add them when there is something true to sa
 
 ```jsonc
 {
-  "signoff": "One short, warm closing line.",  // <= 120, Ezra's closing line
   "answersTo": "you@example.com",       // where the page's "Send to Ezra" email goes (the reader's own address, given in the task)
 
   "ask": [                                    // 0 to 3 short, polite questions; only when an answer would change a future brief or reminder
@@ -86,11 +83,6 @@ The page works without any of these; add them when there is something true to sa
 
   "evening": {                                // what Today shows from 5 pm: tomorrow at a glance
     "summary": "One calm sentence about tomorrow."             // <= 200
-  },
-
-  "week": {                                   // Sundays only: the week ahead
-    "ahead": [ { "t": "Saturday: camping", "s": "One line on it." } ],   // up to 6; t <= 60, s <= 200
-    "focus": "One gentle line on what would make the week go well."         // <= 200, optional
   },
 
   "trips": [                                  // outdoor places on the calendar in the next 7 days, up to 3
@@ -111,6 +103,7 @@ subject "Answers for Ezra". Each run reads those emails and records what they sa
 notebook, a private Claude Doc that is his lasting memory (plans and questions asked). It never
 asks an answered question again.
 
-Retired in January 2027: `due` (job closing dates), `verse`, `thought`, `gratitude`, `tasks`, and `evening.tonight`,
+Retired in January 2027: `due` (job closing dates), `verse`, `thought`, `gratitude`, `tasks`, `signoff`, `week`,
+`mail.routine`, `mail.filed`, and `evening.tonight`,
 `evening.verse` and `evening.rest`. The page no longer shows them; `seal.mjs` still accepts
 them so older briefs open.

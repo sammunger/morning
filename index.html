@@ -735,6 +735,28 @@ body.reading main{padding-bottom:calc(140px + env(safe-area-inset-bottom,0px))}
  .view>h2.rv:not(.seen){transform:translate3d(0,34px,0)}
 }
 
+
+/* ---------- plain brief: greeting, your day, the week, the news (2 Jan 2027) ---------- */
+.head .wrap{padding-bottom:18px}
+.gist{font-size:17.5px;line-height:1.5;color:var(--mute)}
+ul.day-l{list-style:none;margin:2px 0 0;padding:0}
+ul.day-l li{display:grid;grid-template-columns:4.4em minmax(0,1fr);gap:12px;align-items:baseline;padding:12px 0;border-bottom:1px solid var(--hair)}
+ul.day-l li:last-child{border-bottom:0;padding-bottom:4px}
+ul.day-l li[data-sheet]{cursor:pointer}
+ul.day-l .tm{font-weight:600;color:var(--brass-ink);font-variant-numeric:tabular-nums}
+ul.day-l .ic-tm{align-self:start;padding-top:2px;line-height:0}
+ul.day-l .ic-tm .ic{width:19px;height:19px}
+ul.day-l .s{font-weight:600}
+ul.day-l a{color:inherit;text-decoration:none}
+@media (hover:hover){ul.day-l a:hover{text-decoration:underline;text-decoration-color:var(--brass)}}
+ul.day-l .l{display:block;color:var(--mute);font-size:15px;line-height:1.45;margin-top:2px}
+ul.day-l li.none{display:block;padding:6px 0 4px}
+#v-week .day:first-of-type{margin-top:22px}
+.nsec+.nsec{margin-top:56px}
+.nh{margin:30px 0 0;font-family:var(--sans);font-size:15px;font-weight:600;letter-spacing:.02em;color:var(--brass)}
+.nsec .story{margin-top:10px}
+.endnote{color:var(--mute);font-size:13.5px;line-height:1.5}
+@media (min-width:900px){.head .wrap{padding-top:calc(var(--navh,54px) + 22px)}}
 </style>
 </head>
 <body>
@@ -784,10 +806,9 @@ body.reading main{padding-bottom:calc(140px + env(safe-area-inset-bottom,0px))}
 </svg>
 <div id="intro" aria-hidden="true"><svg class="dome" viewBox="0 0 120 120" aria-hidden="true"><path class="sunp" d="M47 83a10 10 0 0 1 20 0Z"/><g class="lid"><path class="lid-d" d="M34 83a29 29 0 0 1 58 0"/><path class="lid-r" d="M30 83H96"/><circle class="lid-k" cx="63" cy="50.5" r="3.6"/></g><path class="tray" d="M18 84H102"/><path class="tray2" d="M34 91H86"/></svg></div>
 <nav class="tabs" id="tabs" aria-label="Sections" hidden>
- <a class="t-today" href="#today" data-v="today"><svg class="ic" aria-hidden="true"><use id="todayIcon" href="#i-sun"/></svg><span id="todayLbl">Today</span><span class="badge" id="bToday" hidden></span></a>
- <a class="t-week" href="#week" data-v="week"><svg class="ic" aria-hidden="true"><use href="#i-cal"/></svg>Week<span class="badge" id="bWeek" hidden></span></a>
- <a class="t-mail" href="#mail" data-v="mail"><svg class="ic" aria-hidden="true"><use href="#i-mail"/></svg>Mail<span class="badge" id="bMail" hidden></span></a>
- <a class="t-news" href="#news" data-v="news"><svg class="ic" aria-hidden="true"><use href="#i-news"/></svg>News</a>
+ <a class="t-today" href="#today" data-v="today">Today</a>
+ <a class="t-week" href="#week" data-v="week">Week</a>
+ <a class="t-news" href="#news" data-v="news">News</a>
  <span class="ink" id="ink" aria-hidden="true"></span>
 </nav>
 <div id="topbar" inert><div class="tb-in"><button type="button" class="tb-t" aria-label="Back to the top"><b id="tbTitle">Today</b><small id="tbDate"></small></button><span class="tb-b"><button type="button" class="tb-btn" id="tbSpeak" aria-label="Have Ezra read the brief aloud"><svg class="ic" aria-hidden="true"><use href="#i-speaker"/></svg></button><button type="button" class="tb-btn" id="tbRefresh" aria-label="Refresh"><svg class="ic" aria-hidden="true"><use href="#i-refresh"/></svg></button></span></div></div>
@@ -797,11 +818,7 @@ body.reading main{padding-bottom:calc(140px + env(safe-area-inset-bottom,0px))}
  <div class="wrap">
   <div class="head-top"><span id="dateLine">Today</span><span class="hbtns"><button class="iconbtn" id="speak" type="button" aria-label="Have Ezra read the brief aloud" hidden><svg class="ic" aria-hidden="true"><use href="#i-speaker"/></svg></button><button class="iconbtn" id="refresh" type="button" aria-label="Refresh"><svg class="ic" aria-hidden="true"><use href="#i-refresh"/></svg></button></span></div>
   <h1 class="hello" id="hello">Good morning, Sam.</h1>
-  <p class="gist"><span id="ready">Ezra has your brief ready.</span> <span id="gist"></span></p>
-  <p class="prepared" id="prepared" hidden></p>
-  <svg class="arc" id="arc" viewBox="0 0 340 92" role="img" aria-label="The sun's path today"></svg>
-  <p class="suns" id="suns"></p>
-  <a class="next" id="next" href="#week" hidden></a>
+  <p class="gist" id="gist"></p>
  </div>
 </header>
 
@@ -836,23 +853,21 @@ body.reading main{padding-bottom:calc(140px + env(safe-area-inset-bottom,0px))}
     <h2 id="h-today" hidden>Today</h2>
     <p class="note" id="stale" hidden></p>
     <p class="note" id="offline" hidden></p>
-    <p class="note" id="install" hidden></p>
 
-    <div class="seg two" id="modeSeg" role="group" aria-label="Which brief" hidden>
-     <button type="button" data-m="evening" aria-pressed="true">Tomorrow</button>
-     <button type="button" data-m="morning" aria-pressed="false">This morning</button>
-    </div>
 
-    <!-- evening -->
+    <!-- evening: tomorrow first -->
     <section class="panel p-night" id="tmwPanel" aria-labelledby="h-tmw" hidden>
      <div class="sec-h"><span class="sec-i"><svg class="ic" aria-hidden="true"><use href="#i-moon"/></svg></span><h3 id="h-tmw">Tomorrow</h3><small class="sec-d" id="tmwDate"></small></div>
-     <p class="eve-sum" id="eveSum"></p>
      <ul class="ag tmw" id="tmwList"></ul>
-     <p class="tmw-sun" id="tmwSun"></p>
     </section>
 
 
 
+
+    <section class="panel p-paper" id="dayPanel" aria-labelledby="h-day">
+     <div class="sec-h"><span class="sec-i"><svg class="ic" aria-hidden="true"><use href="#i-sun"/></svg></span><h3 id="h-day">Your day</h3></div>
+     <ul class="day-l" id="dayList"></ul>
+    </section>
 
     <section class="panel p-trip" id="tripWrap" aria-labelledby="h-trip" hidden>
      <div class="sec-h"><span class="sec-i"><svg class="ic" aria-hidden="true"><use href="#i-tent"/></svg></span><h3 id="h-trip">Trip check</h3></div>
@@ -861,24 +876,13 @@ body.reading main{padding-bottom:calc(140px + env(safe-area-inset-bottom,0px))}
 
     <section class="panel p-brass" id="askWrap" aria-labelledby="h-ask" hidden>
      <div class="sec-h"><span class="sec-i"><svg class="ic" aria-hidden="true"><use href="#i-ask"/></svg></span><h3 id="h-ask">Ezra asks</h3></div>
-     <p class="sub">Quick answers help him get future briefs and reminders right.</p>
      <ol class="asks" id="askList"></ol>
      <div class="sendrow" id="askSend"></div>
     </section>
 
 
-    <p class="divider" id="morningDiv" hidden><span>From this morning</span></p>
 
-    <section class="plain" id="upPanel" aria-labelledby="h-up">
-     <div class="sec-h"><span class="sec-i"><svg class="ic" aria-hidden="true"><use href="#i-cal"/></svg></span><h3 id="h-up">Coming up</h3></div>
-     <ul class="up" id="up"></ul>
-    </section>
 
-    <section class="panel p-sage" id="extraWrap" aria-labelledby="h-extra">
-     <div class="sec-h"><span class="sec-i"><svg class="ic" aria-hidden="true"><use href="#i-bulb"/></svg></span><h3 id="h-extra">Worth knowing</h3></div>
-     <div class="rail" id="rail"></div>
-     <div class="dots" id="railDots" aria-hidden="true"></div>
-    </section>
 
 
    </section>
@@ -886,40 +890,19 @@ body.reading main{padding-bottom:calc(140px + env(safe-area-inset-bottom,0px))}
    <!-- WEEK -->
    <section class="view" id="v-week" data-ch="week" tabindex="-1" aria-labelledby="h-week">
     <h2 id="h-week">Your week</h2>
-    <p class="sub" id="weekSub"></p>
-    <section class="panel p-blue ahead" id="aheadPanel" aria-labelledby="h-ahead" hidden>
-     <div class="sec-h"><span class="sec-i"><svg class="ic" aria-hidden="true"><use href="#i-glance"/></svg></span><h3 id="h-ahead">The week ahead</h3></div>
-     <ul class="ahead-l" id="aheadList"></ul>
-     <p class="focus" id="aheadFocus"></p>
-    </section>
-    <div class="strip" id="strip"></div>
-    <p class="legend" id="legend"></p>
+    <p class="sub" id="weekSub" hidden></p>
     <div id="agenda"></div>
    </section>
 
-   <!-- MAIL -->
-   <section class="view" id="v-mail" data-ch="mail" tabindex="-1" aria-labelledby="h-mail">
-    <h2 id="h-mail">Overnight mail</h2>
-    <p class="counts" id="mailCounts"></p>
-    <p class="filed" id="mailFiled" hidden></p>
-    <p class="sub" id="mailHint"></p>
-    <div id="mailBody"></div>
-   </section>
 
    <!-- NEWS -->
    <section class="view" id="v-news" data-ch="news" tabindex="-1" aria-labelledby="h-news">
     <h2 id="h-news">In the news</h2>
-    <p class="sub" id="newsSub"></p>
-    <div class="seg" role="group" aria-label="News section" id="seg">
-     <button type="button" data-k="au" aria-pressed="true">Australia</button>
-     <button type="button" data-k="world" aria-pressed="false">World</button>
-     <button type="button" data-k="light" aria-pressed="false">Lighter</button>
-    </div>
     <div id="newsBody"></div>
    </section>
 
    <!-- END -->
-    <footer id="todayFoot" class="endnote"><span class="sig"><span id="signoff"></span><span class="name">Ezra</span></span><span id="foot"></span><br><button type="button" id="forget">Forget this device</button></footer>
+    <footer id="todayFoot" class="endnote"><span id="foot"></span><br><button type="button" id="forget">Forget this device</button></footer>
 
   </div>
  </div>
@@ -1015,21 +998,6 @@ function sky(){
  const now=new Date(),pl=skyPlace(),s=sunTimes(now,pl.lat,pl.lng),H=3600e3,t=+now,h=now.getHours();
  $('hello').textContent=(h<5?'Good evening':h<12?'Good morning':h<17?'Good afternoon':'Good evening')+', Sam.';
  $('dateLine').textContent=now.toLocaleDateString('en-AU',{weekday:'long',day:'numeric',month:'long'});
- // 4 am to 10 pm across the width; the sun rides a curve from sunrise to sunset
- const W=Math.max(260,Math.round($('arc').getBoundingClientRect().width||340)),Y=84,A=66,d0=startOfDay(now),x0=+d0+4*H,x1=+d0+22*H,X=v=>Math.max(0,Math.min(W,(v-x0)/(x1-x0)*W));
- let svg=`<path class="horizon" d="M6 ${Y}H${W-6}"/>`;
- if(s){
-  const r=+s.rise,st=+s.set,yAt=v=>Y-A*Math.sin(Math.PI*(v-r)/(st-r));
-  const pts=(p,q)=>{let d='';for(let i=0;i<=48;i++){const v=p+(q-p)*i/48;d+=(i?'L':'M')+X(v).toFixed(1)+' '+yAt(v).toFixed(1)}return d};
-  svg+=`<path class="trail" d="${pts(r,st)}"/>`;
-  if(t>r)svg+=`<path class="done" d="${pts(r,Math.min(t,st))}"/>`;
-  if(t>r&&t<st){const sx=X(t).toFixed(1),sy=yAt(t).toFixed(1);svg+=`<circle class="halo" cx="${sx}" cy="${sy}" r="13"/><circle class="sun" cx="${sx}" cy="${sy}" r="7"/>`}
-  else if(t<=r){const rx=X(r).toFixed(1);svg+=`<path class="sun" d="M${(+rx-7).toFixed(1)} ${Y}a7 7 0 0 1 14 0Z"/>`}
-  else svg+=`<path class="moon" d="M${W-34} 12a9 9 0 1 0 9 13 7 7 0 1 1-9-13Z"/>`;
- }
- $('arc').setAttribute('viewBox',`0 0 ${W} 92`);$('arc').innerHTML=`<g class="skyg">${svg}</g>`;
- $('arc').setAttribute('aria-label',s?`The sun's path today in ${pl.name}, from ${fmtTime(s.rise)} to ${fmtTime(s.set)}`:'The sun\u2019s path today');
- $('suns').innerHTML=s?`<span>Sunrise ${esc(fmtTime(s.rise))}</span><span>${esc(pl.name)}</span><span>Sunset ${esc(fmtTime(s.set))}</span>`:'';
 }
 
 /* ---------- crypto (P-256 ECDH + HKDF-SHA256 + AES-256-GCM; key from passphrase via PBKDF2) ---------- */
@@ -1057,11 +1025,11 @@ async function open(box,jwk){
 
 
 /* ---------- views ---------- */
-const VIEWS=['today','week','mail','news'];
+const VIEWS=['today','week','news'];
 let current='today';
 let swipeIn=null;
 // One continuous brief: Today, Week, Mail and News are chapters on a single page.
-// A link to #week, #mail or #news glides to that chapter; the page opens at one if the address names it.
+// A link to #week or #news glides to that chapter; the page opens at one if the address names it.
 let routed=false;
 function route(){
  for(const k of VIEWS)$('v-'+k).hidden=false;
@@ -1100,7 +1068,7 @@ function loadTodos(today){
 let answers={},justSent=false;
 
 /* ---------- render ---------- */
-let B=null,OFFLINE=false,CTX={},SHD={},ROWACT={},NEWSK='au',showNews=()=>{};
+let B=null,OFFLINE=false,CTX={},SHD={},ROWACT={};
 function render(b){
  B=b;if(b.date!==lastDate){forceMode=null;lastDate=b.date}
  lastNatural=naturalMode(b);MODE=forceMode||lastNatural;const EVE=MODE==='evening';
@@ -1113,26 +1081,14 @@ function render(b){
  const ev=b.evening||{};
 
  /* header */
- $('ready').textContent=EVE?'Ezra has tomorrow ready.':'Ezra has your brief ready.';
  $('gist').textContent=EVE?(ev.summary||'Here is what tomorrow holds.'):(b.summary||'');
- const prepTxt=prep&&!isNaN(prep)?(ymd(prep)===today?(EVE&&prep.getHours()<12?'this morning at ':'at ')+fmtTime(prep):'on '+wkdLong(prep)+' at '+fmtTime(prep)):'';
- $('prepared').hidden=!prepTxt;$('prepared').textContent='Prepared by Ezra '+prepTxt;
- $('todayLbl').textContent=EVE?'Tonight':'Today';$('todayIcon').setAttribute('href',EVE?'#i-moon':'#i-sun');
- $('signoff').textContent=EVE?'Good night, Sam.':(b.signoff||'Have a good day, Sam.');
 
  /* notes at the top of Today */
  $('stale').hidden=!(b.date<today);
  $('stale').textContent=`This is the brief for ${fmtDate(b.date)}. Ezra usually has the next one ready before 5${NB}am.`;
  $('offline').hidden=!OFFLINE;
  $('offline').textContent=`You're offline, so this is the brief saved on this phone${prep?' at '+fmtTime(prep)+' '+wkdLong(prep):''}.`;
- const standalone=window.navigator.standalone||matchMedia('(display-mode: standalone)').matches;
- $('install').hidden=standalone||!/iPhone|iPad|iPod/.test(navigator.userAgent)||store.get('morning.installTip')==='no';
- $('install').innerHTML='For the full-screen version, tap Share, then Add to Home Screen. It opens like an app and works offline.<button type="button" id="noTip">Hide this</button>';
- const nt=$('noTip');if(nt)nt.onclick=()=>{store.set('morning.installTip','no');$('install').hidden=true};
 
- /* morning or evening switch (only shown in the evening) */
- const seg=$('modeSeg');seg.hidden=lastNatural!=='evening'&&!forceMode;
- for(const btn of seg.querySelectorAll('button')){btn.setAttribute('aria-pressed',btn.dataset.m===MODE);btn.onclick=()=>{const m=btn.dataset.m;if(m===MODE)return;tap();forceMode=m===lastNatural?null:m;render(B);window.scrollTo(0,0);$('v-today').style.setProperty('--dx','0px');enterView($('v-today'))}}
 
 
  /* calendar, in this device's local time */
@@ -1152,16 +1108,13 @@ function render(b){
  /* ---- evening: tomorrow ---- */
  const drawEvening=()=>{
   $('tmwDate').textContent=wkd(tmw)+' '+dayMon(tmw);
-  $('eveSum').hidden=true;
   const rows=[];
   for(const h of (b.holidays||[]).filter(h=>stateOk(h)&&h.date===tk))rows.push(`<li class="h"><span class="tm">Holiday</span><span class="s">${esc(h.name)}</span></li>`);
   for(const e of evs.filter(e=>onDay(e,tk)))rows.push(`<li data-sheet="event:${evs.indexOf(e)}"><span class="tm">${esc(e.allDay?'All day':fmtTime(e.s))}</span><span><span class="s">${linkM(e.url,esc(e.title))}</span>${e.where?`<span class="l">${esc(e.where)}</span>`:''}</span></li>`);
   for(const t of trips.filter(t=>t.date===tk))rows.push(`<li class="trip"><span class="tm">Trip</span><span><span class="s">${esc(t.place)}</span><span class="l">${esc(ratingText(t))}</span></span></li>`);
   if(!rows.length)rows.push(`<li><span class="tm"></span><span class="s quiet">Nothing on ${esc(c.source||'your calendar')}.</span></li>`);
   $('tmwList').innerHTML=rows.join('');
-  const pl=skyPlace(),s2=sunTimes(tmw,pl.lat,pl.lng);
-  $('tmwSun').innerHTML=s2?`${ico('sunrise')}Sunrise ${esc(fmtTime(s2.rise))} in ${esc(pl.name)}`:'';
-  badges()};
+  };
 
  /* ---- trip check ---- */
  $('tripWrap').hidden=!trips.length;
@@ -1194,86 +1147,43 @@ function render(b){
    writeJ(ASK_STORE,answers);if(v)for(const c2 of li.querySelectorAll('.chip'))c2.setAttribute('aria-pressed','false');li.classList.toggle('answered',!!answers[q.id]);justSent=false;sendRows()},350)};
 
  /* ---- the order of Today ---- */
- const ORDER=EVE?['modeSeg','tmwPanel','tripWrap','askWrap','morningDiv','upPanel','extraWrap']
-  :['modeSeg','tripWrap','askWrap','upPanel','extraWrap'];
+ const ORDER=EVE?['tmwPanel','dayPanel','tripWrap','askWrap']:['dayPanel','tripWrap','askWrap'];
  const view=$('v-today');
- for(const id of ['tmwPanel','morningDiv'])$(id).hidden=!ORDER.includes(id);
+ $('tmwPanel').hidden=!EVE;
  for(const id of ORDER)view.appendChild($(id));
   for(const el of view.querySelectorAll('.lead'))el.classList.remove('lead');
- const first=ORDER.map($).find(el=>!el.hidden&&el.id!=='modeSeg');if(first)first.classList.add('lead');
+ const first=ORDER.map($).find(el=>!el.hidden);if(first)first.classList.add('lead');
 
- /* coming up: one row per other tab */
- const m=b.mail||{},star=m.starred||[],look=m.look||[],rout=m.routine||[];
- const filed=m.filed&&Number.isInteger(m.filed.count)&&m.filed.count>0?m.filed:null,filedN=filed?filed.count:0;
- const nw=b.news||{};
- let up='';
- const row=(cls,href,icon,label,text)=>`<li><a class="${cls}" href="${href}"><span class="ico">${ico(icon)}</span><span><b>${esc(label)}</b><span class="v">${esc(text)}</span></span>${ico('right').replace('class="ic"','class="ic go"')}</a></li>`;
- const wk=b.week||{};
- if(wk.ahead&&wk.ahead.length&&dayOf(b.date).getDay()===0)up+=row('c-week','#week','glance','The week ahead',wk.focus||'Ezra has set out the week');
- if(nextEv)up+=row('c-week','#week','cal','Next event',`${nextEv.title}, ${rel(nextEv.s)} ${fmtTime(nextEv.s)}`);
- if(hols.length){const h=hols[0],d=new Date(h.date+'T12:00:00');up+=row('c-hol','#week','gift','Public holiday',`${h.name}, ${h.date===today?'today':h.date===k1?'tomorrow':wkdLong(d)}`+(hols.length>1?`, then ${hols.length-1} more this week`:''))}
- up+=row('c-mail','#mail','mail','Mail',!m.total?'Nothing new overnight':`${say(m.total,'new email')}`+(look.length?`, ${look.length===m.total?(m.total===2?'both':'all'):look.length} worth a look`:', nothing that needs you')+(star.length?`, ${star.length} flagged`:'')+(filedN?`, ${filedN} filed`:''));
- $('up').innerHTML=up;
+ /* ---- your day: what's on, what needs you, what's worth knowing ---- */
+ const m=b.mail||{},star=m.starred||[],look=m.look||[];
+ const mailList=star.map(x=>({...x,starred:true})).concat(look);
+ const ex=b.extras||[],nw=b.news||{};
+ const mark=(icon,label)=>`<span class="tm ic-tm" aria-label="${esc(label)}" title="${esc(label)}">${ico(icon)}</span>`;
+ const dayRows=[
+  ...hols.filter(h=>h.date===today).map(h=>`<li>${mark('gift','Public holiday')}<span><span class="s">${esc(h.name)}</span><span class="l">Public holiday</span></span></li>`),
+  ...trips.filter(t=>t.date===today).map(t=>`<li>${mark('tent','Trip')}<span><span class="s">${esc(t.place)}</span><span class="l">${esc(ratingText(t))}</span></span></li>`),
+  ...evs.filter(e=>onDay(e,today)).map(e=>`<li data-sheet="event:${evs.indexOf(e)}"><span class="tm">${esc(e.allDay?'All day':fmtTime(e.s))}</span><span><span class="s">${linkM(e.url,esc(e.title))}</span>${e.where?`<span class="l">${esc(e.where)}</span>`:''}</span></li>`),
+  ...mailList.map((x,i)=>`<li data-sheet="mail:${i}">${mark(x.starred?'star':'mail',x.starred?'Needs you':'Email')}<span><span class="s">${linkM(x.url,esc(x.from))}</span><span class="l">${esc(x.summary)}</span></span></li>`),
+  ...ex.map((x,i)=>`<li data-sheet="extra:${i}">${mark('bulb','Worth knowing')}<span><span class="s">${linkM(x.url,esc(x.title))}</span><span class="l">${esc(x.text)}</span></span></li>`)];
+ $('dayList').innerHTML=dayRows.length?dayRows.join(''):'<li class="none"><span class="s quiet">Nothing on today, and nothing in your inbox that needs you.</span></li>';
 
- /* worth knowing */
- const ex=b.extras||[];$('extraWrap').hidden=!ex.length;
- $('rail').innerHTML=ex.map((x,i)=>`<article data-sheet="extra:${i}"><div>${ico('bulb')}<h4>${linkM(x.url,esc(x.title))}</h4><p>${esc(x.text)}</p></div></article>`).join('');
- $('railDots').innerHTML=ex.length>1?ex.map((x,i)=>`<i${i?'':' class="on"'}></i>`).join(''):'';
-
- $('foot').textContent=`From your Gmail, Outlook calendar and ${nw.src||'the news'}. Encrypted, so only your passphrase opens it. Your answers leave this device only when you send them to Ezra.`;
-
- /* header row: what's next */
- const nx=$('next');nx.hidden=false;nx.removeAttribute('data-sheet');nx.removeAttribute('data-main');nx.onclick=null;
- const nxRow=(icon,small,big)=>`${ico(icon).replace('class="ic"','class="ic nxi"')}<span><small>${esc(small)}</small><b>${esc(big)}</b></span>${ico('right').replace('class="ic"','class="ic go"')}`;
- if(EVE){const te=evs.filter(e=>onDay(e,tk)),th=(b.holidays||[]).find(h=>stateOk(h)&&h.date===tk),first=te.find(e=>!e.allDay)||te[0];
-  nx.setAttribute('href','#today');
-  const tt=trips.find(t=>t.date===tk);
-  nx.innerHTML=first?nxRow('moon',`First tomorrow${first.allDay?'':', at '+fmtTime(first.s)}`,first.title):tt?nxRow('tent','Tomorrow'+(tt.what?', '+tt.what.toLowerCase():''),tt.place):th?nxRow('gift','Tomorrow',th.name):nxRow('moon','Tomorrow','Nothing on your calendar');
-  if(first){nx.dataset.sheet='event:'+evs.indexOf(first);nx.setAttribute('data-main','')}
-  else nx.onclick=e=>{e.preventDefault();const to=tt&&!$('tripWrap').hidden?$('tripWrap'):$('tmwPanel');to.scrollIntoView({behavior:RM.matches?'auto':'smooth',block:'start'})}}
- else{nx.setAttribute('href','#week');
-  nx.innerHTML=nextEv?nxRow('clock',`Next on your calendar, ${rel(nextEv.s)} at ${fmtTime(nextEv.s)}`,nextEv.title):nxRow('check','Your calendar','Nothing on in the next seven days');
-  if(nextEv){nx.dataset.sheet='event:'+evs.indexOf(nextEv);nx.setAttribute('data-main','')}}
+ const prepLine=prep&&!isNaN(prep)?'Prepared by Ezra '+(ymd(prep)===today?'at ':'on '+wkdLong(prep)+' at ')+fmtTime(prep)+'. ':'';
+ $('foot').textContent=prepLine+(nw.src?'News from '+nw.src+'.':'');
 
  /* ---- week ---- */
  const tzNote=here&&b.tz&&devTz!==b.tz&&PLACES[b.tz]&&here.name!==PLACES[b.tz].name?` Times are in ${here.name} time.`:'';
- $('weekSub').textContent=`${evs.length?say(evs.length,'event')+' in the next seven days':'A clear week'}, from ${c.source||'your calendar'}.${tzNote}`;
- $('aheadPanel').hidden=!(wk.ahead&&wk.ahead.length);
- $('aheadList').innerHTML=(wk.ahead||[]).map(x=>`<li><b>${esc(x.t)}</b><span>${esc(x.s)}</span></li>`).join('');
- $('aheadFocus').textContent=wk.focus||'';$('aheadFocus').hidden=!wk.focus;
- let sh='';
- for(let i=0;i<7;i++){const d=addDays(t0,i),k=ymd(d),n=evs.filter(e=>onDay(e,k)).length,h=hols.some(x=>x.date===k),tr=trips.some(t=>t.date===k);
-  sh+=`<button type="button" class="${i===0?'now ':''}${h?'hol ':''}${tr?'trip':''}" data-day="${k}" aria-label="${esc(longDate(d))}${n?', '+plural(n,'event'):''}${h?', public holiday':''}${tr?', trip':''}"><span class="dn">${esc(i===0?'Today':wkd(d))}</span><span class="dd">${d.getDate()}</span><span class="dots">${'<i></i>'.repeat(Math.min(n+(tr?1:0),3))}</span></button>`}
- $('strip').innerHTML=sh;
- $('legend').innerHTML=`<span><i></i>Event</span>${hols.length?`<span><s></s>Public holiday in ${esc(state)}</span>`:''}`;
+ $('weekSub').textContent=tzNote.trim();$('weekSub').hidden=!tzNote;
  let ag='';
- for(let i=0;i<7;i++){const d=addDays(t0,i),k=ymd(d);
+ for(let i=EVE?2:1;i<7;i++){const d=addDays(t0,i),k=ymd(d);
   const de=evs.filter(e=>ymd(e.s)===k),dh=hols.filter(h=>h.date===k),dt=trips.filter(t=>t.date===k);
-  if(!de.length&&!dh.length&&!dt.length&&i>1)continue;
+  if(!de.length&&!dh.length&&!dt.length)continue;
   ag+=`<div class="day" id="d-${k}"><h4>${esc(i===0?'Today':i===1?'Tomorrow':wkdLong(d))}<small>${esc(d.toLocaleDateString('en-AU',{weekday:i<2?'long':undefined,day:'numeric',month:'long'}))}</small></h4>`;
   if(!de.length&&!dh.length&&!dt.length)ag+=`<p class="clear">Nothing on.</p>`;
   else ag+='<ul class="ag">'+dh.map(h=>`<li class="h"><span class="tm">Holiday</span><span class="s">${esc(h.name)}</span></li>`).join('')+dt.map(t=>`<li class="trip"><span class="tm">Trip</span><span><span class="s">${esc(t.place)}</span><span class="l">${esc(ratingText(t))}</span></span></li>`).join('')+de.map(e=>`<li data-sheet="event:${evs.indexOf(e)}"><span class="tm">${esc(e.allDay?'All day':fmtTime(e.s))}</span><span><span class="s">${linkM(e.url,esc(e.title))}</span>${e.where?`<span class="l">${esc(e.where)}</span>`:''}</span></li>`).join('')+'</ul>';
   ag+='</div>'}
- const later=evs.filter(e=>ymd(e.s)>k1).length+hols.filter(h=>h.date>k1).length+trips.filter(t=>t.date>k1).length;
- if(!later)ag+=`<p class="clear" style="margin-top:18px">Nothing else on this week.</p>`;
+ if(!ag)ag=`<p class="clear">Nothing on for the rest of the week.</p>`;
  $('agenda').innerHTML=ag;
- for(const btn of $('strip').querySelectorAll('button'))btn.onclick=()=>{const el=$('d-'+btn.dataset.day);if(el)el.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'start'});else{const c=$('agenda').lastElementChild;if(c)c.scrollIntoView({block:'center'})}};
 
-
- /* ---- mail ---- */
- $('mailCounts').textContent=!m.total?`Nothing new since ${m.since||'yesterday'}.`:`${say(m.total,'new email')} since ${m.since||'yesterday'}. `+(look.length?(look.length===m.total?(m.total===1?'It\u2019s worth a look.':m.total===2?'Both are worth a look.':'All are worth a look.'):`${look.length} of them ${look.length===1?'is':'are'} worth a look.`):'Nothing needs you.');
- $('mailFiled').hidden=!filed;
- if(filed){const ls=(filed.labels||[]).filter(l=>l&&l.name&&l.count>0);
-  $('mailFiled').innerHTML=`${ico('tag')}<span>Ezra filed ${esc(filedN===1?'one email':lc(filedN)+' emails')} into your folders${ls.length?': '+ls.map(l=>`<b>${esc(l.name)}</b> ${esc(l.count)}`).join(', '):''}.${star.some(x=>x.flagged)?` He flagged ${esc(lc(star.filter(x=>x.flagged).length))} that ${star.filter(x=>x.flagged).length===1?'needs':'need'} you, and left ${star.filter(x=>x.flagged).length===1?'it':'them'} in your inbox.`:''}</span>`}
- const mailList=star.map(x=>({...x,starred:true})).concat(look);
- const card=(x,starred)=>{const mi=mailList.indexOf(starred?mailList.find(y=>y.starred&&y.summary===x.summary&&y.from===x.from):x);const inner=`<span class="av">${esc((x.from||'?').trim().charAt(0).toUpperCase())}</span><span><span class="f">${esc(x.from)}${starred?`<small class="star">${ico('star')} ${x.flagged?'Flagged by Ezra':'Starred'}</small>`:''}</span><span class="j">${esc(x.summary)}</span></span>`;return `<li data-sheet="mail:${mi}">${okUrl(x.url)?linkM(x.url,inner):`<button type="button" class="row lk" data-main>${inner}</button>`}</li>`};
- $('mailHint').textContent=PHONE?'Tap an email for its summary and a button to open Outlook, which opens to your inbox.':'Tap an email for its summary and a link to open it in Gmail.';
- let mh='';
- const secH=(icon,title)=>`<div class="sec-h"><span class="sec-i">${ico(icon)}</span><h3>${esc(title)}</h3></div>`;
- if(star.length)mh+=`<section class="panel p-brass">${secH('star','Needs your attention')}<ul class="ml">`+star.map(x=>card(x,true)).join('')+'</ul></section>';
- mh+=`<section class="panel p-paper">${secH('eye','Worth a look')}`+(look.length?'<ul class="ml">'+look.map(x=>card(x)).join('')+'</ul>':'<p class="empty">Nothing that needs you.</p>')+'</section>';
- if(rout.length)mh+=`<section class="plain">${secH('tag','Routine')}`+rout.map(r=>`<details class="rt"><summary><span>${esc(r.group)} <span style="color:var(--mute);font-weight:500">(${esc(r.count)})</span></span><svg class="ic ch" aria-hidden="true"><use href="#i-down"/></svg></summary><p>From ${esc((r.from||[]).join(', '))}.</p></details>`).join('')+'</section>';
- $('mailBody').innerHTML=mh;
 
  /* ---- news ---- */
  const extraNews=x=>{let h='';
@@ -1281,17 +1191,12 @@ function render(b){
   const more=(x.more||[]).filter(m=>okUrl(m.u));
   h+=`<p class="src">${x.src?esc(x.src):''}${more.length?(x.src?'. ':'')+'Also covered by '+more.map(m=>link(m.u,esc(m.src))).join(', '):''}</p>`;
   return h};
- const nat=nw.at?new Date(nw.at):null;
- $('newsSub').textContent=`Calm stories from ${nw.src||'the news'}${nat&&!isNaN(nat)?', as at '+fmtTime(nat)+' '+wkdLong(nat):''}. Political stories are written neutrally, with where each side stands.`;
  const views=x=>Array.isArray(x.angles)&&x.angles.length?`<span class="views">${ico('scale')}${x.angles.length===1?'One view':lc(x.angles.length).replace(/^./,c=>c.toUpperCase())+' views'} inside</span>`:'';
- showNews=(k,dir)=>{const a=nw[k]||[];NEWSK=k;for(const btn of $('seg').querySelectorAll('button'))btn.setAttribute('aria-pressed',btn.dataset.k===k);segThumb($('seg'));
-  $('newsBody').innerHTML=a.length?`<div class="story" data-sheet="news:${k}:0">${linkM(a[0].u,esc(a[0].h))}<p>${esc(a[0].s)}</p>${extraNews(a[0])}</div><ul class="nw">`+a.slice(1).map((x,i)=>`<li data-sheet="news:${k}:${i+1}">${linkM(x.u,esc(x.h))}<p>${esc(x.s)}</p>${views(x)}</li>`).join('')+'</ul>':'<p class="empty">No stories here today.</p>';
-  if(dir){const nb=$('newsBody');nb.style.setProperty('--dx',(dir>0?44:-44)+'px');nb.classList.remove('slidein');void nb.offsetWidth;nb.classList.add('slidein');stagger(nb.querySelector('ul.nw'))}};
- for(const btn of $('seg').querySelectorAll('button'))btn.onclick=()=>{const order=['au','world','light'];if(btn.dataset.k===NEWSK)return;tap();showNews(btn.dataset.k,order.indexOf(btn.dataset.k)>order.indexOf(NEWSK)?1:-1)};
- showNews(NEWSK&&nw[NEWSK]?NEWSK:'au');
+ const part=(k,title)=>{const a=nw[k]||[];if(!a.length)return'';
+  return `<section class="nsec"><h3 class="nh">${esc(title)}</h3><div class="story" data-sheet="news:${k}:0">${linkM(a[0].u,esc(a[0].h))}<p>${esc(a[0].s)}</p>${extraNews(a[0])}</div>`+
+   (a.length>1?'<ul class="nw">'+a.slice(1).map((x,i)=>`<li data-sheet="news:${k}:${i+1}">${linkM(x.u,esc(x.h))}<p>${esc(x.s)}</p>${views(x)}</li>`).join('')+'</ul>':'')+'</section>'};
+ $('newsBody').innerHTML=(part('au','Australia')+part('world','The world')+part('light','Something lighter'))||'<p class="empty">No stories today.</p>';
 
- /* badges */
- const badges=()=>{setBadge('bToday',askLeft());setBadge('bMail',look.length+star.length);setBadge('bWeek',evs.filter(e=>ymd(e.s)===today).length)};
 
  drawEvening();drawAsks();
  SHD={news:nw,mail:mailList,events:evs,extras:ex};
@@ -1322,7 +1227,6 @@ function markSent(p){for(const x of p)if(answers[x.id])answers[x.id].sent=true;
 const EMAIL=/^[^\s@<>"']+@[^\s@<>"']+\.[a-z]{2,}$/i;
 const askLeft=()=>B?(B.ask||[]).filter(q=>{const a=answers[q.id];return!(a&&(a.skip||a.sent||a.a))}).length:0;
 function sendRows(){
- if(B&&!$('brief').hidden)setBadge('bToday',askLeft());
  const p=pending(),to=B&&B.answersTo&&EMAIL.test(B.answersTo)?B.answersTo:'';
  let html='';
  if(justSent)html=`<p class="hint sent">${ico('check')}<span>Your answers are in a new email${PHONE?' in Outlook':''}. Once it's sent, Ezra reads it before your next brief.</span></p>`;
@@ -1364,7 +1268,6 @@ function speechLines(){
   askLines();
   const nw=b.news||{},hs=[(nw.au||[])[0],(nw.world||[])[0],(nw.light||[])[0]].filter(Boolean);
   if(hs.length){L.push('In the news.');hs.forEach(x=>L.push(endDot(x.h)))}
-  L.push(b.signoff||'Have a good day, Sam.');
  }else{
   const ev=b.evening||{};
   L.push(`Good evening, Sam. Here's tomorrow, ${longDate(c.tmw)}.`);
@@ -1517,7 +1420,7 @@ $('tabs').addEventListener('click',e=>{const a=e.target.closest('a');if(a)a.blur
 /* ---------- top bar: appears once the greeting scrolls away; the sky drifts a little slower than the page ---------- */
 function topTitle(){const t=$('tabs');if(t.offsetHeight)document.documentElement.style.setProperty('--navh',t.offsetHeight+'px')}
 // each chapter has its own palette; the page fades into it as the chapter reaches the reading line
-const PAPER={today:['#f7f4ee','#141c26'],week:['#e8eef3','#0f1c28'],mail:['#e9f0ea','#0f1e18'],news:['#121921','#0a0d12']};
+const PAPER={today:['#f7f4ee','#141c26'],week:['#e8eef3','#0f1c28'],news:['#121921','#0a0d12']};
 function setChapter(ch){current=ch;document.documentElement.dataset.ch=ch;
  for(const a of document.querySelectorAll('.tabs a'))a.dataset.v===ch?a.setAttribute('aria-current','true'):a.removeAttribute('aria-current');
  moveInk(VIEWS.indexOf(ch));
@@ -1528,7 +1431,7 @@ function onScroll(){scrollQ=false;
  const y=window.scrollY,hh=$('sky').offsetHeight,vh=window.innerHeight;
  const on=!$('brief').hidden&&(DESK.matches||y>hh*.6);const t=$('tabs');t.classList.toggle('on',on);if(!SHEET)t.inert=!on;
  if(!$('brief').hidden){let ch='today';const line=vh*.42;
-  for(const k of ['week','mail','news'])if($('v-'+k).getBoundingClientRect().top<=line)ch=k;
+  for(const k of ['week','news'])if($('v-'+k).getBoundingClientRect().top<=line)ch=k;
   if(y+vh>=document.documentElement.scrollHeight-4&&y>0)ch='news';
   if(ch!==current||!document.documentElement.dataset.ch)setChapter(ch)}
  if(RM.matches)return;
@@ -1543,7 +1446,7 @@ function reveals(){
  if(RM.matches||!('IntersectionObserver' in window))return;
  if(!revObs)revObs=new IntersectionObserver(es=>{for(const e of es)if(e.isIntersecting){e.target.classList.add('seen');revObs.unobserve(e.target)}},{rootMargin:'0px 0px -6% 0px'});
  const vh=window.innerHeight;
- for(const el of document.querySelectorAll('.view>h2,.view>.sub,.view>.counts,.view>.panel,.view>.plain,#strip,#agenda,#mailBody,#seg,#newsBody,.endnote')){
+ for(const el of document.querySelectorAll('.view>h2,.view>.sub,.view>.counts,.view>.panel,.view>.plain,#agenda,#newsBody .nsec,.endnote')){
   if(el.dataset.rv||el.hidden||!el.offsetParent)continue;el.dataset.rv='1';
   if(el.getBoundingClientRect().top<vh)continue;
   el.classList.add('rv');revObs.observe(el)}
@@ -1564,7 +1467,7 @@ function introReveal(){
 function introAway(){const el=$('intro');if(el.hidden)return;el.classList.add('away');setTimeout(()=>{el.hidden=true;el.classList.remove('away')},260)}
 // the sun travels to where it is now
 function drawArc(){
- if(RM.matches)return;const arc=$('arc'),done=arc.querySelector('.done'),sun=arc.querySelector('circle.sun'),halo=arc.querySelector('.halo');
+ const arc=$('arc');if(RM.matches||!arc)return;const done=arc.querySelector('.done'),sun=arc.querySelector('circle.sun'),halo=arc.querySelector('.halo');
  arc.classList.remove('drawn');void arc.getBoundingClientRect();arc.classList.add('drawn');setTimeout(()=>arc.classList.remove('drawn'),1400);
  if(!done||!done.getTotalLength)return;
  const L=done.getTotalLength();done.style.strokeDasharray=L;done.style.strokeDashoffset=L;done.getBoundingClientRect();
@@ -1671,18 +1574,14 @@ document.addEventListener('touchmove',e=>{
    else{G.z=null;return}
   }else{
    if(hor&&G.row){G.lock='row';G.row.classList.add('swiping')}
-   else if(hor&&!G.tg.closest(SKIPX)){
-    const order=['au','world','light'],ni=order.indexOf(NEWSK)+(dx<0?1:-1);
-    if(G.tg.closest('#v-news')&&ni>=0&&ni<3)G.lock='news';else{G.z=null;return}
-   }
+   else if(hor){G.z=null;return}
    else if(!hor&&dy>0&&G.top&&window.scrollY<=0&&!REFRESHING&&$('ptr').hidden)G.lock='ptr';
    else{G.z=null;return}
   }
  }
  e.preventDefault();
  const W=window.innerWidth;
- if(G.lock==='news'){G.d=dx;const nb=$('newsBody');nb.style.transition='none';nb.style.transform=`translate3d(${dx}px,0,0)`;nb.style.opacity=(1-Math.min(.45,Math.abs(dx)/W*.6)).toFixed(3)}
- else if(G.lock==='row'){const r=G.row,w=r.offsetWidth,ok=dx>0?!!r.dataset.swr:!!r.dataset.swl;
+ if(G.lock==='row'){const r=G.row,w=r.offsetWidth,ok=dx>0?!!r.dataset.swr:!!r.dataset.swl;
   G.d=ok?(Math.abs(dx)>w*.6?Math.sign(dx)*(w*.6+(Math.abs(dx)-w*.6)*.3):dx):Math.sign(dx)*Math.min(26,Math.abs(dx)*.2);
   r.dataset.dir=dx>0?'r':'l';r.querySelector('.swc').style.transform=`translate3d(${G.d}px,0,0)`;
   const arm=ok&&Math.abs(G.d)>=rowTH(w);if(arm!==G.armed){G.armed=arm;r.classList.toggle('armed',arm);if(arm)tap()}}
@@ -1699,10 +1598,7 @@ const springBack=(el,props)=>{el.style.transition=`transform .42s var(--spring),
 function gestureEnd(){
  if(!G.z||!G.lock){G.z=null;return}
  const lock=G.lock,{vx,vy}=flick(),W=window.innerWidth;G.z=null;G.lock=null;
- if(lock==='news'){const nb=$('newsBody'),order=['au','world','light'],dir=G.d<0?1:-1,j=order.indexOf(NEWSK)+dir;
-  if(j>=0&&j<3&&(Math.abs(G.d)>W*.22||(Math.abs(vx)>.45&&Math.abs(G.d)>30))){tap();nb.style.transition=nb.style.transform=nb.style.opacity='';showNews(order[j],dir)}
-  else springBack(nb)}
- else if(lock==='row'){const r=G.row,c=r.querySelector('.swc'),dir=G.d>0?'r':'l',act=dir==='r'?r.dataset.swr:r.dataset.swl;r.classList.remove('armed');
+ if(lock==='row'){const r=G.row,c=r.querySelector('.swc'),dir=G.d>0?'r':'l',act=dir==='r'?r.dataset.swr:r.dataset.swl;r.classList.remove('armed');
   const settle=()=>{r.classList.remove('swiping');delete r.dataset.dir};
   if(G.armed&&act){
    if(act==='done'){c.style.transition='transform .38s var(--spring)';c.style.transform='';setTimeout(()=>{c.style.transition='';settle();const cb=r.querySelector('input[type=checkbox]');if(cb)cb.click()},200)}
@@ -1728,23 +1624,8 @@ document.addEventListener('touchend',gestureEnd,{passive:true});
 document.addEventListener('touchcancel',gestureEnd,{passive:true});
 
 /* ---------- within the pages ---------- */
-// the Worth knowing cards: the ones either side settle back a touch, and dots show where you are
-function shelf(){
- const r=$('rail'),dots=$('railDots');if(!r||r.dataset.on)return;r.dataset.on='1';let q=false;
- const upd=()=>{q=false;const cs=[...r.children];if(!cs.length)return;const left=r.getBoundingClientRect().left+20;let best=0,bd=1e9;
-  cs.forEach((c,i)=>{const d=c.getBoundingClientRect().left-left,k=Math.min(1,Math.abs(d)/Math.max(1,c.offsetWidth));if(!RM.matches)c.firstElementChild.style.transform=`scale(${(1-k*.05).toFixed(4)})`;if(Math.abs(d)<bd){bd=Math.abs(d);best=i}});
-  [...dots.children].forEach((d,i)=>d.classList.toggle('on',i===best))};
- r.addEventListener('scroll',()=>{if(!q){q=true;requestAnimationFrame(upd)}},{passive:true});r._upd=upd;
-}
-// the week strip stays in reach and marks the day you're reading
-let dayObs=null;
-function stripWatch(){
- if(dayObs)dayObs.disconnect();if(!('IntersectionObserver' in window))return;
- dayObs=new IntersectionObserver(es=>{for(const e of es)if(e.isIntersecting){const k=e.target.id.slice(2);for(const b of $('strip').querySelectorAll('button'))b.classList.toggle('sel',b.dataset.day===k)}},{rootMargin:'-35% 0px -60% 0px'});
- for(const d of $('agenda').querySelectorAll('.day'))dayObs.observe(d);
-}
 function afterRender(){
- $('tbSpeak').hidden=$('speak').hidden;segThumb($('modeSeg'));segThumb($('seg'));shelf();if($('rail')._upd)$('rail')._upd();stripWatch();hapMark();
+ $('tbSpeak').hidden=$('speak').hidden;hapMark();
  topTitle();onScroll();moveInk(VIEWS.indexOf(current),true);requestAnimationFrame(reveals);
 }
 // list all done: a small brass flourish
