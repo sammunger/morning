@@ -703,7 +703,7 @@ li.swiping,li.swiping:active{transform:none!important}
 @media (prefers-color-scheme:dark){:root[data-ch=mail]{--paper:#0f1e18;--surface:#172b22;--ink:#e5efe8;--mute:#9db5a7;--line:#23392e;--hair:#1b3026;--brass:#8fc3a6;--brass-ink:#a9d3bb;--brass-tint:#182c22;--blue:#1e2c3b;--blue-ink:#9dc0dc;--sage:#1a2e25;--sage-ink:#a9d3bb;--on:#0f1e18;--night:#1c2033;--night-ink:#b8bce6}}
 :root[data-ch=news]{--paper:#121921;--surface:#1b2530;--ink:#f0ebe2;--mute:#a9b2bb;--line:#2b3644;--hair:#222d3a;--brass:#d6aa62;--brass-ink:#e0bf86;--brass-tint:#2b2519;--blue:#1e2c3b;--blue-ink:#9dc0dc;--sage:#1d2b25;--sage-ink:#9cc7b0;--on:#121921;--night:#1c2033;--night-ink:#b8bce6;color-scheme:dark}
 @media (prefers-color-scheme:dark){:root[data-ch=news]{--paper:#0a0d12;--surface:#141a22;--ink:#efeae1;--mute:#a3acb6;--line:#232c37;--hair:#1a212b;--brass:#d6aa62;--brass-ink:#e0bf86;--brass-tint:#241f15;--blue:#18222e;--blue-ink:#9dc0dc;--sage:#17221d;--sage-ink:#9cc7b0;--on:#0a0d12;--night:#161a2a;--night-ink:#b8bce6}}
-@media (prefers-reduced-motion:no-preference){:root{transition:--paper .7s ease-in-out,--surface .7s ease-in-out,--ink .7s ease-in-out,--mute .7s ease-in-out,--line .7s ease-in-out,--hair .7s ease-in-out,--brass .7s ease-in-out,--brass-ink .7s ease-in-out,--brass-tint .7s ease-in-out,--blue .7s ease-in-out,--blue-ink .7s ease-in-out,--sage .7s ease-in-out,--sage-ink .7s ease-in-out,--on .7s ease-in-out,--night .7s ease-in-out,--night-ink .7s ease-in-out}}
+@media (prefers-reduced-motion:no-preference){:root{transition:--paper 1.1s ease-in-out,--surface 1.1s ease-in-out,--ink 1.1s ease-in-out,--mute 1.1s ease-in-out,--line 1.1s ease-in-out,--hair 1.1s ease-in-out,--brass 1.1s ease-in-out,--brass-ink 1.1s ease-in-out,--brass-tint 1.1s ease-in-out,--blue 1.1s ease-in-out,--blue-ink 1.1s ease-in-out,--sage 1.1s ease-in-out,--sage-ink 1.1s ease-in-out,--on 1.1s ease-in-out,--night 1.1s ease-in-out,--night-ink 1.1s ease-in-out}}
 
 /* the section bar: slides in at the top once the greeting has gone, and marks the chapter you are in */
 .tabs{position:fixed;top:0;bottom:auto;left:0;right:0;z-index:6;display:flex;justify-content:center;gap:2px;padding:env(safe-area-inset-top,0px) max(10px,env(safe-area-inset-right,0px)) 0 max(10px,env(safe-area-inset-left,0px));background:color-mix(in srgb,var(--paper) 84%,transparent);-webkit-backdrop-filter:blur(18px) saturate(1.2);backdrop-filter:blur(18px) saturate(1.2);border:0;border-bottom:1px solid color-mix(in srgb,var(--line) 70%,transparent);box-shadow:none;transform:translate3d(0,-105%,0);transition:transform .45s var(--spring,cubic-bezier(.2,.8,.2,1))}
@@ -757,6 +757,20 @@ ul.day-l li.none{display:block;padding:6px 0 4px}
 .nsec .story{margin-top:10px}
 .endnote{color:var(--mute);font-size:13.5px;line-height:1.5}
 @media (min-width:900px){.head .wrap{padding-top:calc(var(--navh,54px) + 22px)}}
+
+/* a title page between sections: the last one leaves before the next arrives (2 Jan) */
+#v-week,#v-news{padding-top:0}
+.break{min-height:100vh;min-height:100svh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:30px;text-align:center}
+.break h2{margin:0;font-family:var(--serif);font-weight:600;font-size:clamp(48px,14vw,84px);line-height:1;letter-spacing:-.015em;color:var(--ink);text-wrap:balance}
+.break h2::after{content:"";display:block;width:56px;height:2px;margin:22px auto 0;background:var(--brass)}
+.break .down{display:grid;place-items:center;width:52px;height:52px;border-radius:50%;border:1px solid var(--line);color:var(--ink);text-decoration:none;-webkit-tap-highlight-color:transparent}
+.break .down .ic{width:22px;height:22px}
+.break>*{opacity:var(--vis,1);will-change:opacity}
+@media (prefers-reduced-motion:no-preference){
+ .break .down .ic{animation:nudge 2.6s ease-in-out infinite}
+ @keyframes nudge{0%,55%,100%{transform:none}70%{transform:translate3d(0,5px,0)}85%{transform:translate3d(0,1px,0)}}
+}
+@media (hover:hover){.break .down:hover{background:color-mix(in srgb,var(--ink) 6%,transparent)}}
 </style>
 </head>
 <body>
@@ -778,6 +792,7 @@ ul.day-l li.none{display:block;padding:6px 0 4px}
  <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M6.3 17.7l-1.4 1.4M19.1 4.9l-1.4 1.4"/></symbol>
  <symbol id="i-refresh" viewBox="0 0 24 24"><path d="M21 12a9 9 0 1 1-3-6.7L21 8"/><path d="M21 3v5h-5"/></symbol>
  <symbol id="i-down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+ <symbol id="i-arrowdown" viewBox="0 0 24 24"><path d="M12 4v15M6 13l6 6 6-6"/></symbol>
  <symbol id="i-check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></symbol>
  <symbol id="i-list" viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M9 8h7M9 12h7M9 16h4"/><path d="M4 8h1M4 12h1M4 16h1"/></symbol>
  <symbol id="i-lock" viewBox="0 0 24 24"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></symbol>
@@ -889,7 +904,10 @@ ul.day-l li.none{display:block;padding:6px 0 4px}
 
    <!-- WEEK -->
    <section class="view" id="v-week" data-ch="week" tabindex="-1" aria-labelledby="h-week">
-    <h2 id="h-week">Your week</h2>
+    <div class="break">
+     <h2 id="h-week">Your week</h2>
+     <a class="down" href="#week" aria-label="Down to your week"><svg class="ic" aria-hidden="true"><use href="#i-arrowdown"/></svg></a>
+    </div>
     <p class="sub" id="weekSub" hidden></p>
     <div id="agenda"></div>
    </section>
@@ -897,7 +915,10 @@ ul.day-l li.none{display:block;padding:6px 0 4px}
 
    <!-- NEWS -->
    <section class="view" id="v-news" data-ch="news" tabindex="-1" aria-labelledby="h-news">
-    <h2 id="h-news">In the news</h2>
+    <div class="break">
+     <h2 id="h-news">In the news</h2>
+     <a class="down" href="#news" aria-label="Down to the news"><svg class="ic" aria-hidden="true"><use href="#i-arrowdown"/></svg></a>
+    </div>
     <div id="newsBody"></div>
    </section>
 
@@ -1043,7 +1064,10 @@ function route(){
 }
 function goChapter(v,smooth){
  const beh=smooth&&!matchMedia('(prefers-reduced-motion: reduce)').matches?'smooth':'auto';
- if(v==='today')window.scrollTo({top:0,behavior:beh});else $('v-'+v).scrollIntoView({behavior:beh,block:'start'});
+ // land just past the section's title page, on its first lines
+ if(v==='today'){window.scrollTo({top:0,behavior:beh});return}
+ const br=$('v-'+v).querySelector('.break'),nav=$('tabs').offsetHeight||52;
+ window.scrollTo({top:Math.max(0,br.getBoundingClientRect().bottom+window.scrollY-nav-12),behavior:beh});
 }
 window.addEventListener('hashchange',()=>{const v=location.hash.slice(1);if(VIEWS.includes(v))goChapter(v,true)});
 document.addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]');if(!a||a.closest('.sheet'))return;const v=a.getAttribute('href').slice(1);
@@ -1430,8 +1454,13 @@ let scrollQ=false;
 function onScroll(){scrollQ=false;
  const y=window.scrollY,hh=$('sky').offsetHeight,vh=window.innerHeight;
  const on=!$('brief').hidden&&(DESK.matches||y>hh*.6);const t=$('tabs');t.classList.toggle('on',on);if(!SHEET)t.inert=!on;
- if(!$('brief').hidden){let ch='today';const line=vh*.42;
+ if(!$('brief').hidden){
+  // a section takes over once its title page has pushed the last one off screen
+  let ch='today';const line=vh*.1;
   for(const k of ['week','news'])if($('v-'+k).getBoundingClientRect().top<=line)ch=k;
+  // its title and arrow are clearest at the middle of the screen and fade towards the edges
+  if(!RM.matches)for(const br of document.querySelectorAll('.break')){const r=br.getBoundingClientRect();if(r.bottom<-50||r.top>vh+50)continue;
+   const d=Math.abs(r.top+r.height/2-vh/2)/(vh/2);br.style.setProperty('--vis',Math.max(0,1-d*1.1).toFixed(3))}
   if(y+vh>=document.documentElement.scrollHeight-4&&y>0)ch='news';
   if(ch!==current||!document.documentElement.dataset.ch)setChapter(ch)}
  if(RM.matches)return;
